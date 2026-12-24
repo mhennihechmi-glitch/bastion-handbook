@@ -720,6 +720,12 @@ h1[data-text]::after{
   z-index:-2;color:rgba(127,212,240,.3);
   filter:blur(22px);
 }
+
+.rulecard ol{margin:0;padding-left:18px}
+.rulecard ol li{margin:0 0 9px;line-height:1.56;font-size:14px;color:var(--dim)}
+.rulecard ol li:last-child{margin-bottom:0}
+.rulecard ol li::marker{color:rgba(127,212,240,.6);font-size:12px}
+.rulecard strong{color:#E4F1F9}
 </style>
 </head>
 <body>
@@ -749,7 +755,6 @@ h1[data-text]::after{
   <button class="tab" role="tab" id="t-nights" aria-controls="p-nights" aria-selected="false">Raid Nights</button>
   <button class="tab" role="tab" id="t-sr"     aria-controls="p-sr"     aria-selected="false">What is SR</button>
   <button class="tab" role="tab" id="t-howto"  aria-controls="p-howto"  aria-selected="false">How to SR</button>
-  <button class="tab" role="tab" id="t-rules"  aria-controls="p-rules"  aria-selected="false">Rules</button>
   <button class="tab" role="tab" id="t-ranks"  aria-controls="p-ranks"  aria-selected="false">Ranks</button>
   <button class="tab hot" role="tab" id="t-addon"  aria-controls="p-addon"  aria-selected="false">Bastion Addon</button>
   <button class="tab" role="tab" id="t-patchy" aria-controls="p-patchy" aria-selected="false">Patch-Y</button>
@@ -860,30 +865,60 @@ h1[data-text]::after{
 
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>Signed up and did not show?</strong> That is 24 people holding a seat. Tell us and nothing happens. Go quiet and it is treated seriously.</p></div>
 
+  <h3>The rules</h3>
+  <div class="key"><span class="mark">&#10022;</span><p>Signing up is agreeing to these. They are short on purpose.</p></div>
+
+  <div class="grid two">
+
+    <div class="card rulecard"><h4>Before you log in</h4><ol>
+      <li><strong>Come consumed.</strong> Flask, food, potions. No exceptions on progression.</li>
+      <li><strong>Enchanted and gemmed.</strong> Every slot. Ask an officer if you are unsure.</li>
+      <li><strong>Watch the tactics</strong> before a new boss. We do not teach trash mechanics at 21:00.</li>
+      <li><strong>Paladins run PallyPower.</strong></li>
+      <li><strong>DBM and Patch-Y are mandatory for every class.</strong> DBM in the Warmane build.</li>
+      <li><strong>We do not parse and we never will.</strong> If parsing is what you are here for, this is not your guild.</li>
+    </ol></div>
+
+    <div class="card rulecard"><h4>Turning up</h4><ol>
+      <li><strong>Be on time.</strong> Invites 17:00, pull 17:30 server time. Always.</li>
+      <li>No spam.</li>
+      <li>No toxicity.</li>
+      <li>Do not be the reason we start late. Twenty-four people managed to arrive prepared and on time.</li>
+    </ol></div>
+
+    <div class="card rulecard"><h4>In the raid</h4><ol>
+      <li><strong>One voice at a time.</strong> Callouts only during pulls.</li>
+      <li><strong>The raid leader's call is final.</strong> Follow it, do not argue it mid pull. Disagree? Take it to an officer privately after the raid.</li>
+      <li><strong>No loot drama.</strong> The SR rules are final. They are on the <strong>What is SR</strong> and <strong>How to SR</strong> tabs.</li>
+      <li><strong>Be on Discord and take calls.</strong> A cooldown called is a cooldown pressed.</li>
+      <li>Misdirect and Tricks go out on <strong>every</strong> cooldown.</li>
+      <li><strong>Pull your weight on damage.</strong> On Lich King, Sindragosa, Putricide, Prince Council and Valithria we read total damage, not DPS. If a tank out-damages you, that is the answer, not the start of a debate.</li>
+      <li>Stay until the <strong>2:30h mark</strong>.</li>
+      <li><strong>Never ninja pull.</strong></li>
+    </ol></div>
+
+    <div class="card rulecard"><h4>With each other</h4><ol>
+      <li><strong>Respect everyone</strong>, members, officers and staff, in raids, in guild chat, everywhere.</li>
+      <li><strong>Respect the other 24.</strong> Turn up knowing your spec, gemmed, enchanted and min-maxed. Never watched a guide for your spec? Do that before you sign up.</li>
+      <li><strong>Nobody is above anyone.</strong> Rank, gear and parses buy no exemptions. Talents, gems and spell usage make it obvious who did the homework.</li>
+      <li><strong>No racism, hate speech, discrimination, harassment, bullying or personal attacks.</strong> Ever. This one is not a warning, it is a removal.</li>
+      <li><strong>Keep chat friendly.</strong> Drama, insults and toxicity cost everyone their evening.</li>
+      <li><strong>Listen when staff are addressing the guild</strong> or handling something.</li>
+      <li><strong>Do not be a dick.</strong> Officers decide what that means.</li>
+    </ol></div>
+
+    <div class="card rulecard"><h4>Attendance</h4><ol>
+      <li><strong>Cannot make it?</strong> Post in that night's signup channel ahead of time, not 10 minutes before invites.</li>
+      <li><strong>Signed up and did not show without telling us first:</strong> you get demoted. A New Joiner who does it twice is removed from the guild.</li>
+      <li><strong>No silent AFK.</strong> Laptop died? Message us from your phone. That is the bare minimum.</li>
+      <li>Going inactive for a while? Fill the inactivity report so you are not removed or demoted.</li>
+    </ol></div>
+
+  </div>
+
   <h3>Boss by boss</h3>
 
   <div class="addon-note"><p><strong>The addon calls all of this for you.</strong> Before the pull it shows your own assignment, and mid fight it flashes the moment a spell is yours to cast. Knowing the fight is still your job, but you will never miss a call because you forgot it.</p></div>
-
-  <div class="grid two">
-    <div class="card"><h4>Always</h4><ol>
-      <li><strong>Respect the other 24.</strong> Turn up knowing your spec, gemmed, enchanted and min-maxed. Never watched a guide for your spec? Do that before you sign up.</li>
-      <li><strong>Be on Discord and take calls.</strong> A cooldown called is a cooldown pressed.</li>
-      <li><strong>Pull your weight on damage.</strong> On Lich King, Sindragosa, Putricide, Prince Council and Valithria we read total damage, not DPS. If a tank out-damages you, that is the answer, not the start of a debate.</li>
-      <li>Misdirect and Tricks go out on <strong>every</strong> cooldown.</li>
-      <li><strong>Required:</strong> PallyPower, DBM, Discord and Patch-Y.</li>
-      <li><strong>No silent AFK.</strong> Laptop died? Message us from your phone. That is the bare minimum.</li>
-      <li><strong>Nobody is above anyone.</strong> Rank, gear and parses buy no exemptions. Talents, gems and spell usage make it obvious who did the homework.</li>
-      <li>Stay until the <strong>2:30h mark</strong>.</li>
-      <li><strong>Sign up means show up.</strong> A no-show with no notice is treated seriously.</li>
-      <li><strong>Never ninja pull.</strong></li>
-    </ol></div>
-    <div class="card"><h4>Before the pull</h4><ol>
-      <li>No spam.</li>
-      <li>No toxicity.</li>
-      <li>Bring your consumables.</li>
-      <li>Do not be the reason we start late. Twenty-four people managed to arrive prepared and on time.</li>
-    </ol></div>
-  </div>
 
   <div class="bosses">
 
@@ -1090,114 +1125,9 @@ h1[data-text]::after{
   </ol>
 </section>
 
-<!-- 06 RULES -->
-<section class="pane" id="p-rules" role="tabpanel" aria-labelledby="t-rules" hidden>
-  <h2><span class="num">06</span>Raid rules</h2>
-  <div class="key warn"><span class="mark">&#9888;</span><p>A wipe fail costs <strong>a reserve on the spot</strong> plus a wing loot ban. Repeat offenders get a warning, minus one net reserve, or a gkick.</p></div>
-
-  <h3>Every pull</h3>
-  <ol class="rules">
-    <li><strong>Respect the other 24.</strong> Show up knowing your class, gemmed and specced.</li>
-    <li><strong>Be on Discord.</strong> Cooldown called, cooldown pressed.</li>
-    <li><strong>Pull your weight.</strong> On LK, Sindragosa, Putricide, Prince and Valithria, total damage beats DPS. A tank out-damaging you is the answer, not a debate.</li>
-    <li>Misdirect and Tricks on every cooldown.</li>
-    <li><strong>Required:</strong> PallyPower, DBM, Discord, Patch-Y.</li>
-    <li><strong>No silent AFK.</strong> Laptop died? Message from your phone.</li>
-    <li><strong>Nobody is above anyone.</strong> Rank and parses do not exempt you.</li>
-    <li>Stay to the 2:30h mark.</li>
-    <li>Signed up means showed up.</li>
-    <li>No ninja pulling.</li>
-  </ol>
-
-  <h3>Boss by boss</h3>
-  <div class="grid two">
-    <div class="boss"><h4><span>01</span> Marrowgar</h4><ul>
-      <li>Stack under the boss unless told otherwise</li>
-      <li>Kill spikes instantly, melee and ranged both</li>
-      <li>Hunter baits. Move closer on every charge</li>
-      <li>Out of Coldflame</li>
-    </ul></div>
-    <div class="boss"><h4><span>02</span> Lady Deathwhisper</h4><ul>
-      <li>Adds first</li>
-      <li>Out of Death and Decay</li>
-      <li>Stop AoE on Mind Control. Druids Cyclone</li>
-      <li>Auto-unequip for MC is a must</li>
-      <li>P2: stop Vile Spirits reaching the group, do not pull off tanks</li>
-    </ul></div>
-    <div class="boss"><h4><span>03</span> Gunship</h4><ul>
-      <li>Jetpack in time</li>
-      <li>Two-mage call: over, mage 1, stay, mage 2, back</li>
-      <li>Cannons stay near the top cannon. They do not jump back</li>
-    </ul></div>
-    <div class="boss"><h4><span>04</span> Saurfang</h4><ul>
-      <li>Adds, but melee do not rip them off the tank</li>
-      <li>Marked? Stop damaging adds entirely</li>
-      <li>Hit your calls: HoJ, Army, Typhoon, traps. No early Typhoons</li>
-      <li>Marked, use a defensive and run to the melee camp</li>
-    </ul></div>
-    <div class="boss"><h4><span>05</span> Rotface</h4><ul>
-      <li>Never merge oozes. Sit with yours and keep damaging</li>
-      <li>Melee: left, right, back. Fourth times it out</li>
-      <li>Ranged: dispelled, then step back so the ooze faces the wall</li>
-      <li>Spread for Vile Gas, dodge Slime Spray</li>
-      <li>Tanks taunt new big oozes instantly</li>
-    </ul></div>
-    <div class="boss"><h4><span>06</span> Festergut</h4><ul>
-      <li>Never eat two Gas Spores</li>
-      <li>Dodge the goo</li>
-      <li>Spores to your assigned spot</li>
-      <li>Survive Pungent Blight</li>
-    </ul></div>
-    <div class="boss"><h4><span>07</span> Putricide</h4><ul>
-      <li>Follow calls: table, stop damage, focus ooze</li>
-      <li>Step aside on Gas Bombs, never eat two</li>
-      <li>Orange: kite it, stay in healer line of sight</li>
-      <li>Green: wait for it to pick a target, then hit and stack</li>
-      <li>Pass Unbound Plague cleanly</li>
-      <li>Abominations do not miss slows. Out of Malleable Goo</li>
-    </ul></div>
-    <div class="boss"><h4><span>08</span> Blood Princes</h4><ul>
-      <li>Do not move at 8+ Shadow Prison</li>
-      <li>Spread when DBM calls, not after the cast</li>
-      <li>Melee on the stairs go toward the back, not the entrance</li>
-      <li>No AoE on Dark Nucleus, do not out-damage the DK tank</li>
-      <li>Hit your Kinetic Bomb. Tanks off boss in Vortex</li>
-    </ul></div>
-    <div class="boss"><h4><span>09</span> Lana'thel</h4><ul>
-      <li>Move early for Shadow Flames</li>
-      <li>Together fast on Pact. Rocket boots solve it</li>
-      <li>Pass your bite. Pick a target and a backup in advance</li>
-      <li>Stack behind the boss</li>
-    </ul></div>
-    <div class="boss"><h4><span>10</span> Valithria</h4><ul>
-      <li>Stun Lay Waste casters</li>
-      <li>Out of ground AoE, away from the dying abomination</li>
-      <li>Do not drag zombies into healers</li>
-      <li>Healers: keep stacks, follow the main healer into portals</li>
-    </ul></div>
-    <div class="boss"><h4><span>11</span> Sindragosa</h4><ul>
-      <li>Mount up for the pull</li>
-      <li>Tombs in DBM order: 2, 1, 2</li>
-      <li>Do not die to Blistering Cold or falling ice</li>
-      <li>Reset stacks at 6+ unless told otherwise</li>
-      <li>P3 tomb: first mark right to the head, second left to the tail</li>
-      <li>Keep moving with your tomb</li>
-    </ul></div>
-    <div class="boss"><h4><span>12</span> Lich King</h4><ul>
-      <li>Pass Necrotic Plague to a Shambling Horror</li>
-      <li>Never in front of adds, Raging Spirits included</li>
-      <li>Kill spheres</li>
-      <li>Defile far from the raid. On the boss wipes us</li>
-      <li>Line up for Val'kyr, stand on your spot in P2</li>
-      <li>Do not fall in the transition</li>
-      <li>Soak when assigned, stay out when not</li>
-    </ul></div>
-  </div>
-</section>
-
 <!-- 07 RANKS -->
 <section class="pane" id="p-ranks" role="tabpanel" aria-labelledby="t-ranks" hidden>
-  <h2><span class="num">07</span>Ranks</h2>
+  <h2><span class="num">06</span>Ranks</h2>
   <div class="key"><span class="mark">&#10022;</span><p>Officers watch the logs and promote you. Nothing to apply for, nothing to ask for.</p></div>
 
   <div class="scroll"><table>
@@ -1242,7 +1172,7 @@ h1[data-text]::after{
 
 <!-- 08 ADDON -->
 <section class="pane" id="p-addon" role="tabpanel" aria-labelledby="t-addon" hidden>
-  <h2><span class="num">08</span>Bastion Addon</h2>
+  <h2><span class="num">07</span>Bastion Addon</h2>
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>No addon, no reserves.</strong> Soft reserves run entirely through it.</p></div>
 
   <a class="dl" href="https://discord.gg/EvTGPkAKs" target="_blank" rel="noopener">
@@ -1275,7 +1205,7 @@ h1[data-text]::after{
 
 <!-- 09 PATCH-Y -->
 <section class="pane" id="p-patchy" role="tabpanel" aria-labelledby="t-patchy" hidden>
-  <h2><span class="num">09</span>Patch-Y</h2>
+  <h2><span class="num">08</span>Patch-Y</h2>
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>It is a must.</strong> HD textures and models. Purely visual, but required, and we check.</p></div>
 
   <a class="dl" href="https://discord.gg/EvTGPkAKs" target="_blank" rel="noopener">
@@ -1304,7 +1234,7 @@ h1[data-text]::after{
 
 <!-- 10 ALTS -->
 <section class="pane" id="p-alts" role="tabpanel" aria-labelledby="t-alts" hidden>
-  <h2><span class="num">10</span>Alts</h2>
+  <h2><span class="num">09</span>Alts</h2>
   <div class="key"><span class="mark">&#10022;</span><p><strong>Alts only matter from Raider up.</strong> Below that, nothing to do here.</p></div>
 
   <div class="scroll"><table>
@@ -1334,7 +1264,7 @@ GS Spec, MainName
 
 <!-- 11 FAQ -->
 <section class="pane" id="p-faq" role="tabpanel" aria-labelledby="t-faq" hidden>
-  <h2><span class="num">11</span>FAQ</h2>
+  <h2><span class="num">10</span>FAQ</h2>
   <details class="faq" open><summary>When do I submit reserves?</summary><div class="ans"><p>Any time before the first pull. Then it locks.</p></div></details>
   <details class="faq"><summary>I joined late. Can I reserve?</summary><div class="ans"><p>No. You still roll on everything unreserved, which is most of the instance.</p></div></details>
   <details class="faq"><summary>Two reserves on one item?</summary><div class="ans"><p>Yes. Two rolls, best counts. If it does not drop, you burned both.</p></div></details>
@@ -1364,8 +1294,9 @@ GS Spec, MainName
   /* ---------------- tabs (unchanged behaviour) ---------------- */
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
   var names={'t-bastion':'bastion','t-join':'join','t-nights':'nights','t-sr':'sr','t-howto':'howto',
-             't-rules':'rules','t-ranks':'ranks','t-addon':'addon','t-patchy':'patchy','t-alts':'alts','t-faq':'faq'};
+             't-ranks':'ranks','t-addon':'addon','t-patchy':'patchy','t-alts':'alts','t-faq':'faq'};
   var byName={};for(var k in names){byName[names[k]]=k;}
+  byName['rules']='t-nights';/* old #rules links still work */
   function show(id,animate,push){
     tabs.forEach(function(t){
       var sel=t.id===id,pane=document.getElementById(t.getAttribute('aria-controls'));
