@@ -588,6 +588,24 @@ nav.tabs{padding:0;overflow:visible}
   opacity:.82;                     /* every tab wears the frame */
   transition:opacity .22s var(--ease),filter .22s var(--ease);
 }
+/* The plaque's right end is closed by a gem cap. Mapped through the
+   border-image it lands in the 11px corner slice as a ~4px sliver, which
+   is why the frame read as open on the right. So it is drawn separately,
+   at its own 29:45 proportions, straddling the tab edge so the gem sits
+   in the gap between labels instead of on one. */
+.tab::before{
+  content:"";position:absolute;z-index:-1;pointer-events:none;
+  top:0;bottom:0;right:-10px;width:26px;
+  background:url("img/cap.png") center/contain no-repeat;
+  opacity:.82;transition:opacity .22s var(--ease),filter .22s var(--ease);
+}
+.tab:hover::before{opacity:1;filter:brightness(1.18)}
+.tab[aria-selected="true"]::before{opacity:1;
+  filter:brightness(1.3) drop-shadow(0 0 7px rgba(127,212,240,.75))}
+.tab.hot::before{filter:hue-rotate(168deg) saturate(1.5) brightness(1.1)}
+.tab.hot:hover::before,.tab.hot[aria-selected="true"]::before{
+  filter:hue-rotate(168deg) saturate(1.6) brightness(1.35)
+    drop-shadow(0 0 8px rgba(240,110,100,.6))}
 .tab:hover::after{opacity:1;filter:brightness(1.18)}
 .tab[aria-selected="true"]::after{opacity:1;
   filter:brightness(1.3) drop-shadow(0 0 7px rgba(127,212,240,.75))}
