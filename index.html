@@ -189,10 +189,6 @@ nav.tabs::after{
   transition:color .22s var(--ease),text-shadow .22s var(--ease);
 }
 /* engraved hairline between plates */
-.tab+.tab::before{
-  content:"";position:absolute;left:0;top:28%;bottom:28%;width:1px;
-  background:linear-gradient(180deg,transparent,rgba(0,0,0,.75) 35%,rgba(140,180,206,.16) 65%,transparent);
-}
 .tab::after{
   content:"";position:absolute;left:6px;right:6px;top:6px;bottom:4px;border-radius:3px;z-index:-1;
   background:linear-gradient(180deg,rgba(44,76,100,.95),rgba(16,30,42,.95));
@@ -517,6 +513,71 @@ h2::after{
   h2::after{width:min(260px,100%)}
 }
 
+
+/* ============================================================
+   Frostmourne under the tab rail, and ice plaques on the tabs.
+   Drawn, not loaded: the blade is one inline SVG, the plaque is
+   three small tiles that repeat so they never stretch.
+   ============================================================ */
+:root{
+}
+nav.tabs{padding-top:0;padding-bottom:0;overflow:visible}
+.runeblade{
+  position:absolute;left:50%;top:50%;
+  transform:translate(-50%,-50%) translateY(-2%);
+  width:min(1240px,112%);aspect-ratio:1700/393;
+  pointer-events:none;z-index:0;opacity:.66;
+  background:url("img/frostmourne.png") center/100% 100% no-repeat;
+  filter:drop-shadow(0 6px 16px rgba(0,0,0,.85)) saturate(1.05);
+  -webkit-mask-image:linear-gradient(180deg,transparent 2%,#000 26%,#000 74%,transparent 98%);
+          mask-image:linear-gradient(180deg,transparent 2%,#000 26%,#000 74%,transparent 98%);
+}
+/* light running down the fuller */
+.runeblade::after{
+  content:"";position:absolute;left:30%;right:3%;top:50%;height:7%;transform:translateY(-50%);
+  background:linear-gradient(90deg,transparent,rgba(190,240,255,.6),transparent);
+  background-size:30% 100%;background-repeat:no-repeat;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+          mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);
+  animation:fuller 5.5s linear infinite;mix-blend-mode:screen;
+}
+@keyframes fuller{0%{background-position:-40% 0}100%{background-position:140% 0}}
+.tabs-inner{position:relative;z-index:2;min-height:56px;align-items:center}
+
+/* ---- the plaque: the real frame, nine-sliced so it never stretches odd ---- */
+.tab::before{
+  content:"";position:absolute;left:3px;right:3px;top:3px;bottom:3px;border-radius:3px;z-index:-2;
+  background:linear-gradient(180deg,rgba(8,16,23,.90),rgba(4,9,14,.95));
+  box-shadow:inset 0 1px 0 rgba(150,196,222,.22),0 1px 3px rgba(0,0,0,.7);
+}
+.tab::after{
+  content:"";position:absolute;inset:0;z-index:-1;box-sizing:border-box;
+  border-style:solid;border-width:11px 21px;
+  border-image:url("img/plaque.png") 12 25 fill stretch;
+  opacity:0;transform:scaleY(.72);
+  transition:opacity .22s var(--ease),transform .22s var(--ease);
+}
+.tab{padding-left:25px;padding-right:27px}
+.tab:hover::after{opacity:.92;transform:none}
+.tab[aria-selected="true"]::after{opacity:1;transform:none}
+.tab:hover{color:#EAF7FD}
+.tab[aria-selected="true"]{color:#F4FCFF;text-shadow:0 0 14px rgba(127,212,240,.75),0 1px 0 rgba(0,0,0,.95)}
+
+/* ---- the one tab we want people to click ---- */
+.tab.hot{color:#FF9A91;text-shadow:0 0 12px rgba(226,74,64,.7),0 1px 0 rgba(0,0,0,.9);
+  animation:hotBeat 2.6s var(--ease) infinite}
+.tab.hot::after{filter:hue-rotate(168deg) saturate(1.45) brightness(1.04)}
+.tab.hot:hover,.tab.hot[aria-selected="true"]{color:#FFD9D4;
+  text-shadow:0 0 16px rgba(240,110,100,.9),0 1px 0 rgba(0,0,0,.95)}
+@keyframes hotBeat{
+  0%,100%{text-shadow:0 0 9px rgba(226,74,64,.5),0 1px 0 rgba(0,0,0,.9)}
+  50%{text-shadow:0 0 20px rgba(240,110,100,.95),0 0 36px rgba(226,74,64,.45),0 1px 0 rgba(0,0,0,.9)}
+}
+@media(max-width:600px){
+  .runeblade{height:50px;opacity:.75}
+  .tab{padding-left:19px;padding-right:21px}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .card:hover,.boss:hover,.rank:hover,.dl:hover{transform:none}
@@ -553,15 +614,15 @@ h2::after{
   </dl>
 </header>
 
-<nav class="tabs"><div class="tabs-inner" role="tablist" aria-label="Sections">
+<nav class="tabs"><div class="runeblade" aria-hidden="true"></div><div class="tabs-inner" role="tablist" aria-label="Sections">
   <button class="tab" role="tab" id="t-bastion" aria-controls="p-bastion" aria-selected="true">Bastion</button>
-  <button class="tab" role="tab" id="t-join"   aria-controls="p-join"   aria-selected="false">Join</button>
-  <button class="tab" role="tab" id="t-nights" aria-controls="p-nights" aria-selected="false">Nights</button>
+  <button class="tab" role="tab" id="t-join"   aria-controls="p-join"   aria-selected="false">How to Join</button>
+  <button class="tab" role="tab" id="t-nights" aria-controls="p-nights" aria-selected="false">Raid Nights</button>
   <button class="tab" role="tab" id="t-sr"     aria-controls="p-sr"     aria-selected="false">What is SR</button>
   <button class="tab" role="tab" id="t-howto"  aria-controls="p-howto"  aria-selected="false">How to SR</button>
   <button class="tab" role="tab" id="t-rules"  aria-controls="p-rules"  aria-selected="false">Rules</button>
   <button class="tab" role="tab" id="t-ranks"  aria-controls="p-ranks"  aria-selected="false">Ranks</button>
-  <button class="tab" role="tab" id="t-addon"  aria-controls="p-addon"  aria-selected="false">Addon</button>
+  <button class="tab hot" role="tab" id="t-addon"  aria-controls="p-addon"  aria-selected="false">Bastion Addon</button>
   <button class="tab" role="tab" id="t-patchy" aria-controls="p-patchy" aria-selected="false">Patch-Y</button>
   <button class="tab" role="tab" id="t-alts"   aria-controls="p-alts"   aria-selected="false">Alts</button>
   <button class="tab" role="tab" id="t-faq"    aria-controls="p-faq"    aria-selected="false">FAQ</button>
@@ -592,15 +653,15 @@ h2::after{
 
   <h3>Start here</h3>
   <div class="grid three">
-    <div class="card"><h4>Want in</h4><p style="margin:0;color:var(--dim);font-size:14.5px">The <strong>Join</strong> tab. Four steps.</p></div>
+    <div class="card"><h4>Want in</h4><p style="margin:0;color:var(--dim);font-size:14.5px">The <strong>How to Join</strong> tab. Four steps.</p></div>
     <div class="card"><h4>Loot</h4><p style="margin:0;color:var(--dim);font-size:14.5px"><strong>What is SR</strong> explains it in a minute.</p></div>
-    <div class="card"><h4>Setup</h4><p style="margin:0;color:var(--dim);font-size:14.5px"><strong>Addon</strong> and <strong>Patch-Y</strong>. Both required.</p></div>
+    <div class="card"><h4>Setup</h4><p style="margin:0;color:var(--dim);font-size:14.5px"><strong>Bastion Addon</strong> and <strong>Patch-Y</strong>. Both required.</p></div>
   </div>
 </section>
 
 <!-- 02 JOIN -->
 <section class="pane" id="p-join" role="tabpanel" aria-labelledby="t-join" hidden>
-  <h2><span class="num">02</span>Join</h2>
+  <h2><span class="num">02</span>How to Join</h2>
   <div class="key"><span class="mark">&#10022;</span><p>Two steps. Join the Discord, fill the form. That is the whole thing.</p></div>
 
   <a class="dl" href="https://discord.gg/3xUfVCejhT" target="_blank" rel="noopener">
@@ -618,7 +679,7 @@ h2::after{
 
   <h3>Then, before your first raid</h3>
   <div class="grid two">
-    <div class="card"><h4>Install the addons</h4><p style="margin:0;font-size:14.5px;color:var(--dim)">Bastion addon, DBM and Patch-Y. All three are checked in raid. See the <strong>Addon</strong> and <strong>Patch-Y</strong> tabs.</p></div>
+    <div class="card"><h4>Install the addons</h4><p style="margin:0;font-size:14.5px;color:var(--dim)">Bastion addon, DBM and Patch-Y. All three are checked in raid. See the <strong>Bastion Addon</strong> and <strong>Patch-Y</strong> tabs.</p></div>
     <div class="card"><h4>Skim two tabs</h4><p style="margin:0;font-size:14.5px;color:var(--dim)"><strong>Rules</strong> and <strong>What is SR</strong>. Five minutes, and they cover almost everything people ask.</p></div>
   </div>
 
@@ -638,7 +699,7 @@ h2::after{
 
 <!-- 03 NIGHTS -->
 <section class="pane" id="p-nights" role="tabpanel" aria-labelledby="t-nights" hidden>
-  <h2><span class="num">03</span>Raid nights</h2>
+  <h2><span class="num">03</span>Raid Nights</h2>
   <div class="key"><span class="mark">&#10022;</span><p>Sign up for what you can actually make. Nobody is expected at all of them.</p></div>
 
   <div class="scroll"><table>
@@ -695,7 +756,7 @@ h2::after{
       <tr><td>Elite Raider</td><td class="sr">4</td></tr>
     </tbody>
   </table></div>
-  <p><strong>New Joiner means your form is not filled in yet.</strong> See the <strong>Join</strong> tab. It takes two minutes and makes you a Sub Raider.</p>
+  <p><strong>New Joiner means your form is not filled in yet.</strong> See the <strong>How to Join</strong> tab. It takes two minutes and makes you a Sub Raider.</p>
   <p><strong>Elite Raiders get a 5th</strong> on any run where nobody is sitting on a single reserve. One Sub Raider in the raid and the table goes back to normal.</p>
 
   <h3>Worked example</h3>
@@ -741,7 +802,7 @@ h2::after{
   <div class="scroll"><table>
     <thead><tr><th>Rank</th><th>How</th><th>Reserves</th></tr></thead>
     <tbody>
-      <tr><td class="day">New Joiner</td><td>Fill the form, see <strong>Join</strong></td><td class="sr">1</td></tr>
+      <tr><td class="day">New Joiner</td><td>Fill the form, see <strong>How to Join</strong></td><td class="sr">1</td></tr>
       <tr><td class="day">Sub Raider</td><td>Form done, signups open</td><td class="sr">1</td></tr>
       <tr><td class="day">Raider</td><td>Join <strong>1 raid</strong>, properly</td><td class="sr">2</td></tr>
       <tr><td class="day">Core Raider</td><td>Join <strong>3 raids</strong>, good performance</td><td class="sr">3</td></tr>
@@ -872,7 +933,7 @@ h2::after{
   <div class="scroll"><table>
     <thead><tr><th>Rank</th><th>How to unlock</th><th>Reserves</th><th>Flasks</th></tr></thead>
     <tbody>
-      <tr><td class="day">New Joiner</td><td>Fill the form, see <strong>Join</strong></td><td class="sr">1</td><td>10% off</td></tr>
+      <tr><td class="day">New Joiner</td><td>Fill the form, see <strong>How to Join</strong></td><td class="sr">1</td><td>10% off</td></tr>
       <tr><td class="day">Sub Raider</td><td>Finish the application</td><td class="sr">1</td><td>10% off</td></tr>
       <tr><td class="day">Raider</td><td>Join <strong>1 raid</strong></td><td class="sr">2</td><td>25% off</td></tr>
       <tr><td class="day">Core Raider</td><td>Join <strong>3 raids</strong></td><td class="sr">3</td><td>50% off</td></tr>
@@ -911,7 +972,7 @@ h2::after{
 
 <!-- 08 ADDON -->
 <section class="pane" id="p-addon" role="tabpanel" aria-labelledby="t-addon" hidden>
-  <h2><span class="num">08</span>Guild addon</h2>
+  <h2><span class="num">08</span>Bastion Addon</h2>
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>No addon, no reserves.</strong> Soft reserves run entirely through it.</p></div>
 
   <a class="dl" href="https://discord.gg/EvTGPkAKs" target="_blank" rel="noopener">
@@ -1012,7 +1073,7 @@ GS Spec, MainName
   <details class="faq"><summary>I missed a raid. Am I behind?</summary><div class="ans"><p>No. Reserves do not accumulate, so there is nothing to fall behind on. That is why we do not run DKP.</p></div></details>
   <details class="faq"><summary>How do I get more reserves?</summary><div class="ans"><p>Rank up. 1 raid for Raider, 3 for Core, 5 plus Engineering 450 for Hardcore.</p></div></details>
   <details class="faq"><summary>How do I become Elite?</summary><div class="ans"><p>You do not grind for it. Invite only, no checklist. If you are one of them you will be asked.</p></div></details>
-  <details class="faq"><summary>I am a New Joiner. What now?</summary><div class="ans"><p>Fill the form. That is the whole thing. See the <strong>Join</strong> tab, it takes two minutes.</p></div></details>
+  <details class="faq"><summary>I am a New Joiner. What now?</summary><div class="ans"><p>Fill the form. That is the whole thing. See the <strong>How to Join</strong> tab, it takes two minutes.</p></div></details>
   <details class="faq"><summary>Can I reserve an offspec item?</summary><div class="ans"><p>Mainspec only. You can change your mainspec, but not below 6k GS.</p></div></details>
   <details class="faq"><summary>Can I sell or trade a reserve?</summary><div class="ans"><p>Only approved sellers at Elite Raider. Nobody else.</p></div></details>
   <details class="faq"><summary>Must my alt join the guild?</summary><div class="ans"><p>No. Whisper <code>?sr main YourMain</code> every raid instead. See the Alts tab.</p></div></details>
