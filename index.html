@@ -476,6 +476,11 @@ footer::before{
 }
 footer p{max-width:none}
 .sig{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ice-deep)}
+.vcount{margin-top:12px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--ice-deep);display:flex;align-items:baseline;gap:7px}
+.vcount[hidden]{display:none}
+.vcount b{font-size:14px;letter-spacing:.04em;color:var(--ice);font-weight:600}
+.vcount i{font-style:normal;opacity:.6}
 
 
 /* ============================================================
@@ -2957,11 +2962,13 @@ GS Spec, MainName
   <details class="faq"><summary>I am new to the game.</summary><div class="ans"><p>Fine. Tell us up front and we will help. Unwilling to listen is the only real problem.</p></div></details>
   <details class="faq"><summary>Do I have to come every night?</summary><div class="ans"><p>No. Sign up for what you can make. If you sign up, you show up.</p></div></details>
 
+</section>
+
   <footer>
     <p class="sig">Bastion &middot; Icecrown &middot; Alliance &middot; 12/12 HC</p>
     <p>All of this also lives in Discord, split across the rules, loot and game tips channels. This page is it in one place.</p>
+    <p class="vcount" hidden><b id="vc-n"></b><i>visitors</i></p>
   </footer>
-</section>
 
 </div>
 
@@ -3164,4 +3171,36 @@ GS Spec, MainName
     document.addEventListener('visibilitychange',function(){
       if(!document.hidden&&!raf){t0=0;raf=requestAnimationFrame(frame);}});}
 })();
-</script></body></html>
+</script>
+
+<script>
+/* ---------- visitor count (GoatCounter) ----------
+   Put your site code below, the bit before .goatcounter.com.
+   Until it is set, this whole block does nothing: no requests, no footer line. */
+(function(){
+  var CODE='YOUR-CODE-HERE';
+  if(!CODE||CODE==='YOUR-CODE-HERE')return;
+  var base='https://'+CODE+'.goatcounter.com';
+
+  /* count this visit */
+  var s=document.createElement('script');
+  s.async=true;s.src='//gc.zgo.at/count.js';
+  s.setAttribute('data-goatcounter',base+'/count');
+  document.body.appendChild(s);
+
+  /* show the running total, only if it actually answers */
+  if(!window.fetch)return;
+  fetch(base+'/counter/TOTAL.json').then(function(r){
+    return r.ok?r.json():null;
+  }).then(function(d){
+    if(!d)return;
+    var n=d.count_unique||d.count;
+    if(!n)return;
+    var el=document.getElementById('vc-n');
+    if(!el)return;
+    el.textContent=n;
+    el.parentNode.hidden=false;
+  }).catch(function(){});
+})();
+</script>
+</body></html>
