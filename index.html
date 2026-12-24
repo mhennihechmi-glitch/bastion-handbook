@@ -578,12 +578,9 @@ nav.tabs{padding:0;overflow:visible}
   /* The corner slices are drawn INSIDE the tab box, so their width has to
      be <= the tab's horizontal padding or the end ornaments land on the
      first and last letters. Padding is 11px, so the corners are 11px.
-     The art is 57px wide: 28 corner + ONE column + 28 corner. That single
-     column is all that gets stretched, so the rails come out even however
-     wide the tab is. The original rail was not uniform (it stepped from
-     1px to 2px at x=76 and reached neither corner), which is what broke
-     the metal mid-tab; extruding one clean column removes the step and
-     also drops the bottom flourish that used to smear sideways. */
+     The art is cropped to zero margin on both sides (144x48), so it is
+     symmetric and needs no offset: the frame is centred on the label and
+     its ornaments sit exactly in the padding, never on the text. */
   content:"";position:absolute;inset:0;z-index:-1;box-sizing:border-box;
   background:none;box-shadow:none;border-radius:0;
   border-style:solid;border-width:12px 11px;
