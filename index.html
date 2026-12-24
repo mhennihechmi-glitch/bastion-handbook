@@ -726,6 +726,180 @@ h1[data-text]::after{
 .rulecard ol li:last-child{margin-bottom:0}
 .rulecard ol li::marker{color:rgba(127,212,240,.6);font-size:12px}
 .rulecard strong{color:#E4F1F9}
+
+/* ---------- raid tactics ---------- */
+.tac-hero{
+  position:relative;margin:0 0 20px;height:116px;border-radius:3px;overflow:hidden;
+  border:1px solid rgba(126,166,194,.26);
+  background:url("img/citadel.jpg") center 32%/cover no-repeat;
+}
+.tac-hero::after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(7,19,28,.94) 8%,rgba(7,19,28,.55) 52%,rgba(7,19,28,.88));
+}
+.tac-hero .th{
+  position:absolute;z-index:2;left:20px;top:50%;transform:translateY(-50%);
+  font-family:var(--display);text-transform:uppercase;
+}
+.tac-hero .th b{display:block;font-size:clamp(19px,4vw,27px);letter-spacing:.07em;color:#EAF6FD;
+  text-shadow:0 2px 0 rgba(0,0,0,.85),0 0 22px rgba(127,212,240,.3)}
+.tac-hero .th span{display:block;margin-top:5px;font-size:11px;letter-spacing:.2em;color:var(--silver)}
+.tac-hero i.shard{
+  position:absolute;top:0;bottom:0;width:2px;z-index:3;
+  background:linear-gradient(180deg,transparent,rgba(127,212,240,.85),transparent);
+  animation:shardrun 7s var(--ease) infinite;opacity:0;
+}
+@keyframes shardrun{0%{left:0;opacity:0}12%{opacity:.9}60%{left:100%;opacity:0}100%{left:100%;opacity:0}}
+
+/* the role filter */
+.rolebar{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 8px}
+.rchip{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  padding:8px 13px;border-radius:2px;font-size:12px;font-weight:600;letter-spacing:.05em;
+  text-transform:uppercase;font-family:var(--display);
+  color:var(--silver);background:rgba(18,34,46,.72);
+  border:1px solid rgba(126,166,194,.26);
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .14s;
+}
+.rchip:hover{color:#DCEAF4;border-color:rgba(127,212,240,.5);transform:translateY(-1px)}
+.rchip[aria-pressed="true"]{
+  color:#06121B;background:linear-gradient(180deg,#A8E2F6,var(--ice));
+  border-color:var(--ice);box-shadow:0 0 16px rgba(127,212,240,.45);
+}
+.rchip .ri{width:14px;height:14px;display:block}
+.rchip .ri svg{width:100%;height:100%;fill:currentColor}
+.rhint{margin:0 0 20px;font-size:12.5px;color:var(--dim2,#8FA8BA);font-style:italic}
+
+/* sections inside a boss */
+.tsec{margin:0 0 18px;animation:tin .34s var(--ease) both}
+.tsec:last-child{margin-bottom:0}
+@keyframes tin{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+details.tac[open] .tsec:nth-child(1){animation-delay:.02s}
+details.tac[open] .tsec:nth-child(2){animation-delay:.07s}
+details.tac[open] .tsec:nth-child(3){animation-delay:.12s}
+details.tac[open] .tsec:nth-child(4){animation-delay:.17s}
+details.tac[open] .tsec:nth-child(5){animation-delay:.22s}
+details.tac[open] .tsec:nth-child(6){animation-delay:.27s}
+.tsec h5{
+  display:flex;align-items:center;gap:9px;margin:0 0 9px;
+  font-family:var(--display);font-size:11.5px;font-weight:700;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--ice-2);
+}
+.tsec h5::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(127,212,240,.34),transparent)}
+.tsec i.ri{width:15px;height:15px;flex:0 0 auto;color:var(--ice)}
+.tsec i.ri svg{width:100%;height:100%;fill:currentColor}
+.tsec[data-role="tank"] h5,.tsec[data-role="tank"] i.ri{color:#9CC6E0}
+.tsec[data-role="heal"] h5,.tsec[data-role="heal"] i.ri{color:#7FE3B0}
+.tsec[data-role="mdps"] h5,.tsec[data-role="mdps"] i.ri{color:#E8A87C}
+.tsec[data-role="rdps"] h5,.tsec[data-role="rdps"] i.ri{color:#B9A8E8}
+.tsec[data-role="spec"] h5,.tsec[data-role="spec"] i.ri{color:var(--gold)}
+.tsec ul{margin:0;padding-left:16px;list-style:none}
+.tsec>ul>li{position:relative;margin:0 0 8px;padding-left:2px;line-height:1.58;
+  font-size:14px;color:var(--dim)}
+.tsec>ul>li::before{content:"";position:absolute;left:-13px;top:.62em;width:5px;height:5px;
+  background:rgba(127,212,240,.5);transform:rotate(45deg)}
+.tsec>ul>li:last-child{margin-bottom:0}
+b.cue{color:#E4F1F9;font-weight:600}
+.tag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:2px;
+  font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;vertical-align:1px;white-space:nowrap}
+.tag.only{color:#9FB6C6;background:rgba(126,166,194,.14);border:1px solid rgba(126,166,194,.22)}
+.tag.not{color:#8FA4B2;background:none;border:0;padding:0;margin-left:7px;
+  font-style:italic;text-transform:none;letter-spacing:0;font-size:12px;opacity:.85}
+.tag.not::before{content:"\2212\00a0"}
+.bast{
+  display:block;margin:5px 0 0;padding:6px 10px 6px 11px;
+  border-left:2px solid var(--gold);border-radius:0 2px 2px 0;
+  background:linear-gradient(90deg,rgba(217,180,106,.12),rgba(217,180,106,.02));
+  font-size:12.5px;color:#D9C8A2;
+}
+.bast b{color:var(--gold);font-weight:700;letter-spacing:.05em;margin-right:7px;
+  text-transform:uppercase;font-size:10.5px}
+
+/* class / spec seats */
+li.seat{margin:0 0 13px !important}
+li.seat .seatname{
+  display:inline-block;margin-bottom:5px;font-family:var(--display);font-weight:600;
+  font-size:12.5px;letter-spacing:.07em;text-transform:uppercase;color:#CFE2EF;
+}
+li.seat .seatname b.cue{color:inherit}
+li.seat>ul{margin:0;padding-left:13px;border-left:1px solid rgba(126,166,194,.2)}
+li.seat>ul>li{position:relative;margin:0 0 6px;font-size:13.5px;line-height:1.56;color:var(--dim)}
+li.seat>ul>li:last-child{margin-bottom:0}
+li.seat.dk  .seatname{color:#E4697E}
+li.seat.pal .seatname{color:#F58CBA}
+li.seat.pri .seatname{color:#F2F2F2}
+li.seat.sha .seatname{color:#4E9BE8}
+li.seat.dru .seatname{color:#FF9B3D}
+li.seat.hun .seatname{color:#ABD473}
+li.seat.rog .seatname{color:#FFF569}
+li.seat.war .seatname{color:#C79C6E}
+li.seat.mag .seatname{color:#69CCF0}
+li.seat.wlk .seatname{color:#A796DC}
+li.seat.dk>ul {border-left-color:rgba(228,105,126,.4)}
+li.seat.pal>ul{border-left-color:rgba(245,140,186,.4)}
+li.seat.pri>ul{border-left-color:rgba(242,242,242,.3)}
+li.seat.sha>ul{border-left-color:rgba(78,155,232,.4)}
+li.seat.dru>ul{border-left-color:rgba(255,155,61,.4)}
+li.seat.hun>ul{border-left-color:rgba(171,212,115,.4)}
+li.seat.rog>ul{border-left-color:rgba(255,245,105,.35)}
+li.seat.war>ul{border-left-color:rgba(199,156,110,.4)}
+li.seat.mag>ul{border-left-color:rgba(105,204,240,.4)}
+li.seat.wlk>ul{border-left-color:rgba(167,150,220,.4)}
+
+.tacfoot{margin:22px 0 0;font-size:12.5px;color:var(--dim2,#8FA8BA);font-style:italic}
+@media(max-width:560px){
+  .tsec>ul{padding-left:14px}
+  .tac-hero{height:96px}
+  .rchip{padding:7px 10px;font-size:11px}
+  details.boss.tac .ans{padding-left:4px}
+}
+@media(prefers-reduced-motion:reduce){
+  .tsec,.tac-hero i.shard{animation:none}
+}
+
+/* ---------- tactics filter ---------- */
+.pickwrap{margin:0 0 18px}
+.picklabel{display:block;margin:0 0 7px;font-family:var(--display);font-size:10.5px;
+  letter-spacing:.17em;text-transform:uppercase;color:var(--silver)}
+.rolebar,.clsbar,.specbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 13px}
+.specbar[hidden]{display:none}
+.rchip,.cchip,.schip{
+  display:inline-flex;align-items:center;gap:7px;cursor:pointer;
+  padding:7px 12px;border-radius:2px;font-size:11.5px;font-weight:600;letter-spacing:.055em;
+  text-transform:uppercase;font-family:var(--display);
+  color:var(--silver);background:rgba(18,34,46,.72);
+  border:1px solid rgba(126,166,194,.24);
+  transition:color .2s,border-color .2s,background .2s,box-shadow .2s,transform .14s;
+}
+.rchip:hover,.cchip:hover,.schip:hover{color:#DCEAF4;border-color:rgba(127,212,240,.5);transform:translateY(-1px)}
+.rchip[aria-pressed="true"]{color:#06121B;background:linear-gradient(180deg,#A8E2F6,var(--ice));
+  border-color:var(--ice);box-shadow:0 0 15px rgba(127,212,240,.42)}
+.rchip .ri{width:13px;height:13px}
+.rchip .ri svg{width:100%;height:100%;fill:currentColor}
+.cchip::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;
+  box-shadow:0 0 8px currentColor;flex:0 0 auto}
+.cchip.dk{color:#E4697E}.cchip.pal{color:#F58CBA}.cchip.pri{color:#E9EEF2}.cchip.sha{color:#4E9BE8}
+.cchip.dru{color:#FF9B3D}.cchip.hun{color:#ABD473}.cchip.rog{color:#FFF569}.cchip.war{color:#C79C6E}
+.cchip.mag{color:#69CCF0}.cchip.wlk{color:#A796DC}
+.cchip[aria-pressed="true"]{background:rgba(127,212,240,.1);border-color:currentColor;
+  box-shadow:0 0 14px -2px currentColor}
+.schip{font-size:11px;padding:6px 11px}
+.schip[aria-pressed="true"]{color:#06121B;background:linear-gradient(180deg,#F0DFB4,var(--gold));
+  border-color:var(--gold);box-shadow:0 0 14px rgba(217,180,106,.45)}
+.schip .rtag{font-size:9.5px;opacity:.72;letter-spacing:.08em}
+.picknow{
+  display:flex;align-items:center;gap:9px;flex-wrap:wrap;
+  margin:0 0 18px;padding:9px 13px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(127,212,240,.1),rgba(127,212,240,.02));
+  border-left:2px solid var(--ice);font-size:13px;color:#CFE2EF;
+}
+.picknow b{color:var(--ice-2);font-family:var(--display);letter-spacing:.05em;text-transform:uppercase;font-size:12px}
+.picknow .cnt{margin-left:auto;font-size:11.5px;color:var(--silver);font-variant-numeric:tabular-nums}
+.tsec[hidden],li.seat[hidden],details.tac[hidden]{display:none !important}
+@media(max-width:560px){
+  .rchip,.cchip,.schip{padding:6px 9px;font-size:10.5px}
+  .picknow{font-size:12px}
+}
 </style>
 </head>
 <body>
@@ -753,6 +927,7 @@ h1[data-text]::after{
   <button class="tab" role="tab" id="t-bastion" aria-controls="p-bastion" aria-selected="true">Bastion</button>
   <button class="tab" role="tab" id="t-join"   aria-controls="p-join"   aria-selected="false">How to Join</button>
   <button class="tab" role="tab" id="t-nights" aria-controls="p-nights" aria-selected="false">Raid Nights</button>
+  <button class="tab" role="tab" id="t-tactics" aria-controls="p-tactics" aria-selected="false">Tactics</button>
   <button class="tab" role="tab" id="t-sr"     aria-controls="p-sr"     aria-selected="false">What is SR</button>
   <button class="tab" role="tab" id="t-howto"  aria-controls="p-howto"  aria-selected="false">How to SR</button>
   <button class="tab" role="tab" id="t-ranks"  aria-controls="p-ranks"  aria-selected="false">Ranks</button>
@@ -1038,9 +1213,1489 @@ h1[data-text]::after{
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>Wipe the raid on an avoidable fail</strong> and you lose your soft reserve on the spot, plus a loot ban for that wing. After the raid we decide between a warning, <strong>-1 Net SR</strong> for the next run, or a gkick. Feedback is posted in <strong>#logs-n-feedback</strong>.</p></div>
 </section>
 
-<!-- 04 WHAT IS SR -->
+<!-- 04 RAID TACTICS -->
+<section class="pane" id="p-tactics" role="tabpanel" aria-labelledby="t-tactics" hidden>
+  <h2><span class="num">04</span>Raid Tactics</h2>
+
+  <div class="tac-hero"><i class="shard" aria-hidden="true"></i><div class="th">
+    <b>ICC 25 Heroic</b><span>Every call of the plan, boss by boss</span></div></div>
+
+  <div class="key"><span class="mark">&#10022;</span><p>The raid plan the addon pushes, written out. <strong>Pick what you play</strong> and the page keeps only the lines that are yours. Seat names like <strong>Ret Pala 1</strong> mean whoever sits in that seat in the roster.</p></div>
+
+  <div class="pickwrap">
+    <span class="picklabel">By role</span>
+    <div class="rolebar"><button class="rchip" data-pick="all" aria-pressed="true"><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everything</button><button class="rchip" data-pick="role:tank" aria-pressed="false"><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</button><button class="rchip" data-pick="role:heal" aria-pressed="false"><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</button><button class="rchip" data-pick="role:mdps" aria-pressed="false"><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</button><button class="rchip" data-pick="role:rdps" aria-pressed="false"><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</button></div>
+    <span class="picklabel">Or pick your class</span>
+    <div class="clsbar"><button class="cchip war" data-pick="cls:war" aria-pressed="false">Warrior</button><button class="cchip pal" data-pick="cls:pal" aria-pressed="false">Paladin</button><button class="cchip dk" data-pick="cls:dk" aria-pressed="false">Death Knight</button><button class="cchip hun" data-pick="cls:hun" aria-pressed="false">Hunter</button><button class="cchip rog" data-pick="cls:rog" aria-pressed="false">Rogue</button><button class="cchip pri" data-pick="cls:pri" aria-pressed="false">Priest</button><button class="cchip sha" data-pick="cls:sha" aria-pressed="false">Shaman</button><button class="cchip dru" data-pick="cls:dru" aria-pressed="false">Druid</button><button class="cchip mag" data-pick="cls:mag" aria-pressed="false">Mage</button><button class="cchip wlk" data-pick="cls:wlk" aria-pressed="false">Warlock</button></div>
+    <div class="specbar" id="specbar" hidden><button class="schip" data-cls="pal" data-pick="spec:prot-pala" aria-pressed="false" hidden>Protection<span class="rtag">Tank</span></button><button class="schip" data-cls="pal" data-pick="spec:holy-pala" aria-pressed="false" hidden>Holy<span class="rtag">Healer</span></button><button class="schip" data-cls="pal" data-pick="spec:ret-pala" aria-pressed="false" hidden>Retribution<span class="rtag">Melee</span></button><button class="schip" data-cls="war" data-pick="spec:prot-war" aria-pressed="false" hidden>Protection<span class="rtag">Tank</span></button><button class="schip" data-cls="war" data-pick="spec:arms-war" aria-pressed="false" hidden>Arms<span class="rtag">Melee</span></button><button class="schip" data-cls="war" data-pick="spec:fury-war" aria-pressed="false" hidden>Fury<span class="rtag">Melee</span></button><button class="schip" data-cls="dk" data-pick="spec:blood-dk" aria-pressed="false" hidden>Blood<span class="rtag">Tank</span></button><button class="schip" data-cls="dk" data-pick="spec:frost-dk" aria-pressed="false" hidden>Frost<span class="rtag">Melee</span></button><button class="schip" data-cls="dk" data-pick="spec:unholy-dk" aria-pressed="false" hidden>Unholy<span class="rtag">Melee</span></button><button class="schip" data-cls="dru" data-pick="spec:bear-dru" aria-pressed="false" hidden>Guardian<span class="rtag">Tank</span></button><button class="schip" data-cls="dru" data-pick="spec:feral-dru" aria-pressed="false" hidden>Feral<span class="rtag">Melee</span></button><button class="schip" data-cls="dru" data-pick="spec:balance-dru" aria-pressed="false" hidden>Balance<span class="rtag">Ranged</span></button><button class="schip" data-cls="dru" data-pick="spec:resto-dru" aria-pressed="false" hidden>Restoration<span class="rtag">Healer</span></button><button class="schip" data-cls="pri" data-pick="spec:disc-pri" aria-pressed="false" hidden>Discipline<span class="rtag">Healer</span></button><button class="schip" data-cls="pri" data-pick="spec:holy-pri" aria-pressed="false" hidden>Holy<span class="rtag">Healer</span></button><button class="schip" data-cls="pri" data-pick="spec:shadow-pri" aria-pressed="false" hidden>Shadow<span class="rtag">Ranged</span></button><button class="schip" data-cls="sha" data-pick="spec:resto-sha" aria-pressed="false" hidden>Restoration<span class="rtag">Healer</span></button><button class="schip" data-cls="sha" data-pick="spec:ele-sha" aria-pressed="false" hidden>Elemental<span class="rtag">Ranged</span></button><button class="schip" data-cls="sha" data-pick="spec:enh-sha" aria-pressed="false" hidden>Enhancement<span class="rtag">Melee</span></button><button class="schip" data-cls="rog" data-pick="spec:rogue" aria-pressed="false" hidden>Rogue<span class="rtag">Melee</span></button><button class="schip" data-cls="hun" data-pick="spec:hunter" aria-pressed="false" hidden>Hunter<span class="rtag">Ranged</span></button><button class="schip" data-cls="mag" data-pick="spec:mage" aria-pressed="false" hidden>Mage<span class="rtag">Ranged</span></button><button class="schip" data-cls="wlk" data-pick="spec:warlock" aria-pressed="false" hidden>Warlock<span class="rtag">Ranged</span></button></div>
+  </div>
+
+  <div class="picknow"><b id="picknow">Everything</b><span id="picksub">all 12 bosses, every role</span><span class="cnt" id="pickcnt"></span></div>
+
+  <div class="rolebar"><button class="rchip openall" id="openall" aria-pressed="false">Open all bosses</button></div>
+  <p class="rhint">Lines with no time are standing tactics, read them before the pull. The gold notes are what Bastion shows you on screen.</p>
+
+  <div class="bosses">
+<details class="boss tac"><summary><span class="bn">01</span>Lord Marrowgar</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>stack exactly under the boss to avoid Coldflame; never in front of him, he cleaves <span class="tag not">not the tanks and the hunters</span></li>
+<li>watch the Bone Storm cast: run to the hunter 2 seconds before it <span class="tag not">not the tanks and the hunters</span></li>
+<li><b class="cue">Pull:</b> get under the boss  <span class="bast"><b>Bastion</b>Coldflame icon beats in the middle of the screen; addon only</span> <span class="tag not">not the tanks and the hunters</span></li>
+<li><b class="cue">Bone Storm (2 s before):</b> run to the hunter  <span class="bast"><b>Bastion</b>arrow to the nearest hunter</span> <span class="tag not">not the tanks and the hunters</span></li>
+<li><b class="cue">Bone Storm:</b> the boss bounces between the tank and the hunters: keep chasing him  <span class="tag only">addon only</span> <span class="tag not">not the tanks and the hunters</span></li>
+<li><b class="cue">Bone Storm ends:</b> get under the boss  <span class="bast"><b>Bastion</b>Coldflame icon beats in the middle of the screen; addon only</span> <span class="tag not">not the tanks and the hunters</span></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li><b class="cue">Bone Spikes spawn:</b> DPS hunter spike  <span class="bast"><b>Bastion</b>only when a hunter has Impaled; addon only</span></li>
+<li><b class="cue">Bone Storm:</b> chase the boss and stop casting for the whole Bone Storm  <span class="bast"><b>Bastion</b>full warning &quot;CHASE THE BOSS: STOP CASTING&quot; (+ yards if further than 20); addon only</span> <span class="tag not">not the hunters</span></li>
+<li><b class="cue">Bone Storm:</b> focus the Bone Spikes  <span class="tag only">addon only</span></li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li><b class="cue">Bone Spikes spawn:</b> DPS spikes  <span class="bast"><b>Bastion</b>Bone Spike icon beats in the middle of the screen; addon only</span> <span class="tag not">not the warriors</span></li>
+<li><b class="cue">Bone Storm:</b> chase the boss: stay within 20 yards for the whole Bone Storm  <span class="bast"><b>Bastion</b>full warning &quot;CHASE THE BOSS&quot; (+ yards if further than 20); addon only</span></li>
+<li><b class="cue">Bone Storm:</b> focus the Bone Spikes  <span class="tag only">addon only</span></li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li><b class="cue">Bone Storm:</b> chase the boss: stay within 20 yards for the whole Bone Storm  <span class="bast"><b>Bastion</b>full warning &quot;CHASE THE BOSS&quot; (+ yards if further than 20); addon only</span></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>stand on your assigned flare; keep the boss facing away from the raid (he cleaves)</li>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="holy-pala ret-pala">
+<span class="seatname"><b class="cue">Holy Pala 1, Ret Pala 1</b></span><ul>
+<li>Aura Mastery: 1. [Ret Pala 1] (Bone Storm starts, Frost), 2. [Holy Pala 1] (6s into Bone Storm, Frost).</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Prot Pala 1] (Bone Storm starts), 2. [Holy Pala 1] (6s into Bone Storm).</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>Devotion Aura</li>
+<li><b class="cue">Bone Storm #1:</b> Divine Sacrifice - Bone Storm starts</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>Concentration Aura</li>
+<li><b class="cue">Bone Storm (6 s after) #1:</b> Divine Sacrifice - 6s into Bone Storm</li>
+<li><b class="cue">Bone Storm (6 s after) #1:</b> Aura Mastery (Frost Resistance) - 6s into Bone Storm</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>Frost Resistance Aura</li>
+<li><b class="cue">Bone Storm #1:</b> Aura Mastery (Frost Resistance) - Bone Storm starts</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li><b class="cue">Pull (2 s after):</b> Heroism - 2 seconds after the pull</li>
+<li><b class="cue">Bone Storm #1:</b> Mana Tide Totem - mana combo in Bone Storm</li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li><b class="cue">Pull (2 s before):</b> Misdirection on Blood DK 1 (then whenever ready)</li>
+<li>stand on your assigned flare; the raid runs to you 2 seconds before Bone Storm</li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogues</b></span><ul>
+<li><b class="cue">Pull (2 s before):</b> Tricks of the Trade on Blood DK 1 (then whenever ready)</li>
+</ul></li>
+<li class="seat war" data-k="prot-war arms-war fury-war">
+<span class="seatname"><b class="cue">Warriors</b></span><ul>
+<li>start the fight with Whirlwind so it lines up with the Bone Spikes</li>
+<li><b class="cue">Bone Spikes spawn (2 s before):</b> queue your Cleave  <span class="bast"><b>Bastion</b>Cleave icon beats in the middle of the screen; addon only</span></li>
+<li><b class="cue">Bone Spikes spawn:</b> Cleave the spikes  <span class="bast"><b>Bastion</b>Cleave icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Rets</b></span><ul>
+<li>swap to Seal of Command 2 seconds before the spikes spawn, and back when they are dead</li>
+<li><b class="cue">Bone Spikes spawn (2 s before):</b> swap to Seal of Command  <span class="tag only">addon only</span></li>
+<li><b class="cue">Bone Spikes spawn:</b> swap back your seal  <span class="bast"><b>Bastion</b>when nobody has Impaled any more; addon only</span></li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li><b class="cue">Bone Storm #1:</b> Hymn of Hope - mana combo in Bone Storm</li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">02</span>Lady Deathwhisper</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>your group number is your side (the raid leader assigns it)</li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li>stand in the centre</li>
+<li>[Phase 1] <b class="cue">Adds wave:</b> swap to the adds</li>
+<li>[Phase 2] stay spread; a Shade on someone next to you: you move too</li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li>[Phase 1] <b class="cue">Adds wave:</b> swap to the adds</li>
+<li>[Phase 2] <b class="cue">Mana Barrier down (phase 2):</b> cleave the adds under the boss <span class="tag not">not the rogues and Feral Druid 1</span></li>
+<li>[Phase 2] Shade on you: move away from the group, or just keep following the boss</li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li>[Phase 2] stay spread; a Shade on someone next to you: you move too</li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Holy Pala 1], 2. [Prot Pala 1].</li>
+<li>[Phase 2] Divine Sacrifice - if 2 Shades go into the melee, in this order <em>in turn: Holy Pala 1, Prot Pala 1</em></li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>Devotion Aura</li>
+<li>[Phase 2] <b class="cue">Mana Barrier down (phase 2):</b> taunt every add and bring them under the boss</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>Concentration Aura</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>Shadow Resistance Aura in phase 1, Frost Resistance in phase 2</li>
+<li>[Phase 2] <b class="cue">Mana Barrier down (phase 2):</b> swap Shadow to Frost Resistance Aura</li>
+<li>[Phase 2] <b class="cue">Frostbolt Volley:</b> Aura Mastery (Frost Resistance) - if Frostbolt Volley goes off</li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunter 1</b></span><ul>
+<li>[Phase 1] <b class="cue">Adds wave:</b> Misdirection on Prot Pala 1 - the adds, every wave</li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogue 1</b></span><ul>
+<li>[Phase 1] <b class="cue">Adds wave:</b> Tricks of the Trade on Prot Pala 1 - the adds, every wave</li>
+</ul></li>
+<li class="seat dk" data-k="frost-dk unholy-dk">
+<span class="seatname"><b class="cue">DK 1</b></span><ul>
+<li>[Phase 1] <b class="cue">Adds wave:</b> Death Grip - the add on the stairs to a side, before it casts its shield</li>
+<li>[Phase 2] Army of the Dead - on the adds if the Prot Pala is mind-controlled</li>
+<li>[Phase 2] <b class="cue">Frostbolt (interrupt) #odd:</b> Mind Freeze - Frostbolt (1st, 3rd, 5th ...)</li>
+</ul></li>
+<li class="seat " data-k="bear-dru feral-dru balance-dru resto-dru disc-pri holy-pri shadow-pri">
+<span class="seatname"><b class="cue">Druids, Priests</b></span><ul>
+<li>[Phase 1 + Phase 2] Mind Control pairs: nobody seated yet  <span class="bast"><b>Bastion</b>arrow to your partner, red while apart</span></li>
+</ul></li>
+<li class="seat dru" data-k="bear-dru feral-dru balance-dru resto-dru">
+<span class="seatname"><b class="cue">Druids</b></span><ul>
+<li>[Phase 1 + Phase 2] <b class="cue">Dominate Mind:</b> Cyclone - the mind-controlled raider at once (a Searing Mind or Starfall from them can wipe us)</li>
+<li>[Phase 1 + Phase 2] Rebirth - battle res at once</li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li>[Phase 1 + Phase 2] <b class="cue">Dominate Mind:</b> Polymorph - the mind-controlled raider (or decurse) if the druids are slow or controlled</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li>[Phase 1] Mana Tide Totem - mana combo when Lady is at 10% mana (the shield is about to break)  <span class="bast"><b>Bastion</b>when the boss is at 10% mana</span></li>
+<li>[Phase 2] <b class="cue">Mana Barrier down (phase 2):</b> Heroism</li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li>[Phase 1] Hymn of Hope - mana combo when Lady is at 10% mana (the shield is about to break)  <span class="bast"><b>Bastion</b>when the boss is at 10% mana</span></li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunter 2</b></span><ul>
+<li>[Phase 2] <b class="cue">Mana Barrier down (phase 2):</b> Misdirection on Blood DK 1 - the boss, and again every time it is ready</li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogue 2</b></span><ul>
+<li>[Phase 2] <b class="cue">Mana Barrier down (phase 2):</b> Tricks of the Trade on Blood DK 1 - the boss, and again every time it is ready</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>[Phase 2] <b class="cue">Mana Barrier down (phase 2):</b> move the boss in a square around the platform (see the picture)</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala ret-pala">
+<span class="seatname"><b class="cue">Paladins</b></span><ul>
+<li>[Phase 2] <b class="cue">Mana Barrier down (phase 2):</b> Hand of Salvation - on the top DPS and the Warriors</li>
+</ul></li>
+<li class="seat war" data-k="prot-war arms-war fury-war">
+<span class="seatname"><b class="cue">Warr 1</b></span><ul>
+<li>[Phase 2] <b class="cue">Frostbolt (interrupt) #even:</b> Pummel - Frostbolt (2nd, 4th, 6th ...)</li>
+</ul></li>
+<li class="seat " data-k="resto-sha ret-pala mage">
+<span class="seatname"><b class="cue">Resto Shaman 1, Ret Pala 2, Mage 1</b></span><ul>
+<li>[Phase 2] <b class="cue">Frostbolt (interrupt):</b> interrupt Frostbolt if the kick was missed  <span class="tag only">addon only</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri holy-pri shadow-pri">
+<span class="seatname"><b class="cue">Priests</b></span><ul>
+<li>[Phase 2] Mass Dispel after the Frostbolt Volley  <span class="bast"><b>Bastion</b>flash when Frostbolt Volley casts</span></li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>[Phase 1 + Phase 2] Innervate on Holy Pala 1 - when they are below 70% mana (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>[Phase 1 + Phase 2] Innervate on Resto Shaman 1 - when they are below 70% mana (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>[Phase 1 + Phase 2] Innervate on Disc Priest 1 - when they are below 70% mana (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">03</span>Gunship Battle</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>[Pre-Gunship] pre-pull: go to the spot (the arrow stays until you are there)  <span class="bast"><b>Bastion</b>arrow to your pre-pull spot, gone once you are there; addon only</span></li>
+<li>[Pre-Gunship] pull timer 20: mount up, nobody steps to the front <span class="tag not">not Prot Pala 1 and Holy Pala 1</span></li>
+<li>[Pre-Gunship] run to the wall gap where the drake spawns <span class="tag not">not Prot Pala 1</span></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li>[Pre-Gunship] nuke the drake</li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li>[Pre-Gunship] nuke the drake</li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>[Pre-Gunship] pull timer 20: mount up and start running at 5</li>
+<li>[Pre-Gunship] pull all adds to the wall gap behind the drake</li>
+<li>[Gunship] you are staying on our ship and taking the adds</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>[Pre-Gunship] Hand of Freedom on Prot Pala 1 - pull timer 20: mount up and run with him at 5 (Nitro Boosts); dispel him and Freedom him when he is slowed (before the stairs)</li>
+<li>[Pre-Gunship] Divine Sacrifice - when the drake hits hard</li>
+<li>[Gunship] Beacon on the Blood DK, heal the Prot Pala</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>[Pre-Gunship] take the drake, face it away from us</li>
+<li>[Gunship] jump to the enemy ship and tank there</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala holy-pala">
+<span class="seatname"><b class="cue">Rets, Holy Pala 1</b></span><ul>
+<li>[Pre-Gunship] Hands of Protection and Salvation</li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li>[Gunship] the raid leader calls 1 or 2 mages: wait for the call</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li>[Gunship] <b class="cue">Pull (60 s after):</b> Mana Tide Totem - mana combo, 1 minute in</li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li>[Gunship] <b class="cue">Pull (60 s after):</b> Hymn of Hope - mana combo, 1 minute in</li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>[Gunship] <b class="cue">Battle-mage: Below Zero #2:</b> Pain Suppression on Blood DK 1 - on the 2nd mage, if we do 2 mages</li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">04</span>Deathbringer Saurfang</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li><b class="cue">Pull:</b> spread: nobody within 12.5 yards of you (Blood Nova)  <span class="bast"><b>Bastion</b>spread warning naming who is within 12.5 yards; addon only</span> <span class="tag not">not the boomkins</span></li>
+<li><b class="cue">Blood Beasts:</b> cleave or kill the beasts one by one</li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li><b class="cue">Blood Beasts:</b> cleave or kill the beasts one by one <span class="tag not">not the warriors and DK 1</span></li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="prot-pala holy-pala ret-pala">
+<span class="seatname"><b class="cue">Paladins</b></span><ul>
+<li>Hand of Protection: Rets + Prot on the squares, whoever clicks first; Holy only on the Mark, no squares</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Holy Pala 1], 2. [Prot Pala 1].</li>
+<li>Divine Sacrifice - when it looks bad (Marks, Blood Nova) <em>in turn: Holy Pala 1, Prot Pala 1</em></li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>Devotion Aura</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>Concentration Aura</li>
+<li><b class="cue">Mark of the Fallen Champion #1:</b> Beacon of Light on the 1st Mark</li>
+<li>Hand of Protection - only on the Mark of the Fallen Champion target (by hand, no squares)</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>Retribution Aura</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li><b class="cue">Pull (2 s after):</b> Heroism - 2 seconds after the pull</li>
+<li><b class="cue">Pull (75 s after):</b> Mana Tide Totem - mana combo, 1:15 in</li>
+<li><b class="cue">Mark of the Fallen Champion #2:</b> Earth Shield on the 2nd Mark</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>tank the boss from the start</li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li><b class="cue">Pull (75 s after):</b> Hymn of Hope - mana combo, 1:15 in</li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li><b class="cue">Pull (2 s before):</b> Misdirection on Blood DK 1</li>
+<li><b class="cue">Blood Beasts (3 s before):</b> Frost Trap - trap ready</li>
+<li><b class="cue">Blood Beasts:</b> Kill Shot the beasts with the class-guides macro, and Explosive Trap on them</li>
+<li>keep Aimed Shot on the boss the whole fight</li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogues</b></span><ul>
+<li><b class="cue">Pull (2 s before):</b> Tricks of the Trade on Blood DK 1</li>
+<li><b class="cue">Blood Beasts:</b> Killing Spree - on a beast</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala prot-pala">
+<span class="seatname"><b class="cue">Rets, Prot Pala 1</b></span><ul>
+<li><b class="cue">Blood Beasts (1 s before):</b> swap to Seal of Command 1s before the adds, save Divine Storm for them  <span class="bast"><b>Bastion</b>seal:20375</span></li>
+<li><b class="cue">Blood Beasts:</b> back to Seal of Vengeance once no beast is within 20 yards  <span class="bast"><b>Bastion</b>sealback:20; addon only</span></li>
+<li>Hand of Protection - on ranged casters with Boiling Blood or a Mark: whoever clicks first (not melee or hunters unless dying)  <span class="bast"><b>Bastion</b>HoP squares (Mark first, then Boiling Blood), whoever clicks first</span></li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala ret-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Ret Pala 1, Ret Pala 2</b></span><ul>
+<li><b class="cue">Blood Beasts #odd:</b> Hammer of Justice - a beast at its spawn spot (odd sets)</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Rets</b></span><ul>
+<li><b class="cue">Blood Beasts:</b> Avenging Wrath - on the beasts (taking turns per wave) <em>in turn: Ret Pala 1, Ret Pala 2, Ret Pala 3</em></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Boomkins</b></span><ul>
+<li>save Starfall for the beasts</li>
+<li>Typhoon - only when the raid leader calls for it, not randomly</li>
+<li>stack in the centre, on top of each other</li>
+<li><b class="cue">Blood Beasts:</b> Starfall - on the beast spawn</li>
+</ul></li>
+<li class="seat dk" data-k="frost-dk unholy-dk">
+<span class="seatname"><b class="cue">DK 1</b></span><ul>
+<li><b class="cue">Blood Beasts:</b> spread your diseases on the beasts (Pestilence)</li>
+<li>Army of the Dead - when the raid leader asks</li>
+</ul></li>
+<li class="seat war" data-k="prot-war arms-war fury-war">
+<span class="seatname"><b class="cue">Warriors</b></span><ul>
+<li><b class="cue">Blood Beasts:</b> cleave the beasts</li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li><b class="cue">Mark of the Fallen Champion:</b> Power Word: Shield - on the marks</li>
+<li><b class="cue">Frenzy (30%):</b> Pain Suppression on Blood DK 1 - when the boss gets big</li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">05</span>Festergut</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li><b class="cue">Pull:</b> spread: nobody within 10 yards of you (Vile Gas), stack only for the spores  <span class="bast"><b>Bastion</b>spread warning naming who is within 10 yards, paused while anyone has Gas Spore, ranged standing in the melee get a yell; addon only</span></li>
+<li>spread for Vile Gas; after the spores (Inoculated) move away from the healers</li>
+<li><b class="cue">Gas Spore:</b> move to the flares <span class="tag not">not the mages and Shadow Priest 1</span></li>
+<li>watch out for Malleable Goo</li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li>start on the left leg, right leg if Goo is on melee; follow the melee marked {square}</li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Rets</b></span><ul>
+<li>Aura Mastery (Shadow) after the Blighted Spores: 1st [Ret Pala 3], 2nd [Ret Pala 1], 3rd [Ret Pala 2]</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>Pungent Blight: [Holy Pala 1] Aura Mastery (Shadow) + Divine Sacrifice</li>
+<li>Concentration Aura</li>
+<li><b class="cue">Pungent Blight (1 s before):</b> Divine Sacrifice</li>
+<li><b class="cue">Pungent Blight (1 s before):</b> Aura Mastery (Shadow Resistance)</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li><b class="cue">Pull (2 s after):</b> Heroism - 2 seconds after the pull</li>
+<li><b class="cue">Pull (60 s after):</b> Mana Tide Totem - mana combo, 1 minute in</li>
+<li>left flare (spores)</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>Devotion Aura</li>
+<li>Divine Protection - taunt with it when the main tank nears 10 Gastric Bloat stacks</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>Shadow Resistance Aura</li>
+<li><b class="cue">Gas Spore (11 s after) #2:</b> Aura Mastery (Shadow Resistance) - 2nd Blighted Spores</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>tank the boss</li>
+<li><b class="cue">Gastric Bloat (1.5 s before):</b> Anti-Magic Shell - 1.5 seconds before Gastric Bloat  <span class="bast"><b>Bastion</b>Anti-Magic Shell icon beats in the middle of the screen</span></li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li><b class="cue">Pull (60 s after):</b> Hymn of Hope - mana combo, 1 minute in</li>
+<li><b class="cue">Pungent Blight:</b> Dispersion</li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>right flare (spores)</li>
+<li>Pain Suppression - on the tank with 8 Gastric Bloat stacks (Bastion calls the name)  <span class="bast"><b>Bastion</b>red line &quot;PAIN SUPPRESSION ON &lt;TANK&gt;: n GASTRIC BLOAT&quot; at 8 stacks, while Pain Suppression is ready</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 3</b></span><ul>
+<li><b class="cue">Gas Spore (11 s after) #1:</b> Aura Mastery (Shadow Resistance) - 1st Blighted Spores</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 2</b></span><ul>
+<li><b class="cue">Gas Spore (11 s after) #3:</b> Aura Mastery (Shadow Resistance) - 3rd Blighted Spores</li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li><b class="cue">Pungent Blight (1 s before):</b> skip the spore stacks; Ice Block 1 second before Pungent Blight</li>
+</ul></li>
+<li class="seat dru" data-k="bear-dru feral-dru balance-dru resto-dru">
+<span class="seatname"><b class="cue">Druids</b></span><ul>
+<li><b class="cue">Pungent Blight:</b> Barkskin</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk frost-dk unholy-dk">
+<span class="seatname"><b class="cue">Death Knights</b></span><ul>
+<li><b class="cue">Pungent Blight:</b> Anti-Magic Shell</li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">06</span>Rotface</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>we are NOT merging <span class="tag not">not the tanks</span></li>
+<li>ooze on you: do not panic, do not face it to melee, move little or not at all <span class="tag not">not the tanks</span></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li><b class="cue">Pull:</b> spread: nobody within 10 yards of you (Vile Gas), stay out of the melee  <span class="bast"><b>Bastion</b>spread warning naming who is within 10 yards, ranged standing in the melee get a yell; addon only</span></li>
+<li>Disease on you: after the dispel, step BACK so the ooze does not spit into the melee  <span class="bast"><b>Bastion</b>big text while you have Mutated Infection</span></li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li>Disease on you: pick one side of the boss and do NOT move  <span class="bast"><b>Bastion</b>big text while you have Mutated Infection</span></li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Holy Pala 1] (1st Slime Spray), 2. [Prot Pala 1] (2nd Slime Spray).</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li><b class="cue">Pull (2 s after):</b> Heroism - 2 seconds after the pull</li>
+<li><b class="cue">Pull (60 s after):</b> Mana Tide Totem - mana combo, 1 minute in</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>Devotion Aura</li>
+<li>backup if an accidental merge happens; do not collect every ooze</li>
+<li><b class="cue">Slime Spray #2:</b> Divine Sacrifice - 2nd Slime Spray</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>Concentration Aura</li>
+<li><b class="cue">Slime Spray #1:</b> Divine Sacrifice - 1st Slime Spray</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>Shadow Resistance Aura</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>tank the boss</li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li><b class="cue">Pull (60 s after):</b> Hymn of Hope - mana combo, 1 minute in</li>
+<li>Dispersion - if the Slime Spray is on you</li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li>Ice Block - if the Slime Spray is on you and the healing is behind</li>
+</ul></li>
+<li class="seat wlk" data-k="warlock">
+<span class="seatname"><b class="cue">Warlocks</b></span><ul>
+<li>Demonic Circle: Teleport - out of the Slime Spray if it is on you</li>
+</ul></li>
+<li class="seat dru" data-k="bear-dru feral-dru balance-dru resto-dru">
+<span class="seatname"><b class="cue">Druids</b></span><ul>
+<li>Barkskin - if the Slime Spray is on you  <span class="bast"><b>Bastion</b>when Slime Spray hits you</span></li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li>Disengage - to the side, out of the Slime Spray, if it is on you</li>
+<li>Freezing Arrow - on the small oozes: it helps the ranged, the healers and the melee (then whenever ready)</li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>Divine Hymn - if it looks bad</li>
+<li>Power Word: Shield - shield the Vile Gas targets and the people being spat on (Bastion shows the names)  <span class="bast"><b>Bastion</b>red line with the names being spat on (Slime Spray) and the Vile Gas targets, while it lasts</span></li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">07</span>Professor Putricide</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>watch Choking Gas and Malleable Goo; stay within 15 yards of others for Unbound Plague</li>
+<li><b class="cue">Malleable Goo (2 s before):</b> Malleable Goo in 2 seconds  <span class="bast"><b>Bastion</b>small icon 2 s before; addon only</span></li>
+<li><b class="cue">Choking Gas Bomb (2 s before):</b> Choking Gas Bomb in 2 seconds  <span class="bast"><b>Bastion</b>small icon 2 s before; addon only</span></li>
+<li>[Phase 1 + Phase 2] Red ooze (Gas Cloud) on you: run from it (Nitro Boosts, Blink, Cat Form + Dash, Sprint ...)</li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li>stack on the far flare near the red ooze pillar; go to flare 2 for puddles or Goo, back as soon as they are gone (so you swap to red at once and stay far from green)</li>
+<li>green ooze picks someone: help soak, back to the wall (heroic: if you have Ooze Variable); Gas Variable: DPS red at once  <span class="bast"><b>Bastion</b>Putricide helper (table,soak,yell,dps,early)</span></li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li>stay on the boss until the oozes pick a target, then swap by your debuff</li>
+<li>green ooze picks someone: help soak, back to the wall (heroic: if you have Ooze Variable); Volatile Experiment: DPS the ooze your Variable says  <span class="bast"><b>Bastion</b>Putricide helper (table,soak,yell,dps)</span></li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li>green ooze picks someone: help soak, back to the wall (heroic: if you have Ooze Variable)  <span class="bast"><b>Bastion</b>Putricide helper (table,soak)</span></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Holy Pala 1] (Volatile Ooze (green)), 2. [Prot Pala 1] (Volatile Ooze (green)).</li>
+<li>[Phase 1 + Phase 2] <b class="cue">Volatile Ooze (green):</b> Divine Sacrifice - the explosion: 1st Holy Pala, then Prot Pala <em>in turn: Holy Pala 1, Prot Pala 1</em></li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala ret-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1, Ret Pala 1, Ret Pala 2</b></span><ul>
+<li>Hand of Protection: 1. [Ret Pala 1] (Volatile Ooze (green)), 2. [Ret Pala 2] (Volatile Ooze (green)), 3. [Holy Pala 1] (Volatile Ooze (green)), 4. [Prot Pala 1] (Volatile Ooze (green)).</li>
+<li>[Phase 1 + Phase 2] <b class="cue">Volatile Ooze (green):</b> Hand of Protection - on the green ooze target when the ooze is 25 yards from them and they did not drop it (their square goes yellow when the ooze picks them, red and beating at 25 yards; if the one before you missed it, use yours)</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>tank the boss between the table and the pillar near green (Choking Gas)</li>
+<li>[Phase 1] do not move the boss from the table (flares are set for you)</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>take the Abomination</li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li>[Phase 1 + Phase 2] Green ooze on you: Blink when it is 25 yards close (Ice Block if Blink is down)</li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri holy-pri shadow-pri">
+<span class="seatname"><b class="cue">Priests</b></span><ul>
+<li>[Phase 1 + Phase 2] Green ooze on you: Fade when it is 25 yards close</li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogues</b></span><ul>
+<li>[Phase 1 + Phase 2] Green ooze on you: Vanish when it is 25 yards close</li>
+</ul></li>
+<li class="seat dru" data-k="bear-dru feral-dru balance-dru resto-dru">
+<span class="seatname"><b class="cue">Druids</b></span><ul>
+<li>[Phase 1 + Phase 2] Green ooze on you: Shadowmeld when it is 25 yards close, and do NOT leave it</li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li>[Phase 1 + Phase 2] Green ooze on you: Feign Death when it is 25 yards close</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala ret-pala">
+<span class="seatname"><b class="cue">Paladins</b></span><ul>
+<li>[Phase 1 + Phase 2] Green ooze on you: Divine Shield when it is 25 yards close</li>
+<li>[Phase 1 + Phase 2] Putricide squares: left click Hand of Protection, right click Hand of Sacrifice (the ooze target&#x27;s square beats when it is time)</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li>[Phase 3] <b class="cue">Guzzle Potions (phase 3):</b> Heroism - at 35%</li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>[Phase 1 + Phase 2] Power Word: Shield (Rank 1) - rank 1 on the Abomination whenever it has no Weakened Soul (Bastion flashes it)  <span class="bast"><b>Bastion</b>flashes &quot;RANK 1 SHIELD ABO&quot; (PW:S icon) when the Abomination has no Weakened Soul, again 1 s after it fades</span></li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">08</span>Blood Prince Council</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>Empowered Shock Vortex: anyone within 12 yards of you gets yelled (with their class)  <span class="bast"><b>Bastion</b>yells who stood too close to your vortex</span> <span class="tag not">not the tanks</span></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li>inner circle</li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Prot Pala 1] (Empowered Shock Vortex), 2. [Holy Pala 1].</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li><b class="cue">Pull (2 s after):</b> Heroism - 2 seconds after the pull</li>
+<li><b class="cue">Pull (60 s after):</b> Mana Tide Totem - mana combo, 1 minute in</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>Devotion Aura</li>
+<li><b class="cue">Empowered Shock Vortex (2 s before):</b> Divine Sacrifice - 2 seconds before the Empowered Shock Vortex spread</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>Shadow Resistance Aura</li>
+<li>Divine Sacrifice - when the raid&#x27;s Shadow Prison stacks pass 100 (a Kinetic Bomb landed); not around the vortex, the Prot has that  <span class="bast"><b>Bastion</b>call when the raid&#x27;s Shadow Prison stacks reach 100 (not near a vortex)</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 2</b></span><ul>
+<li>Concentration Aura</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>Fire Resistance Aura</li>
+<li><b class="cue">Empowered Flame (Ball of Inferno Flame):</b> Aura Mastery (Fire Resistance) - when Taldaram casts the Ball of Inferno Flame</li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li><b class="cue">Pull (60 s after):</b> Hymn of Hope - mana combo, 1 minute in</li>
+<li><b class="cue">Empowered Shock Vortex (1 s before):</b> spread &amp; use Dispersion  <span class="bast"><b>Bastion</b>Dispersion icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Rets</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (2 s before):</b> spread: spot 2, left mirror, really left on the wall  <span class="bast"><b>Bastion</b>arrow to the saved spot 2</span></li>
+<li><b class="cue">Empowered Shock Vortex (1 s before):</b> spread &amp; use Divine Shield  <span class="bast"><b>Bastion</b>Divine Shield icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogues</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (2 s before):</b> spread: spot 3, left mirror  <span class="bast"><b>Bastion</b>arrow to the saved spot 3</span></li>
+<li><b class="cue">Empowered Shock Vortex (1 s before):</b> spread &amp; use Feint  <span class="bast"><b>Bastion</b>Feint icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat war" data-k="prot-war arms-war fury-war">
+<span class="seatname"><b class="cue">Warriors</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (2 s before):</b> spread: spot 4, centre mirror at the back  <span class="bast"><b>Bastion</b>arrow to the saved spot 4</span></li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (2 s before):</b> spread: spot 6, right back mirror  <span class="bast"><b>Bastion</b>arrow to the saved spot 6</span></li>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dk" data-k="frost-dk unholy-dk">
+<span class="seatname"><b class="cue">DK 1</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (2 s before):</b> spread: spot 7, right back mirror, far right  <span class="bast"><b>Bastion</b>arrow to the saved spot 7</span></li>
+<li><b class="cue">Empowered Shock Vortex (1 s before):</b> spread &amp; use Icebound Fortitude  <span class="bast"><b>Bastion</b>Icebound Fortitude icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat dru" data-k="bear-dru feral-dru balance-dru resto-dru">
+<span class="seatname"><b class="cue">Druids</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (1 s before):</b> spread &amp; use Barkskin  <span class="bast"><b>Bastion</b>Barkskin icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (1 s before):</b> spread &amp; use Ice Block  <span class="bast"><b>Bastion</b>Ice Block icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (1 s before):</b> spread &amp; use Deterrence  <span class="bast"><b>Bastion</b>Deterrence icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat " data-k="prot-war arms-war fury-war warlock">
+<span class="seatname"><b class="cue">Warriors, Warlocks</b></span><ul>
+<li><b class="cue">Empowered Shock Vortex (1 s before):</b> spread (no defensive for you here)  <span class="bast"><b>Bastion</b>Empowered Shock Vortex icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat wlk" data-k="warlock">
+<span class="seatname"><b class="cue">Lock 1</b></span><ul>
+<li>Curse of Tongues - on Keleseth whenever he has more than 1 HP (the active prince)  <span class="bast"><b>Bastion</b>warning while the active prince is missing the curse</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri holy-pri shadow-pri">
+<span class="seatname"><b class="cue">Priests</b></span><ul>
+<li>Mass Dispel the Glittering Sparks  <span class="bast"><b>Bastion</b>flash when Glittering Sparks lands</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>Pain Suppression on Prot Pala 1 - when he asks</li>
+<li>Pain Suppression - on the Keleseth tank or the Prot Paladin when Taldaram becomes active, so they can soak the damage on the transition</li>
+<li>Prayer of Healing - heals the party even when they are out of range</li>
+</ul></li>
+<li class="seat " data-k="hunter warlock">
+<span class="seatname"><b class="cue">Hunters, Lock 1</b></span><ul>
+<li><b class="cue">Kinetic Bomb:</b> Kinetic Bomb (1st, 2nd, 3rd) <em>in turn: Hunter 1, Hunter 2, Lock 1</em></li>
+</ul></li>
+<li class="seat " data-k="balance-dru warlock">
+<span class="seatname"><b class="cue">Balance Druid 1, Lock 2</b></span><ul>
+<li>other comp: 2nd Kinetic Bomb (2nd warlock, or the Balance druid)</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>Anti-Magic Shell - save it for the active Keleseth</li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">09</span>Blood-Queen Lana&#x27;thel</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>we pull at the platform</li>
+<li>[Ground phase] Swarming Shadows path: 1st, 2nd, 3rd each have their spot (the arrow shows it)  <span class="bast"><b>Bastion</b>arrow along the saved Swarming Shadows path</span></li>
+<li>stack on the raid leader&#x27;s player, within 3.5 yards  <span class="bast"><b>Bastion</b>arrow to the player the raid leader picked, warning past 3.5 yards</span> <span class="tag not">not the tanks</span></li>
+<li>[Air phase] air phase: spread, 8 yards apart  <span class="bast"><b>Bastion</b>air phase spread warning, 8 yards</span> <span class="tag not">not the tanks</span></li>
+<li>[After the air phase] <b class="cue">Bloodbolt Whirl (8 s after):</b> run back to the centre and stack: the link is coming <span class="tag not">not the tanks</span></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1, Ret Pala 2</b></span><ul>
+<li>Aura Mastery: 1. [Ret Pala 1] (1st air phase, Shadow), 2. [Ret Pala 2] (2nd air phase, Shadow).</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Prot Pala 1] (1st air phase), 2. [Holy Pala 1] (2nd air phase).</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>Devotion Aura</li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1.5 s before) #1:</b> Divine Sacrifice - 1st air phase</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>Concentration Aura</li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1.5 s before) #2:</b> Divine Sacrifice - 2nd air phase</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>Shadow Resistance Aura</li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1.5 s before) #1:</b> Aura Mastery (Shadow Resistance) - 1st air phase</li>
+</ul></li>
+<li class="seat " data-k="ret-pala shadow-pri">
+<span class="seatname"><b class="cue">Ret Pala 1, Shadow Priest 1</b></span><ul>
+<li>Bite priority (then the top DPS) <em>in turn: Shadow Priest 1, Ret Pala 1</em></li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala ret-pala">
+<span class="seatname"><b class="cue">Paladins</b></span><ul>
+<li>[Ground phase] Swarming Shadows on you: Divine Shield to skip the flames (no bubble: run with the fire close to the wall)</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk frost-dk unholy-dk">
+<span class="seatname"><b class="cue">Death Knights</b></span><ul>
+<li>[Ground phase] Swarming Shadows on you: Anti-Magic Shell to skip the flames (on cooldown: run with the fire close to the wall)</li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li>[Ground phase] Swarming Shadows on you: Ice Block to skip the flames (on cooldown: Blink, run with the fire close to the wall)</li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Ice Block  <span class="bast"><b>Bastion</b>Ice Block icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogues</b></span><ul>
+<li>[Ground phase] Swarming Shadows on you: Cloak of Shadows to skip the flames (on cooldown: Sprint, run with the fire close to the wall)</li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Cloak of Shadows  <span class="bast"><b>Bastion</b>Cloak of Shadows icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat dru" data-k="bear-dru feral-dru balance-dru resto-dru">
+<span class="seatname"><b class="cue">Druids</b></span><ul>
+<li>[Ground phase] Swarming Shadows on you: Barkskin first, then Cat Form + Dash and Nitro Boosts, run with the fire close to the wall</li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Barkskin  <span class="bast"><b>Bastion</b>Barkskin icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat war" data-k="prot-war arms-war fury-war">
+<span class="seatname"><b class="cue">Warriors</b></span><ul>
+<li>[Ground phase] Swarming Shadows on you: shield on + Shield Wall first, then Nitro Boosts, run with the fire close to the wall</li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: shield on + Shield Wall  <span class="bast"><b>Bastion</b>Shield Wall icon beats in the middle of the screen; addon only</span></li>
+<li>[Ground phase] <b class="cue">Vampiric Bite (first) (3 s after) #1:</b> Shattering Throw - on the boss (Battle Stance) right after her first bite, one each, 12 s apart in this order; a bitten warrior skips  <span class="bast"><b>Bastion</b>your own turn, 12 s apart; bitten warriors skip</span></li>
+</ul></li>
+<li class="seat " data-k="hunter warlock disc-pri holy-pri shadow-pri resto-sha">
+<span class="seatname"><b class="cue">Hunters, Warlocks, Priests, Resto Shaman 1</b></span><ul>
+<li>[Ground phase] Swarming Shadows on you: run with the fire close to the wall (your mobility and Nitro Boosts)</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala holy-pala">
+<span class="seatname"><b class="cue">Rets, Holy Pala 1</b></span><ul>
+<li>[Ground phase] <b class="cue">Swarming Shadows:</b> Hand of Sacrifice - on the Swarming Shadows target, in this order <em>in turn: Ret Pala 1, Ret Pala 2, Holy Pala 1, Ret Pala 3</em></li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Divine Protection  <span class="bast"><b>Bastion</b>Divine Protection icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri holy-pri shadow-pri">
+<span class="seatname"><b class="cue">Priests</b></span><ul>
+<li>[Air phase] <b class="cue">Incite Terror (air phase) (3 s before):</b> Fear Ward yourself, then Mass Dispel the fear  <span class="bast"><b>Bastion</b>Fear Ward icon beats in the middle of the screen</span></li>
+<li>[Air phase] <b class="cue">Incite Terror (air phase):</b> Mass Dispel the fear  <span class="bast"><b>Bastion</b>Mass Dispel icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li>[Air phase] <b class="cue">Incite Terror (air phase) (3 s before):</b> Tremor Totem, 3 seconds before the fear  <span class="bast"><b>Bastion</b>Tremor Totem icon beats in the middle of the screen</span></li>
+<li>[Air phase] <b class="cue">Incite Terror (air phase) (2 s after):</b> Mana Tide Totem - mana combo: in the air phase, after the fear  <span class="bast"><b>Bastion</b>Mana Tide Totem icon beats in the middle of the screen</span></li>
+<li>[After the air phase] <b class="cue">Bloodbolt Whirl (8 s after) #1:</b> Heroism - after the 1st air phase</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 2</b></span><ul>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1.5 s before) #2:</b> Aura Mastery (Shadow Resistance) - 2nd air phase</li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Deterrence  <span class="bast"><b>Bastion</b>Deterrence icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat dk" data-k="frost-dk unholy-dk">
+<span class="seatname"><b class="cue">DK 1</b></span><ul>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Anti-Magic Shell  <span class="bast"><b>Bastion</b>Anti-Magic Shell icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Dispersion  <span class="bast"><b>Bastion</b>Dispersion icon beats in the middle of the screen; addon only</span></li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl:</b> Divine Hymn - on the raid as she starts Bloodbolt Whirl (after the Fear Ward + Mass Dispel)  <span class="bast"><b>Bastion</b>Divine Hymn icon beats in the middle of the screen</span></li>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (8 s after):</b> Hymn of Hope - mana combo: right after Divine Hymn, in the air phase  <span class="bast"><b>Bastion</b>Hymn of Hope icon beats in the middle of the screen</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Pain Suppression on yourself if you are low  <span class="bast"><b>Bastion</b>Pain Suppression icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat wlk" data-k="warlock">
+<span class="seatname"><b class="cue">Warlocks</b></span><ul>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl (1 s before):</b> Bloodbolt Whirl: Shadow Ward  <span class="bast"><b>Bastion</b>Shadow Ward icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala prot-pala">
+<span class="seatname"><b class="cue">Rets, Prot Pala 1</b></span><ul>
+<li>[Air phase] <b class="cue">Bloodbolt Whirl:</b> Flash of Light or Holy Light on people</li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">10</span>Valithria Dreamwalker</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>[Valithria] move in one line; kill order smallest to biggest, melee ignore the Zombie</li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li>[Valithria] stack around the boss&#x27;s head</li>
+<li>[Valithria] need healing? come close to the Holy Pala for splash heals</li>
+<li>[Valithria] Zombie: wait until the hunter has it, then DoT it; stop at 20% so the hunter can place it</li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li>[Valithria] need healing? come close to the Holy Pala for splash heals</li>
+<li>[Valithria] kick the Risen Archmage&#x27;s Frostbolt Volley (Bastion flashes it when your interrupt is ready)  <span class="bast"><b>Bastion</b>flashes &quot;KICK THE ARCHMAGE: FROSTBOLT VOLLEY&quot; when a Risen Archmage casts it and your interrupt is ready</span> <span class="tag not">not the Rets and Feral Druid 1</span></li>
+<li>[Valithria] Zombie: wait until the hunter has it, then DoT it; stop at 20% so the hunter can place it</li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="ret-pala holy-pala">
+<span class="seatname"><b class="cue">Rets, Holy Pala 1</b></span><ul>
+<li>Aura Mastery: 1. [Ret Pala 1] (when needed, Frost), 2. [Ret Pala 2] (when needed, Frost), 3. [Ret Pala 3] (when needed, Frost), 4. [Holy Pala 1] (when needed, Frost), 5. [Holy Pala 1] (Dream/Nightmare Portals 3n+1, Crusader).</li>
+<li>[Pre-VDW] Aura Mastery (Frost Resistance) - when needed</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Holy Pala 1] (when needed), 2. [Prot Pala 1] (when needed).</li>
+<li>[Pre-VDW] Divine Sacrifice - when needed</li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li>[Pre-VDW] keep your assigned target Polymorphed</li>
+<li>[Valithria] <b class="cue">Pull:</b> first spell: Amplify Magic on Valithria</li>
+<li>[Valithria] Focus Magic on the healers who go into the portals</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk frost-dk unholy-dk">
+<span class="seatname"><b class="cue">Death Knights</b></span><ul>
+<li>[Pre-VDW] Death Grip - grip in anything far away</li>
+<li>[Valithria] <b class="cue">Blistering Zombie:</b> Chains of Ice - on the Zombie as it spawns  <span class="bast"><b>Bastion</b>Chains of Ice icon beats in the middle of the screen</span></li>
+<li>[Valithria] <b class="cue">Suppressers:</b> Death Grip - grip the Suppressers in  <span class="bast"><b>Bastion</b>Death Grip icon beats in the middle of the screen</span></li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li>[Pre-VDW] Freezing Arrow - on the Frostbinder, to cut its damage</li>
+<li>[Valithria] Beast Mastery: use the pet with 30% more healing</li>
+<li>[Valithria] <b class="cue">Blistering Zombie:</b> drag the Blistering Zombie out of the group</li>
+</ul></li>
+<li class="seat dk" data-k="frost-dk unholy-dk">
+<span class="seatname"><b class="cue">DK 1</b></span><ul>
+<li>[Pre-VDW] Army of the Dead - when the raid leader asks</li>
+<li>[Valithria] <b class="cue">Pull:</b> Death Grip - the left Archmage</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>[Valithria] Devotion Aura</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>[Valithria] Crusader Aura</li>
+<li>[Valithria] <b class="cue">Dream/Nightmare Portals:</b> guide the portal team inside, with Crusader Aura</li>
+<li>[Valithria] <b class="cue">Dream/Nightmare Portals #3n+1:</b> Aura Mastery (Crusader) - inside (every 3rd portal: 2 min cooldown)</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>[Valithria] Concentration Aura</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 2</b></span><ul>
+<li>[Valithria] Fire Resistance Aura</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 3</b></span><ul>
+<li>[Valithria] Frost Resistance Aura</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li>[Valithria] <b class="cue">Pull (60 s after):</b> Mana Tide Totem - mana combo, 1 minute in</li>
+<li>[Valithria] Heroism - inside the portal, while Valithria is above 75%</li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li>[Valithria] <b class="cue">Pull (60 s after):</b> Hymn of Hope - mana combo, 1 minute in</li>
+<li>[Valithria] Fade - when the Abomination dies, before Mind Sear on the worms</li>
+</ul></li>
+<li class="seat " data-k="blood-dk ret-pala feral-dru bear-dru prot-war arms-war fury-war rogue hunter">
+<span class="seatname"><b class="cue">Blood DK 1, Ret Pala 1, Feral Druid 1, Warr 1, Warr 3, Rogue 1, Hunter 1</b></span><ul>
+<li>[Valithria] Left side</li>
+</ul></li>
+<li class="seat " data-k="prot-pala ret-pala frost-dk unholy-dk prot-war arms-war fury-war rogue hunter">
+<span class="seatname"><b class="cue">Prot Pala 1, Ret Pala 2, Ret Pala 3, DK 1, Warr 2, Rogue 2, Hunter 2</b></span><ul>
+<li>[Valithria] Right side</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>[Valithria] <b class="cue">Pull:</b> Death Grip - the right Archmage</li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>[Valithria] <b class="cue">Dream/Nightmare Portals #3n+1:</b> Power Infusion on Holy Pala 1 - (every 3rd portal: 2 min cooldown)</li>
+<li>[Valithria] IF YOU ARE SWAPPING TO HOLY: spam Guardian Spirit on the boss, especially when blast healing</li>
+<li>[Valithria] Holy, inside the portal: Prayer of Mending to keep everyone up</li>
+<li>[Valithria] Holy, outside: Flash Heal x2 or x3 and Greater Heal x1 after Circle of Healing is off cooldown, Renew on the boss; instant Flash Heal: pop it, Greater Heal on the next GCD</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala ret-pala">
+<span class="seatname"><b class="cue">Paladins</b></span><ul>
+<li>[Valithria] Holy Wrath + Judgement on the adds</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Rets</b></span><ul>
+<li>[Valithria] Cleanse - the tanks: the Abomination&#x27;s Gut Spray (Bastion calls the names)  <span class="bast"><b>Bastion</b>red line with the names (your dispel&#x27;s icon) while Gut Spray is on someone, only while your dispel is ready</span></li>
+</ul></li>
+<li class="seat " data-k="hunter mage blood-dk resto-sha">
+<span class="seatname"><b class="cue">Hunters, Mages, Blood DK 1, Resto Shaman 1</b></span><ul>
+<li>[Valithria] kick the Risen Archmage&#x27;s Frostbolt Volley (Bastion flashes it when your interrupt is ready)  <span class="bast"><b>Bastion</b>flashes &quot;KICK THE ARCHMAGE: FROSTBOLT VOLLEY&quot; when a Risen Archmage casts it and your interrupt is ready</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri holy-pri shadow-pri">
+<span class="seatname"><b class="cue">Priests</b></span><ul>
+<li>[Valithria] Mass Dispel</li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunter 1</b></span><ul>
+<li>[Valithria] Misdirection on Blood DK 1 - keep it: after each Abomination dies, for the worms</li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunter 2</b></span><ul>
+<li>[Valithria] Misdirection on Prot Pala 1 - keep it: after each Abomination dies, for the worms</li>
+</ul></li>
+<li class="seat war" data-k="prot-war arms-war fury-war">
+<span class="seatname"><b class="cue">Warriors</b></span><ul>
+<li>[Valithria] <b class="cue">Suppressers:</b> Piercing Howl - on the Suppressers  <span class="bast"><b>Bastion</b>Piercing Howl icon beats in the middle of the screen</span></li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">11</span>Sindragosa</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons):</b> tombs 2, 2, 2, well spaced: real left, not centre left</li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (10.0 s after):</b> watch for bomb - LoS them  <span class="bast"><b>Bastion</b>Frost Bomb icon beats in the middle of the screen; addon only</span></li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (16.2 s after):</b> watch for bomb - LoS them  <span class="bast"><b>Bastion</b>Frost Bomb icon beats in the middle of the screen; addon only</span></li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (23.6 s after):</b> watch for bomb - LoS them  <span class="bast"><b>Bastion</b>Frost Bomb icon beats in the middle of the screen; addon only</span></li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (29.3 s after):</b> watch for bomb - LoS them  <span class="bast"><b>Bastion</b>Frost Bomb icon beats in the middle of the screen; addon only</span></li>
+<li>[Phase 2] tombs go right under her tail end, close to the melee</li>
+<li>[Phase 2] Frost Beacon on you: put your tomb on the tomb spot (#1, the arrow)  <span class="bast"><b>Bastion</b>big arrow to the tomb spot #1 when you have Frost Beacon and your dodge is not ready</span></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li>[Phase 1] Unchained Magic on you: cast NOTHING and do not move to the sides  <span class="bast"><b>Bastion</b>big text while you have Unchained Magic (boss above 35%)</span></li>
+<li>[Phase 1] stack in one line in the centre, as close to the boss as you can</li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons):</b> no Unchained Magic? help top the tomb targets (HoT, heal or shield)</li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons):</b> stop DPS when called</li>
+<li>[Phase 2] case 1: keep casting with Unchained; after the Blistering pull run to the stairs or the tail and explode alone (keep the stacks up with instants)</li>
+<li>[Phase 2] case 2: do not cast; after the Blistering pull keep casting so the stacks never explode</li>
+<li>[Phase 2] <b class="cue">Icy Grip / Blistering Cold (0.5 s after):</b> case 1, Unchained Magic with stacks on you: after the Blistering pull explode alone on the nearer death spot (#6 or #7, the arrow)  <span class="bast"><b>Bastion</b>arrow to the nearer death spot (#6 or #7), only with Instability; addon only</span></li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li>[Phase 1 + Phase 2] watch Chilled to the Bone: above 5 stacks is griefing</li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons):</b> stop DPS when called</li>
+<li>[Phase 2] <b class="cue">Mystic Buffet (phase 3, 35%):</b> max melee range, move in to cleave the tomb</li>
+<li><b class="cue">Pull:</b> your spot (#3): the arrow at the pull and when she lands  <span class="bast"><b>Bastion</b>arrow to spot #3 (melee); addon only</span></li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (36 s after):</b> she lands: back to your spot (#3)  <span class="bast"><b>Bastion</b>arrow to spot #3 (melee); addon only</span></li>
+<li><b class="cue">Icy Grip / Blistering Cold (6 s after):</b> Blistering Cold is over: back to your spot (#3)  <span class="bast"><b>Bastion</b>arrow to spot #3 (melee); addon only</span></li>
+<li>[Phase 2] a tomb forms: GET CLOSER AND CLEAVE THE TOMB (Bastion flashes it)  <span class="bast"><b>Bastion</b>flashes &quot;GET CLOSER AND CLEAVE TOMB&quot; as each tomb forms (below 35%)</span></li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons):</b> HoTs on the tomb targets, the priest shields them</li>
+<li>[Phase 2] 3 healers: keep casting. 4 healers: keep stacking; if it is not reapplied, run and explode alone or bubble far away</li>
+<li>[Phase 2] <b class="cue">Icy Grip / Blistering Cold (0.5 s after):</b> case 1, Unchained Magic with stacks on you: after the Blistering pull explode alone on the nearer death spot (#6 or #7, the arrow)  <span class="bast"><b>Bastion</b>arrow to the nearer death spot (#6 or #7), only with Instability; addon only</span></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li><b class="cue">Pull:</b> your spot (#2): the arrow at the pull and when she lands  <span class="bast"><b>Bastion</b>arrow to spot #2 (tanks); addon only</span></li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (36 s after):</b> she lands: back to your spot (#2)  <span class="bast"><b>Bastion</b>arrow to spot #2 (tanks); addon only</span></li>
+<li><b class="cue">Icy Grip / Blistering Cold (6 s after):</b> Blistering Cold is over: back to your spot (#2)  <span class="bast"><b>Bastion</b>arrow to spot #2 (tanks); addon only</span></li>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="ret-pala holy-pala">
+<span class="seatname"><b class="cue">Rets, Holy Pala 1</b></span><ul>
+<li>Aura Mastery (Frost), 2 s before the tombs hit: air phase 1 [Ret Pala 1], air phase 2 [Ret Pala 2]; phase 2, 15 s apart: [Ret Pala 3], [Holy Pala 1], [Ret Pala 1], [Ret Pala 2]</li>
+<li>[Phase 1 + Phase 2] Divine Shield now: Blistering Cold hits in 2.5 seconds  <span class="bast"><b>Bastion</b>flash when Blistering Cold starts casting, 2.5 s later, only if your spell is ready; addon only</span></li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: [Prot Pala 1] on the 1st air phase tombs (with the Aura Mastery, 2 s before they hit); [Holy Pala 1] keeps his for phase 2</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala ret-pala">
+<span class="seatname"><b class="cue">Holy Pala 1, Ret Pala 1, Ret Pala 2</b></span><ul>
+<li>Hand of Protection: 1. [Ret Pala 1] (Icy Grip in 4 seconds), 2. [Ret Pala 2] (Icy Grip in 4 seconds), 3. [Holy Pala 1] (Icy Grip / Blistering Cold).</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>Devotion Aura</li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (6 s after) #1:</b> Divine Sacrifice - 1st air phase, 2 s before the tombs hit (with the Aura Mastery)</li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>Concentration Aura</li>
+<li>[Phase 2] <b class="cue">Icy Grip / Blistering Cold (4 s before):</b> Hand of Protection on Holy Pala 1 - on yourself: Icy Grip in 4 seconds  <span class="bast"><b>Bastion</b>below 35%: every healer&#x27;s HoP square goes red + red line &quot;HOP THE HEALERS: ICY GRIP IN n&quot;, while your HoP is ready; addon only</span></li>
+<li>[Phase 2] Aura Mastery (Frost Resistance) - phase 2 rotation, #2 (15 s after phase 2 starts)  <span class="bast"><b>Bastion</b>15 s after the first Mystic Buffet</span></li>
+<li>[Phase 2] Divine Sacrifice - kept for phase 2: when the raid is low</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>Frost Resistance Aura</li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (6 s after) #1:</b> Aura Mastery (Frost Resistance) - 1st air phase, 2 s before the tombs hit</li>
+<li>[Phase 2] <b class="cue">Icy Grip / Blistering Cold (4 s before):</b> Hand of Protection on Resto Shaman 1 - Icy Grip in 4 seconds  <span class="bast"><b>Bastion</b>below 35%: every healer&#x27;s HoP square goes red + red line &quot;HOP THE HEALERS: ICY GRIP IN n&quot;, while your HoP is ready; addon only</span></li>
+<li>[Phase 2] Aura Mastery (Frost Resistance) - phase 2 rotation, #3 (30 s after phase 2 starts)  <span class="bast"><b>Bastion</b>30 s after the first Mystic Buffet</span></li>
+</ul></li>
+<li class="seat wlk" data-k="warlock">
+<span class="seatname"><b class="cue">Warlocks</b></span><ul>
+<li>[Phase 1 + Phase 2] <b class="cue">Icy Grip / Blistering Cold (1.5 s before):</b> Demonic Circle: Teleport - away from Blistering Cold</li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li>[Phase 1 + Phase 2] <b class="cue">Icy Grip / Blistering Cold:</b> mid-air in the Blistering pull (or: drop an Explosive Trap in the pull, then Disengage back)</li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk frost-dk unholy-dk">
+<span class="seatname"><b class="cue">Death Knights</b></span><ul>
+<li>[Phase 1 + Phase 2] Anti-Magic Shell now: Blistering Cold hits in 2.5 seconds  <span class="bast"><b>Bastion</b>flash when Blistering Cold starts casting, 2.5 s later, only if your spell is ready; addon only</span></li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogues</b></span><ul>
+<li>[Phase 1 + Phase 2] Cloak of Shadows (90% resist) now: Blistering Cold hits in 2.5 seconds  <span class="bast"><b>Bastion</b>flash when Blistering Cold starts casting, 2.5 s later, only if your spell is ready; addon only</span></li>
+<li>[Phase 2] Frost Beacon on you: Vanish 0.4 seconds before the tomb hits (Bastion counts it down); Night Elves: Shadowmeld, do not move</li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li>[Phase 1] never Ice Block Unchained Magic in phase 1: keep it for phase 2 (Hero + execute)</li>
+<li>[Phase 2] Ice Block clears Unchained Magic; with stacks, Blink or walk out of the raid first</li>
+<li>[Phase 2] Frost Beacon on you: Invisibility 3.4 seconds before the tomb hits (it fades in 3 s), then do not cast (Bastion counts it down)</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 2</b></span><ul>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (6 s after) #2:</b> Aura Mastery (Frost Resistance) - 2nd air phase, 2 s before the tombs hit</li>
+<li>[Phase 2] <b class="cue">Icy Grip / Blistering Cold (4 s before):</b> Hand of Protection on Disc Priest 1 - Icy Grip in 4 seconds  <span class="bast"><b>Bastion</b>below 35%: every healer&#x27;s HoP square goes red + red line &quot;HOP THE HEALERS: ICY GRIP IN n&quot;, while your HoP is ready; addon only</span></li>
+<li>[Phase 2] Aura Mastery (Frost Resistance) - phase 2 rotation, #4 (45 s after phase 2 starts)  <span class="bast"><b>Bastion</b>45 s after the first Mystic Buffet</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Rets</b></span><ul>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (1 s after):</b> Sacred Shield / Flash of Light the Frost Beacon targets (tombs coming)  <span class="bast"><b>Bastion</b>Sacred Shield icon beats in the middle of the screen; addon only</span></li>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons):</b> Sacred Shield or Flash of Light on the tomb targets</li>
+</ul></li>
+<li class="seat dru" data-k="bear-dru feral-dru balance-dru resto-dru">
+<span class="seatname"><b class="cue">Druids</b></span><ul>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (1 s after):</b> Rejuvenation on the Frost Beacon targets (tombs coming)  <span class="bast"><b>Bastion</b>Rejuvenation icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li>[Air phase] <b class="cue">Air phase (Frost Beacons) (1 s after):</b> Power Word: Shield the Frost Beacon targets (tombs coming)  <span class="bast"><b>Bastion</b>Power Word: Shield icon beats in the middle of the screen; addon only</span></li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li>[Phase 2] <b class="cue">Mystic Buffet (phase 3, 35%):</b> Heroism - at 35%</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 3</b></span><ul>
+<li>[Phase 2] Aura Mastery (Frost Resistance) - phase 2 rotation, #1 (0 s after phase 2 starts)  <span class="bast"><b>Bastion</b>0 s after the first Mystic Buffet</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>Prayer of Healing - you can cast it and something else for only 1 stack of Instability</li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+<details class="boss tac"><summary><span class="bn">12</span>The Lich King</summary><div class="ans">
+<div class="tsec" data-role="gen"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1l1.9 4.1L14 6l-3 3 .8 4.4L8 11.3 4.2 13.4 5 9 2 6l4.1-.9z"/></svg></i>Everyone</h5><ul>
+<li>[Phase 1.5 + Phase 2.5] Ice Sphere on you: move away from people, but not far</li>
+<li>[Phase 2] Defile: spread to his left and right, never in front or behind</li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr (7 s before):</b> stack on the raid leader&#x27;s player (big arrow), within 2 yards, until the Val&#x27;kyrs grab  <span class="bast"><b>Bastion</b>arrow to the player the raid leader picked, warning past 3.5 yards</span> <span class="tag not">not the tanks</span></li>
+<li>[Phase 2.5] <b class="cue">Remorseless Winter #2:</b> start moving to the edge</li>
+<li>[Phase 3] inside Frostmourne: follow the big arrow, stay within 8 yards of the raid leader&#x27;s player  <span class="bast"><b>Bastion</b>follow arrow on the raid leader&#x27;s player (inside Frostmourne too)</span></li>
+<li>[Phase 3] watch for Defiles when you are outside</li>
+<li>[Phase 2 + Phase 3] <b class="cue">Defile (4.5 s before):</b> Defile in 4.5 s: groups 1, 3, 5 to side #5, groups 2, 4 to side #4 (the big arrow); the Lich King&#x27;s tank stays  <span class="bast"><b>Bastion</b>giant arrow to your side: groups 1, 3, 5 to #5, groups 2, 4 to #4; skipped for the Lich King&#x27;s tank; addon only</span></li>
+</ul></div>
+<div class="tsec" data-role="rdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M2 14L14 2M14 2h-4M14 2v4" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="4.5" cy="11.5" r="2.4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></i>Ranged DPS</h5><ul>
+<li>[Phase 1] single target when called: Warriors no cleave (Heroic Strike), Priests no Mind Sear, Hunters no Multi-Shot</li>
+<li>[Phase 1] ranged and melee move as parallel lines; the Prot Pala in the centre, a little to the front</li>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> before the first Raging: stun and DPS the Shamblings</li>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> 1-minute cooldowns (engineer gloves) on the Ragings; they are back for the Val&#x27;kyrs</li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> everyone DPS the Val&#x27;kyr, no exception: stun, then DPS</li>
+<li>[Phase 2.5] <b class="cue">Remorseless Winter #2:</b> DPS the Raging</li>
+</ul></div>
+<div class="tsec" data-role="mdps"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M13.5 1.5L6 9M3 13l1-3 5-5 2 2-5 5z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Melee DPS</h5><ul>
+<li>[Phase 1] single target when called: Warriors no cleave (Heroic Strike), Priests no Mind Sear, Hunters no Multi-Shot</li>
+<li>[Phase 1] ranged and melee move as parallel lines; the Prot Pala in the centre, a little to the front</li>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> before the first Raging: stun and DPS the Shamblings</li>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> 1-minute cooldowns (engineer gloves) on the Ragings; they are back for the Val&#x27;kyrs</li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> everyone DPS the Val&#x27;kyr, no exception: stun, then DPS</li>
+<li>[Phase 2.5] <b class="cue">Remorseless Winter #2:</b> DPS the Raging</li>
+</ul></div>
+<div class="tsec" data-role="heal"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M6.4 2h3.2v4.4H14v3.2H9.6V14H6.4V9.6H2V6.4h4.4z"/></svg></i>Healers</h5><ul>
+<li><em>nothing for this role on this boss</em></li>
+</ul></div>
+<div class="tsec" data-role="tank"><h5><i class="ri"><svg viewBox="0 0 16 16"><path d="M8 1.4l5.4 2v4.3c0 3.3-2.3 6-5.4 6.9-3.1-.9-5.4-3.6-5.4-6.9V3.4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></i>Tanks</h5><ul>
+<li>[Phase 1] Tanks: 1 the Lich King, 2 the Shambling Horrors <em>in turn: Blood DK 1, Prot Pala 1</em></li>
+<li>[Phase 2] <b class="cue">Soul Reaper:</b> swap the Lich King on Soul Reaper</li>
+<li>[Phase 3] <b class="cue">Quake #2:</b> swap the Lich King on cooldowns</li>
+<li>TRANSITION SOON at 73% and 43% (Bastion flashes it)  <span class="bast"><b>Bastion</b>&quot;TRANSITION SOON&quot; for 2 s (Remorseless Winter icon) at 73% and 43%</span></li>
+<li>[Phase 2 + Phase 3] <b class="cue">Soul Reaper (3 s before):</b> CD MANAGEMENT: Bastion shows your step 3 s before each Soul Reaper on you  <span class="bast"><b>Bastion</b>big &quot;CD MANAGEMENT&quot; call with your step&#x27;s icons, 3 s before each Soul Reaper on you; addon only</span></li>
+<li>cooldown squares: click Pain Suppression, Hand of Sacrifice or Lay on Hands to ask for it  <span class="bast"><b>Bastion</b>the tank cooldown squares (Pain Suppression, each paladin&#x27;s Hand of Sacrifice and Lay on Hands): click one to ask that player</span></li>
+</ul></div>
+<div class="tsec" data-role="spec"><h5><i class="ri"><svg viewBox="0 0 16 16"><circle cx="8" cy="8" r="2.3"/><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="3 2.4"/></svg></i>Class &amp; spec</h5><ul>
+<li class="seat pal" data-k="holy-pala ret-pala">
+<span class="seatname"><b class="cue">Holy Pala 1, Ret Pala 1, Ret Pala 2</b></span><ul>
+<li>Aura Mastery: 1. [Ret Pala 1] (Infest 5n+1, Shadow), 2. [Ret Pala 2] (Infest 5n+2, Shadow), 3. [Holy Pala 1] (Infest 5n+3, Shadow), 4. [Ret Pala 1] (Remorseless Winter 1, Frost).</li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala holy-pala">
+<span class="seatname"><b class="cue">Prot Pala 1, Holy Pala 1</b></span><ul>
+<li>Divine Sacrifice: 1. [Holy Pala 1] (Infest 5n+4), 2. [Prot Pala 1] (Infest 5n+5).</li>
+</ul></li>
+<li class="seat sha" data-k="resto-sha">
+<span class="seatname"><b class="cue">Resto Shaman 1</b></span><ul>
+<li>[Phase 1] Heroism - when asked (depends on the raid&#x27;s DPS)</li>
+<li>[Phase 1.5 + Phase 2.5] <b class="cue">Remorseless Winter (10 s after):</b> Mana Tide Totem - mana combo  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri">
+<span class="seatname"><b class="cue">Disc Priest 1</b></span><ul>
+<li>[Phase 1] <b class="cue">Infest (4 s before) #1:</b> Power Word: Shield - pre-shield for the 1st Infest  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 1] <b class="cue">Shambling Horror:</b> Pain Suppression on Prot Pala 1  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 1 + Phase 2] <b class="cue">Infest (1.5 s before):</b> Power Word: Shield - shield always up for Infest  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 2 + Phase 3] <b class="cue">Soul Reaper (10 s before):</b> Pain Suppression on the tank&#x27;s Soul Reaper 4, Prot and DK (Bastion: get ready at 10 s, give it at 2.5 s)  <span class="bast"><b>Bastion</b>&quot;GET READY&quot; from 10 s before the Reaper on Prot 4, DK 4, then &quot;PAIN SUPPRESSION NOW&quot; at 2.5 s; addon only</span></li>
+</ul></li>
+<li class="seat pal" data-k="prot-pala">
+<span class="seatname"><b class="cue">Prot Pala 1</b></span><ul>
+<li>[Phase 1] <b class="cue">Shambling Horror:</b> Divine Protection - use it at once, ask for Pain Suppression and HoJ  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 1 + Phase 2] <b class="cue">Infest (1.5 s before) #5n+5:</b> Divine Sacrifice - Infest order 5 (phases 1 and 2 only)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 2] <b class="cue">Quake #1:</b> take the Lich King (your Divine Protection is ready)</li>
+<li>[Phase 2 + Phase 3] CD MANAGEMENT, Soul Reaper 1: Sindragosa trinket &gt; Divine Sacrifice (cancelaura) &gt; Ret Hand of Sacrifice</li>
+<li>[Phase 2 + Phase 3] Soul Reaper 2: Divine Protection</li>
+<li>[Phase 2 + Phase 3] Soul Reaper 3: Sindragosa trinket &gt; Holy&#x27;s Divine Sacrifice &gt; Ret Hand of Sacrifice</li>
+<li>[Phase 2 + Phase 3] Soul Reaper 4: Pain Suppression &gt; Ret Hand of Sacrifice &gt; Holy&#x27;s Lay on Hands</li>
+<li>[Phase 2 + Phase 3] Soul Reaper 5: Sindragosa trinket &gt; Divine Sacrifice (cancelaura) &gt; Ret Hand of Sacrifice</li>
+<li>[Phase 2 + Phase 3] HSac: call it 10 s before the Reaper, give it at 5 s; at 3 s the trinket, then cancelaura Divine Sacrifice</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1, Ret Pala 2</b></span><ul>
+<li>[Phase 1] <b class="cue">Shockwave (Horror) (4 s before):</b> Hammer of Justice - the Shambling Horror <em>in turn: Ret Pala 1, Ret Pala 2</em>  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat hun" data-k="hunter">
+<span class="seatname"><b class="cue">Hunters</b></span><ul>
+<li>[Phase 1] <b class="cue">Horror enraged:</b> Tranquilizing Shot <em>first, then backups: Hunter 1, Hunter 2</em>  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 1.5 + Phase 2.5] <b class="cue">Raging Spirit #3n+3:</b> Misdirection - onto the Raging Spirit tank (order 3) <em>first, then backups: Hunter 1, Hunter 2</em>  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> Freezing Trap - stun order 5</li>
+<li>[Phase 3] <b class="cue">Vile Spirits:</b> target the Vile Spirits and Multi-Shot</li>
+<li>[Phase 3] taunt the Lich King and run with Nitro Boosts</li>
+</ul></li>
+<li class="seat " data-k="holy-pala resto-sha">
+<span class="seatname"><b class="cue">Holy Pala 1, Resto Shaman 1</b></span><ul>
+<li>[Phase 1] <b class="cue">Necrotic Plague:</b> dispel Necrotic Plague <em>first, then backups: Holy Pala 1, Resto Shaman 1</em></li>
+<li>[Phase 1] CAREFUL: dispel Necrotic Plague 2 s after it lands (Bastion calls it)  <span class="bast"><b>Bastion</b>red line with the names (your dispel&#x27;s icon) while Necrotic Plague is on someone, 2 s after it lands, only while your dispel is ready</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 1</b></span><ul>
+<li>[Phase 1 + Phase 2] <b class="cue">Infest (1.5 s before) #5n+1:</b> Aura Mastery (Shadow Resistance) - Infest order 1 (phases 1 and 2 only)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter (4 s after) #1:</b> Aura Mastery (Frost Resistance) - if the Ice Spheres hurt too much or are on the melee</li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> Hammer of Justice - stun order 1, Holy Wrath 5 s later  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 2 + Phase 3] <b class="cue">Soul Reaper (10 s before):</b> Hand of Sacrifice on the Prot on Soul Reaper 1 and 5 (Bastion: get ready at 10 s, give it at 5 s)  <span class="bast"><b>Bastion</b>&quot;GET READY&quot; from 10 s before the Reaper on Prot 1, Prot 5, then &quot;HAND OF SACRIFICE NOW&quot; at 5 s; addon only</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 2</b></span><ul>
+<li>[Phase 1 + Phase 2] <b class="cue">Infest (1.5 s before) #5n+2:</b> Aura Mastery (Shadow Resistance) - Infest order 2 (phases 1 and 2 only)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> Hammer of Justice - stun order 2, Holy Wrath 5 s later</li>
+<li>[Phase 2 + Phase 3] <b class="cue">Soul Reaper (10 s before):</b> Hand of Sacrifice on the Prot on Soul Reaper 3 (Bastion: get ready at 10 s, give it at 5 s)  <span class="bast"><b>Bastion</b>&quot;GET READY&quot; from 10 s before the Reaper on Prot 3, then &quot;HAND OF SACRIFICE NOW&quot; at 5 s; addon only</span></li>
+</ul></li>
+<li class="seat pal" data-k="holy-pala">
+<span class="seatname"><b class="cue">Holy Pala 1</b></span><ul>
+<li>[Phase 1 + Phase 2] <b class="cue">Infest (1.5 s before) #5n+3:</b> Aura Mastery (Shadow Resistance) - Infest order 3 (phases 1 and 2 only)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 1 + Phase 2] <b class="cue">Infest (1.5 s before) #5n+4:</b> Divine Sacrifice - Infest order 4 (phases 1 and 2 only)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> Hammer of Justice - stun order 3, Holy Wrath 5 s later</li>
+<li>[Phase 2 + Phase 3] <b class="cue">Soul Reaper (10 s before):</b> Divine Sacrifice for the Prot&#x27;s Soul Reaper 3 (Bastion: get ready at 10 s, use it at 5 s)  <span class="bast"><b>Bastion</b>&quot;GET READY&quot; from 10 s before the Reaper on Prot 3, then &quot;DIVINE SACRIFICE NOW&quot; at 5 s; addon only</span></li>
+<li>[Phase 2 + Phase 3] <b class="cue">Soul Reaper (10 s before):</b> Lay on Hands on the Prot on Soul Reaper 4 (Bastion: get ready at 10 s, give it at 2.5 s)  <span class="bast"><b>Bastion</b>&quot;GET READY&quot; from 10 s before the Reaper on Prot 4, then &quot;LAY ON HANDS NOW&quot; at 2.5 s; addon only</span></li>
+</ul></li>
+<li class="seat pri" data-k="shadow-pri">
+<span class="seatname"><b class="cue">Shadow Priest 1</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] <b class="cue">Remorseless Winter (10 s after):</b> Hymn of Hope - mana combo  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 3] <b class="cue">Vile Spirits:</b> Mind Sear the Vile Spirits</li>
+</ul></li>
+<li class="seat dru" data-k="feral-dru bear-dru">
+<span class="seatname"><b class="cue">Feral Druid 1</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] <b class="cue">Remorseless Winter (14 s after):</b> Innervate on Holy Pala 1  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> save Berserk for your Val&#x27;kyr set (3rd). DPS the Raging  <span class="tag only">addon only</span></li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr #3:</b> YOUR set: Berserk on this Val&#x27;kyr set</li>
+<li>Innervate on Holy Pala 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 1</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] <b class="cue">Remorseless Winter (14 s after):</b> Innervate on Resto Shaman 1  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>Innervate on Resto Shaman 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Balance Druid 2</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] <b class="cue">Remorseless Winter (14 s after):</b> Innervate on Disc Priest 1  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>Innervate on Disc Priest 1 - when they are at 50% mana or less (their square beats)  <span class="bast"><b>Bastion</b>Innervate square on your healer, beats at the mana %</span></li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogue 1</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] <b class="cue">Raging Spirit #3n+1:</b> Tricks of the Trade - onto the Raging Spirit tank (order 1)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogue 2</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] <b class="cue">Raging Spirit #3n+2:</b> Tricks of the Trade - onto the Raging Spirit tank (order 2)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat mag" data-k="mage">
+<span class="seatname"><b class="cue">Mages</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] the raid leader calls whether you DPS the Lich King or the Raging</li>
+<li>[Phase 1.5] on the Raging: Living Bomb on the Lich King still gives you instant Pyros</li>
+<li>[Phase 1.5] on the Lich King: keep Mirror Image for coming back from the platform (it resets your threat)</li>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> save Icy Veins or Arcane Power for your Val&#x27;kyr set (3rd). DPS the Raging  <span class="tag only">addon only</span></li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> Cone of Cold - stun order 6</li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr #3:</b> YOUR set: Icy Veins or Arcane Power on this Val&#x27;kyr set</li>
+<li>[Phase 3] <b class="cue">Vile Spirits:</b> Ice Lance the Vile Spirits</li>
+</ul></li>
+<li class="seat war" data-k="prot-war arms-war fury-war">
+<span class="seatname"><b class="cue">Warriors</b></span><ul>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> save Death Wish for your Val&#x27;kyr set (1st). DPS the Raging  <span class="tag only">addon only</span></li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> Piercing Howl - stun order 4</li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr #1:</b> YOUR set: Death Wish on this Val&#x27;kyr set</li>
+</ul></li>
+<li class="seat dru" data-k="balance-dru">
+<span class="seatname"><b class="cue">Boomkins</b></span><ul>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> save Starfall for your Val&#x27;kyr set (1st). DPS the Raging  <span class="tag only">addon only</span></li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> Typhoon - stun order 7 (daze so the Warrior can root)</li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr #1:</b> Starfall - YOUR set: burst on this Val&#x27;kyr set  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 3] <b class="cue">Harvest Soul (3 s after):</b> Starfall - only inside Frostmourne</li>
+<li>[Phase 3] <b class="cue">Vile Spirits:</b> Typhoon - the Vile Spirits running to the Lich King  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Rets</b></span><ul>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> save Avenging Wrath for your Val&#x27;kyr set (2nd). DPS the Raging  <span class="tag only">addon only</span></li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr #2:</b> Avenging Wrath - YOUR set: + Seal of Command on this Val&#x27;kyr set  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+<li>[Phase 2.5] <b class="cue">Remorseless Winter (4 s after) #2:</b> Flash of Light - the raid, before the Raging spawns  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat " data-k="hunter rogue warlock frost-dk unholy-dk shadow-pri">
+<span class="seatname"><b class="cue">Hunters, Rogues, Warlocks, DK 1, Shadow Priest 1</b></span><ul>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> save your burst for the Val&#x27;kyrs. DPS the Raging  <span class="tag only">addon only</span></li>
+</ul></li>
+<li class="seat " data-k="hunter shadow-pri">
+<span class="seatname"><b class="cue">Hunters, Shadow Priest 1</b></span><ul>
+<li>[Phase 1.5] <b class="cue">Remorseless Winter #1:</b> you are first on the Ice Spheres (everyone helps if they get close)</li>
+</ul></li>
+<li class="seat rog" data-k="rogue">
+<span class="seatname"><b class="cue">Rogues</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] Expose Armor on the Raging Spirits only (never on the Val&#x27;kyrs)</li>
+<li>[Phase 2] <b class="cue">Val&#x27;kyr:</b> Kidney Shot - a Val&#x27;kyr (no Expose Armor on Val&#x27;kyrs)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat wlk" data-k="warlock">
+<span class="seatname"><b class="cue">Warlocks</b></span><ul>
+<li>[Phase 2] <b class="cue">Quake #1:</b> Demonic Circle: Teleport - as we run in: put your circle by the edge (saves you from Defile and Val&#x27;kyr)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat pri" data-k="disc-pri holy-pri shadow-pri">
+<span class="seatname"><b class="cue">Priests</b></span><ul>
+<li>[Phase 3] listen for the Pain Suppression order</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala prot-pala">
+<span class="seatname"><b class="cue">Rets, Prot Pala 1</b></span><ul>
+<li>[Phase 3] <b class="cue">Vile Spirits #4n+1:</b> Divine Shield - soak the Vile Spirits (soak 1)  <span class="bast"><b>Bastion</b>flashes &quot;NOW!&quot; if you have not cast it 1 s after the call</span></li>
+</ul></li>
+<li class="seat " data-k="prot-war arms-war fury-war shadow-pri">
+<span class="seatname"><b class="cue">Warriors, Shadow Priest 1</b></span><ul>
+<li>[Phase 3] <b class="cue">Vile Spirits #4n+2:</b> soak the Vile Spirits (soak 2)</li>
+</ul></li>
+<li class="seat " data-k="mage blood-dk frost-dk unholy-dk">
+<span class="seatname"><b class="cue">Mages, Death Knights</b></span><ul>
+<li>[Phase 3] <b class="cue">Vile Spirits #4n+3:</b> soak the Vile Spirits (soak 3)</li>
+</ul></li>
+<li class="seat dru" data-k="bear-dru feral-dru balance-dru resto-dru">
+<span class="seatname"><b class="cue">Druids</b></span><ul>
+<li>[Phase 3] <b class="cue">Vile Spirits #4n+4:</b> Barkskin + bear form, soak the Vile Spirits (soak 4, with an Army)</li>
+</ul></li>
+<li class="seat dk" data-k="frost-dk unholy-dk">
+<span class="seatname"><b class="cue">DK 1</b></span><ul>
+<li>[Phase 3] Army of the Dead - if someone messes up</li>
+</ul></li>
+<li class="seat " data-k="disc-pri holy-pri shadow-pri holy-pala">
+<span class="seatname"><b class="cue">Priests, Holy Pala 1</b></span><ul>
+<li>[Phase 1.5 + Phase 2.5] dispel Soul Shriek (Bastion calls the names)  <span class="bast"><b>Bastion</b>red line with the names (your dispel&#x27;s icon) while Soul Shriek is on someone, only while your dispel is ready</span></li>
+</ul></li>
+<li class="seat dk" data-k="blood-dk">
+<span class="seatname"><b class="cue">Blood DK 1</b></span><ul>
+<li>[Phase 2 + Phase 3] CD MANAGEMENT, Soul Reaper 1: Rune Tap + Sindragosa trinket + Vampiric Blood</li>
+<li>[Phase 2 + Phase 3] Soul Reaper 2: Anti-Magic Shell + Icebound Fortitude</li>
+<li>[Phase 2 + Phase 3] Soul Reaper 3: Rune Tap + Sindragosa trinket + Vampiric Blood</li>
+<li>[Phase 2 + Phase 3] Soul Reaper 4: Pain Suppression + Anti-Magic Shell + Hand of Sacrifice if ready (on cooldown: tank swap right after the debuff lands)</li>
+</ul></li>
+<li class="seat pal" data-k="ret-pala">
+<span class="seatname"><b class="cue">Ret Pala 3</b></span><ul>
+<li>[Phase 2 + Phase 3] <b class="cue">Soul Reaper (10 s before):</b> Hand of Sacrifice on the Prot on Soul Reaper 4 (Bastion: get ready at 10 s, give it at 5 s)  <span class="bast"><b>Bastion</b>&quot;GET READY&quot; from 10 s before the Reaper on Prot 4, then &quot;HAND OF SACRIFICE NOW&quot; at 5 s; addon only</span></li>
+</ul></li>
+</ul></div>
+</div></details>
+  </div>
+
+  <p class="tacfoot">Generated from the Raid 2 plan in RLR, so it cannot drift from what the addon actually calls. Regenerate it whenever the plan changes.</p>
+</section>
+
+<!-- 05 WHAT IS SR -->
 <section class="pane" id="p-sr" role="tabpanel" aria-labelledby="t-sr" hidden>
-  <h2><span class="num">04</span>What is SR</h2>
+  <h2><span class="num">05</span>What is SR</h2>
   <div class="key"><span class="mark">&#10022;</span><p>You Reserve a few items before the raid. If one drops, <strong>only the people who Reserved it roll</strong>. Everything that is not Reserved is rolled <strong>MS &gt; OS</strong>.</p></div>
 
   <h3>Why we use it</h3>
@@ -1079,9 +2734,9 @@ h1[data-text]::after{
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>Bjorn's Landsoul's never dropped.</strong> Gone. No compensation, nothing carries over, he picks fresh next week.</p></div>
 </section>
 
-<!-- 05 HOW TO SR -->
+<!-- 06 HOW TO SR -->
 <section class="pane" id="p-howto" role="tabpanel" aria-labelledby="t-howto" hidden>
-  <h2><span class="num">05</span>How to SR</h2>
+  <h2><span class="num">06</span>How to SR</h2>
   <div class="key"><span class="mark">&#10022;</span><p>Open the Bastion addon, pick your items, submit. Any time before the first pull.</p></div>
 
   <h3>Rules of reserving</h3>
@@ -1126,9 +2781,9 @@ h1[data-text]::after{
   </ol>
 </section>
 
-<!-- 07 RANKS -->
+<!-- 08 RANKS -->
 <section class="pane" id="p-ranks" role="tabpanel" aria-labelledby="t-ranks" hidden>
-  <h2><span class="num">06</span>Ranks</h2>
+  <h2><span class="num">07</span>Ranks</h2>
   <div class="key"><span class="mark">&#10022;</span><p>Officers watch the logs and promote you. Nothing to apply for, nothing to ask for.</p></div>
 
   <div class="scroll"><table>
@@ -1171,9 +2826,9 @@ h1[data-text]::after{
   </div>
 </section>
 
-<!-- 08 ADDON -->
+<!-- 09 ADDON -->
 <section class="pane" id="p-addon" role="tabpanel" aria-labelledby="t-addon" hidden>
-  <h2><span class="num">07</span>Bastion Addon</h2>
+  <h2><span class="num">08</span>Bastion Addon</h2>
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>No addon, no reserves.</strong> Soft reserves run entirely through it.</p></div>
 
   <a class="dl" href="https://discord.gg/EvTGPkAKs" target="_blank" rel="noopener">
@@ -1204,9 +2859,9 @@ h1[data-text]::after{
   </div>
 </section>
 
-<!-- 09 PATCH-Y -->
+<!-- 10 PATCH-Y -->
 <section class="pane" id="p-patchy" role="tabpanel" aria-labelledby="t-patchy" hidden>
-  <h2><span class="num">08</span>Patch-Y</h2>
+  <h2><span class="num">09</span>Patch-Y</h2>
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>It is a must.</strong> HD textures and models. Purely visual, but required, and we check.</p></div>
 
   <a class="dl" href="https://discord.gg/EvTGPkAKs" target="_blank" rel="noopener">
@@ -1233,9 +2888,9 @@ h1[data-text]::after{
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>Missing it means you sit out.</strong> It is in the raid rules next to DBM and Discord.</p></div>
 </section>
 
-<!-- 10 ALTS -->
+<!-- 11 ALTS -->
 <section class="pane" id="p-alts" role="tabpanel" aria-labelledby="t-alts" hidden>
-  <h2><span class="num">09</span>Alts</h2>
+  <h2><span class="num">10</span>Alts</h2>
   <div class="key"><span class="mark">&#10022;</span><p><strong>Alts only matter from Raider up.</strong> Below that, nothing to do here.</p></div>
 
   <div class="scroll"><table>
@@ -1265,7 +2920,7 @@ GS Spec, MainName
 
 <!-- 11 FAQ -->
 <section class="pane" id="p-faq" role="tabpanel" aria-labelledby="t-faq" hidden>
-  <h2><span class="num">10</span>FAQ</h2>
+  <h2><span class="num">11</span>FAQ</h2>
   <details class="faq" open><summary>When do I submit reserves?</summary><div class="ans"><p>Any time before the first pull. Then it locks.</p></div></details>
   <details class="faq"><summary>I joined late. Can I reserve?</summary><div class="ans"><p>No. You still roll on everything unreserved, which is most of the instance.</p></div></details>
   <details class="faq"><summary>Two reserves on one item?</summary><div class="ans"><p>Yes. Two rolls, best counts. If it does not drop, you burned both.</p></div></details>
@@ -1294,7 +2949,7 @@ GS Spec, MainName
 (function(){
   /* ---------------- tabs (unchanged behaviour) ---------------- */
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var names={'t-bastion':'bastion','t-join':'join','t-nights':'nights','t-sr':'sr','t-howto':'howto',
+  var names={'t-bastion':'bastion','t-join':'join','t-nights':'nights','t-tactics':'tactics','t-sr':'sr','t-howto':'howto',
              't-ranks':'ranks','t-addon':'addon','t-patchy':'patchy','t-alts':'alts','t-faq':'faq'};
   var byName={};for(var k in names){byName[names[k]]=k;}
   byName['rules']='t-nights';/* old #rules links still work */
@@ -1324,6 +2979,83 @@ GS Spec, MainName
   window.addEventListener('hashchange',fromHash);fromHash();
 
   
+
+  (function(){
+  /* ------------- raid tactics: role / class / spec filter -------------
+     A spec carries its role with it: pick Retribution and you get the
+     Melee DPS lines as well as the Ret Pala seats, because a ret IS a
+     melee DPS. Same for Hunter and Ranged, Holy Pala and Healers.      */
+  var SPECROLE={"prot-pala": "tank", "holy-pala": "heal", "ret-pala": "mdps", "prot-war": "tank", "arms-war": "mdps", "fury-war": "mdps", "blood-dk": "tank", "frost-dk": "mdps", "unholy-dk": "mdps", "bear-dru": "tank", "feral-dru": "mdps", "balance-dru": "rdps", "resto-dru": "heal", "disc-pri": "heal", "holy-pri": "heal", "shadow-pri": "rdps", "resto-sha": "heal", "ele-sha": "rdps", "enh-sha": "mdps", "rogue": "mdps", "hunter": "rdps", "mage": "rdps", "warlock": "rdps"}, CLSSPECS={"pal": ["prot-pala", "holy-pala", "ret-pala"], "war": ["prot-war", "arms-war", "fury-war"], "dk": ["blood-dk", "frost-dk", "unholy-dk"], "dru": ["bear-dru", "feral-dru", "balance-dru", "resto-dru"], "pri": ["disc-pri", "holy-pri", "shadow-pri"], "sha": ["resto-sha", "ele-sha", "enh-sha"], "rog": ["rogue"], "hun": ["hunter"], "mag": ["mage"], "wlk": ["warlock"]}, CLSNAME={"dk": "Death Knight", "pal": "Paladin", "pri": "Priest", "sha": "Shaman", "dru": "Druid", "hun": "Hunter", "rog": "Rogue", "war": "Warrior", "mag": "Mage", "wlk": "Warlock"}, SPECNAME={"prot-pala": "Paladin Protection", "holy-pala": "Paladin Holy", "ret-pala": "Paladin Retribution", "prot-war": "Warrior Protection", "arms-war": "Warrior Arms", "fury-war": "Warrior Fury", "blood-dk": "Death Knight Blood", "frost-dk": "Death Knight Frost", "unholy-dk": "Death Knight Unholy", "bear-dru": "Druid Guardian", "feral-dru": "Druid Feral", "balance-dru": "Druid Balance", "resto-dru": "Druid Restoration", "disc-pri": "Priest Discipline", "holy-pri": "Priest Holy", "shadow-pri": "Priest Shadow", "resto-sha": "Shaman Restoration", "ele-sha": "Shaman Elemental", "enh-sha": "Shaman Enhancement", "rogue": "Rogue", "hunter": "Hunter", "mage": "Mage", "warlock": "Warlock"};
+  var ALLSPECS=Object.keys(SPECROLE);
+  var active=ALLSPECS.slice(), label='Everything', sub='all 12 bosses, every role';
+
+  function tacPaint(){
+    var roles={gen:1},i;
+    for(i=0;i<active.length;i++) roles[SPECROLE[active[i]]]=1;
+    var shown=0;
+    [].forEach.call(document.querySelectorAll('.tsec'),function(sec){
+      var k=sec.getAttribute('data-role'),vis;
+      if(k==='spec'){
+        var any=false;
+        [].forEach.call(sec.querySelectorAll('li.seat'),function(li){
+          var ks=(li.getAttribute('data-k')||'').split(' '),ok=false;
+          for(var j=0;j<ks.length;j++) if(active.indexOf(ks[j])>=0){ok=true;break;}
+          li.hidden=!ok; if(ok)any=true;
+        });
+        vis=any;
+      } else vis = k==='gen' || !!roles[k];
+      sec.hidden=!vis;
+      if(vis) shown+=sec.querySelectorAll('li:not([hidden])').length;
+    });
+    var nb=0;
+    [].forEach.call(document.querySelectorAll('details.tac'),function(d){
+      var on=!!d.querySelector('.tsec:not([hidden])');
+      d.hidden=!on; if(on)nb++;
+    });
+    document.getElementById('picknow').textContent=label;
+    document.getElementById('picksub').textContent=sub;
+    document.getElementById('pickcnt').textContent=nb+' bosses, '+shown+' lines';
+  }
+  function press(sel,val){
+    [].forEach.call(document.querySelectorAll(sel),function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-pick')===val ? 'true':'false');
+    });
+  }
+  [].forEach.call(document.querySelectorAll('[data-pick]'),function(btn){
+    btn.addEventListener('click',function(){
+      var p=btn.getAttribute('data-pick'),bits=p.split(':'),bar=document.getElementById('specbar');
+      press('.rchip[data-pick]',p); press('.cchip',p); press('.schip',p);
+      if(p==='all'){
+        active=ALLSPECS.slice(); label='Everything'; sub='all 12 bosses, every role';
+        bar.hidden=true;
+      } else if(bits[0]==='role'){
+        active=ALLSPECS.filter(function(s){return SPECROLE[s]===bits[1];});
+        label=btn.textContent.trim(); sub='every spec that plays this role';
+        bar.hidden=true;
+      } else if(bits[0]==='cls'){
+        active=CLSSPECS[bits[1]].slice();
+        label=CLSNAME[bits[1]]; sub='pick a spec below to narrow it further';
+        bar.hidden=false;
+        [].forEach.call(bar.querySelectorAll('.schip'),function(s){
+          s.hidden = s.getAttribute('data-cls')!==bits[1];
+        });
+      } else if(bits[0]==='spec'){
+        active=[bits[1]];
+        label=SPECNAME[bits[1]]; sub='plus everything its role gets';
+      }
+      tacPaint();
+    });
+  });
+  tacPaint();
+  var oa=document.getElementById('openall');
+  if(oa) oa.addEventListener('click',function(){
+    var open=oa.getAttribute('aria-pressed')!=='true';
+    oa.setAttribute('aria-pressed',open?'true':'false');
+    oa.textContent=open?'Close all bosses':'Open all bosses';
+    [].forEach.call(document.querySelectorAll('details.tac'),function(d){d.open=open;});
+  });
+  })();
+
   /* ================= Icecrown: citadel, sky, storm =================
      Everything below is drawn, not loaded. One canvas, painted back
      to front, with a light scroll parallax on the fortress.          */
