@@ -39,6 +39,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
+html{overflow-x:clip}
 body{
   background:var(--void);
   color:var(--text);font-family:var(--body);font-size:16px;line-height:1.55;
@@ -463,6 +464,59 @@ footer::before{
 footer p{max-width:none}
 .sig{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ice-deep)}
 
+
+/* ============================================================
+   Ornament set — original vector work in the Death Knight idiom:
+   corner scrollwork with a gem, and a runic band rule.
+   ============================================================ */
+:root{
+  --orn-tl:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='rotate(0 32 32)'><path d='M2 62 V24 C2 12 12 2 24 2 H62' fill='none' stroke='%2399C9E2' stroke-width='1.7' stroke-linecap='round'/><path d='M10 62 V27 C10 18 18 10 27 10 H62' fill='none' stroke='%236FA8C6' stroke-width='.9' opacity='.5'/><path d='M2 24 C14 24 24 14 24 2' fill='none' stroke='%236FA8C6' stroke-width='.8' opacity='.6'/><path d='M24 2 L28.5 9 L24 16 L19.5 9 Z' fill='%237FD4F0' opacity='.9'/><path d='M2 24 L9 28.5 L2 33 Z' fill='%2399C9E2' opacity='.6'/><circle cx='24' cy='9' r='1.7' fill='%23E8F8FF'/></g></svg>");
+  --orn-tr:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='rotate(90 32 32)'><path d='M2 62 V24 C2 12 12 2 24 2 H62' fill='none' stroke='%2399C9E2' stroke-width='1.7' stroke-linecap='round'/><path d='M10 62 V27 C10 18 18 10 27 10 H62' fill='none' stroke='%236FA8C6' stroke-width='.9' opacity='.5'/><path d='M2 24 C14 24 24 14 24 2' fill='none' stroke='%236FA8C6' stroke-width='.8' opacity='.6'/><path d='M24 2 L28.5 9 L24 16 L19.5 9 Z' fill='%237FD4F0' opacity='.9'/><path d='M2 24 L9 28.5 L2 33 Z' fill='%2399C9E2' opacity='.6'/><circle cx='24' cy='9' r='1.7' fill='%23E8F8FF'/></g></svg>");
+  --orn-br:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='rotate(180 32 32)'><path d='M2 62 V24 C2 12 12 2 24 2 H62' fill='none' stroke='%2399C9E2' stroke-width='1.7' stroke-linecap='round'/><path d='M10 62 V27 C10 18 18 10 27 10 H62' fill='none' stroke='%236FA8C6' stroke-width='.9' opacity='.5'/><path d='M2 24 C14 24 24 14 24 2' fill='none' stroke='%236FA8C6' stroke-width='.8' opacity='.6'/><path d='M24 2 L28.5 9 L24 16 L19.5 9 Z' fill='%237FD4F0' opacity='.9'/><path d='M2 24 L9 28.5 L2 33 Z' fill='%2399C9E2' opacity='.6'/><circle cx='24' cy='9' r='1.7' fill='%23E8F8FF'/></g></svg>");
+  --orn-bl:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><g transform='rotate(270 32 32)'><path d='M2 62 V24 C2 12 12 2 24 2 H62' fill='none' stroke='%2399C9E2' stroke-width='1.7' stroke-linecap='round'/><path d='M10 62 V27 C10 18 18 10 27 10 H62' fill='none' stroke='%236FA8C6' stroke-width='.9' opacity='.5'/><path d='M2 24 C14 24 24 14 24 2' fill='none' stroke='%236FA8C6' stroke-width='.8' opacity='.6'/><path d='M24 2 L28.5 9 L24 16 L19.5 9 Z' fill='%237FD4F0' opacity='.9'/><path d='M2 24 L9 28.5 L2 33 Z' fill='%2399C9E2' opacity='.6'/><circle cx='24' cy='9' r='1.7' fill='%23E8F8FF'/></g></svg>");
+  --orn-band:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='16' viewBox='0 0 140 16'><path d='M0 8 H140' stroke='%234E7E9A' stroke-width='1' opacity='.42'/><g stroke='%237FD4F0' stroke-width='1.3' fill='none' opacity='.72' stroke-linecap='round'><path d='M16 4 V12 M13 6 L19 10'/><path d='M51 4 V12 M48 11 L54 5'/><path d='M86 4 V12 M86 8 L91 4'/><path d='M121 5 V11 M118 8 H124'/></g></svg>");
+}
+.ornate{
+  position:absolute;inset:0;pointer-events:none;z-index:4;
+  background-image:var(--orn-tl),var(--orn-tr),var(--orn-br),var(--orn-bl);
+  background-repeat:no-repeat;
+  background-position:left top,right top,right bottom,left bottom;
+}
+/* hero: a forged frame around the whole banner */
+.hero-frame{
+  position:absolute;left:-6px;right:-6px;top:28px;bottom:14px;pointer-events:none;z-index:4;
+  background-image:var(--orn-tl),var(--orn-tr),var(--orn-br),var(--orn-bl);
+  background-repeat:no-repeat;
+  background-size:46px 46px;
+  background-position:left top,right top,right bottom,left bottom;
+  opacity:.62;
+  animation:ornGlow 9s var(--ease) infinite;
+}
+@keyframes ornGlow{0%,100%{opacity:.46}50%{opacity:.80}}
+/* download plates: crafted controls, corner filigree */
+.dl::after{
+  content:"";position:absolute;inset:5px;pointer-events:none;z-index:3;
+  background-image:var(--orn-tl),var(--orn-tr),var(--orn-br),var(--orn-bl);
+  background-repeat:no-repeat;
+  background-size:26px 26px;
+  background-position:left top,right top,right bottom,left bottom;
+  opacity:.55;transition:opacity .3s var(--ease);
+}
+.dl:hover::after{opacity:1}
+/* section heads sit on an engraved runic rule */
+h2{position:relative;padding-bottom:18px}
+h2::after{
+  content:"";position:absolute;left:0;bottom:0;height:16px;width:min(440px,100%);
+  background-image:var(--orn-band);background-repeat:repeat-x;background-position:left center;
+  -webkit-mask-image:linear-gradient(90deg,#000 0%,#000 52%,transparent 100%);
+          mask-image:linear-gradient(90deg,#000 0%,#000 52%,transparent 100%);
+}
+@media(max-width:600px){
+  .hero-frame{background-size:30px 30px;top:18px;left:-2px;right:-2px}
+  .dl::after{background-size:20px 20px}
+  h2::after{width:min(260px,100%)}
+}
+
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .card:hover,.boss:hover,.rank:hover,.dl:hover{transform:none}
@@ -486,6 +540,7 @@ footer p{max-width:none}
 <div class="wrap">
 
 <header class="hero">
+  <div class="hero-frame" aria-hidden="true"></div>
   <img class="sigil" src="icon.png" alt="Bastion guild sigil">
   <div class="crest">Warmane <b>Icecrown</b> &middot; Alliance</div>
   <h1>Bastion</h1>
@@ -571,14 +626,12 @@ footer p{max-width:none}
   <div class="scroll"><table>
     <thead><tr><th>Run</th><th>Needed</th></tr></thead>
     <tbody>
-      <tr><td>ICC 25 &middot; Light of Dawn &middot; Wed</td><td><strong>6.2k</strong> Sub Raider &middot; <strong>6.0k</strong> Core Raider and up</td></tr>
+      <tr><td>ICC 25 &middot; Light of Dawn &middot; Wed</td><td><strong>6.0k</strong> Sub Raider &middot; <strong>6.2k</strong> Core Raider and up</td></tr>
       <tr><td>ICC 25 HC &middot; Thu, Fri</td><td>5.7k GS with tier</td></tr>
       <tr><td>ICC 25 alt run &middot; Sat</td><td>5.4k GS with tier</td></tr>
       <tr><td>RS 25 &middot; Sun</td><td>Open</td></tr>
     </tbody>
   </table></div>
-
-  <p><em>Light of Dawn asks more of an unproven raider. The floor drops at Core Raider because by then we have seen you play.</em></p>
 
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>Do not inflate your GearScore.</strong> We check before inviting. Under the floor but willing to work? Say so and we will gear you on the alt run.</p></div>
 </section>
@@ -591,7 +644,7 @@ footer p{max-width:none}
   <div class="scroll"><table>
     <thead><tr><th>Night</th><th>Run</th><th>Needed</th></tr></thead>
     <tbody>
-      <tr><td class="day">Wed</td><td>ICC 25 &middot; Light of Dawn</td><td>6.2k Sub Raider &middot; 6.0k Core+</td></tr>
+      <tr><td class="day">Wed</td><td>ICC 25 &middot; Light of Dawn</td><td>6.0k Sub Raider &middot; 6.2k Core+</td></tr>
       <tr><td class="day">Thu</td><td>ICC 25 &middot; 8/12 HC</td><td>5.7k + tier</td></tr>
       <tr><td class="day">Fri</td><td>ICC 25 &middot; 8/12 HC, fast</td><td>5.7k + tier</td></tr>
       <tr><td class="day">Sat</td><td>ICC 25 alt run</td><td>5.4k + tier</td></tr>
@@ -991,7 +1044,10 @@ GS Spec, MainName
       if(sel&&animate){void pane.offsetWidth;pane.classList.add('anim');}
     });
     var b=document.getElementById(id);
-    if(b&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'center'});
+    if(b&&b.parentNode){
+      var rail=b.parentNode;
+      rail.scrollLeft=Math.max(0,b.offsetLeft-(rail.clientWidth-b.offsetWidth)/2);
+    }
     if(push&&names[id]){try{history.replaceState(null,'','#'+names[id]);}catch(e){location.hash=names[id];}}
   }
   tabs.forEach(function(t,i){
@@ -1004,20 +1060,19 @@ GS Spec, MainName
   function fromHash(){show(byName[(location.hash||'').replace('#','')]||'t-bastion',false,false);}
   window.addEventListener('hashchange',fromHash);fromHash();
 
-  /* ---------------- Icecrown sky ----------------
-     Back to front: mist, aurora, light shafts, far spires,
-     near spires, snow. Everything procedural, one canvas.      */
+  
+  /* ================= Icecrown: citadel, sky, storm =================
+     Everything below is drawn, not loaded. One canvas, painted back
+     to front, with a light scroll parallax on the fortress.          */
   var c=document.getElementById('sky'),g=c.getContext('2d');
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var W,H,DPR,flakes=[],ribbons=[],mists=[],shafts=[],far=[],near=[],t0=0,raf=null;
+  var W,H,DPR,flakes=[],ribbons=[],mists=[],shafts=[],far=[],near=[],lamps=[],t0=0,raf=null,sc=0;
 
   function ridge(seed,count,baseY,spread,jag){
     var pts=[],s=seed;
     function rnd(){s=(s*16807)%2147483647;return s/2147483647;}
     for(var i=0;i<=count;i++){
-      var t=i/count;
-      var peak=Math.pow(rnd(),1.7);
-      pts.push({t:t,h:baseY-peak*spread-rnd()*jag,w:0.4+rnd()*1.1});
+      pts.push({t:i/count,h:baseY-Math.pow(rnd(),1.7)*spread-rnd()*jag,w:.4+rnd()*1.1});
     }
     return pts;
   }
@@ -1026,25 +1081,161 @@ GS Spec, MainName
     W=c.clientWidth=window.innerWidth;H=c.clientHeight=window.innerHeight;
     c.width=W*DPR;c.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);
 
-    var n=W<620?46:W<1100?76:106;flakes=[];
+    var n=W<620?44:W<1100?72:100;flakes=[];
     for(var i=0;i<n;i++){var d=Math.random();
       flakes.push({x:Math.random()*W,y:Math.random()*H,d:d,r:.5+d*2.2,vy:.09+d*.44,
                    sway:12+d*36,ph:Math.random()*6.283,tw:Math.random()*6.283});}
 
-    ribbons=[{y:.11,amp:30,len:.0021,sp:.000055,h:150,col:[95,227,192],a:.080},
-             {y:.19,amp:46,len:.0014,sp:.000039,h:205,col:[127,212,240],a:.070},
-             {y:.06,amp:22,len:.0029,sp:.000071,h:120,col:[156,140,224],a:.048}];
-
-    mists=[{y:.52,h:150,sp:.0000180,a:.030},
-           {y:.70,h:200,sp:.0000118,a:.038},
-           {y:.88,h:240,sp:.0000082,a:.046}];
-
+    ribbons=[{y:.10,amp:32,len:.0021,sp:.000055,h:160,col:[95,227,192],a:.085},
+             {y:.18,amp:48,len:.0014,sp:.000039,h:215,col:[127,212,240],a:.075},
+             {y:.05,amp:22,len:.0029,sp:.000071,h:125,col:[156,140,224],a:.050}];
+    mists=[{y:.50,h:150,sp:.0000180,a:.028},
+           {y:.72,h:210,sp:.0000118,a:.036},
+           {y:.90,h:250,sp:.0000082,a:.046}];
     shafts=[{x:.20,w:.085,sp:.000021,a:.030},
-            {x:.47,w:.125,sp:.000015,a:.040},
+            {x:.47,w:.125,sp:.000015,a:.042},
             {x:.76,w:.070,sp:.000027,a:.026}];
-
     far =ridge(1337,16,H*1.00,H*0.30,H*0.05);
-    near=ridge(90210,11,H*1.06,H*0.20,H*0.04);
+    near=ridge(90210,11,H*1.08,H*0.19,H*0.04);
+
+    /* window slits on the fortress: u across, v up, length, phase */
+    lamps=[];
+    var rows=[[.280,.052,3],[.490,.044,3],[.655,.036,2],[.775,.024,1]];
+    for(var r=0;r<rows.length;r++){
+      var v=rows[r][0],half=rows[r][1],cnt=rows[r][2];
+      for(var k=-cnt;k<=cnt;k++){
+        if(!k&&r>2)continue;
+        lamps.push({u:k*half,v:v,len:.062+(r<2?.028:0),ph:Math.random()*6.283});
+      }
+    }
+  }
+
+  /* ---- the fortress: one silhouette, mirrored, then detailed ---- */
+  var SIL=[[-.44,0],[-.425,.195],[-.465,.212],[-.378,.232],
+           [-.362,.408],[-.400,.425],[-.308,.445],
+           [-.292,.592],[-.325,.608],[-.238,.628],
+           [-.218,.715],[-.252,.728],[-.172,.745],
+           [-.118,.788],[-.072,.800],[-.038,.905],[-.019,.962]];
+  function citadel(t){
+    var ch=H*0.95, cw=Math.min(W*0.86,H*0.80), cx=W*0.5, by=H*1.02-sc*0.05;
+    function X(u){return cx+u*cw*0.5;}
+    function Y(v){return by-v*ch;}
+    var i,p;
+
+    /* backlit halo so the mass separates from the sky */
+    var halo=g.createRadialGradient(cx,Y(.55),0,cx,Y(.55),cw*0.46);
+    halo.addColorStop(0,'rgba(104,170,204,.11)');
+    halo.addColorStop(.55,'rgba(78,140,176,.05)');
+    halo.addColorStop(1,'rgba(60,110,150,0)');
+    g.fillStyle=halo;g.fillRect(0,0,W,H);
+
+    /* flanking towers, behind the main mass */
+    var tw=[[-.470,.52,.020],[.470,.52,.020],
+            [-.392,.70,.017],[.392,.70,.017],
+            [-.300,.84,.013],[.300,.84,.013],
+            [-.545,.36,.024],[.545,.36,.024]];
+    g.fillStyle='rgba(7,15,24,.90)';
+    for(i=0;i<tw.length;i++){
+      var u=tw[i][0],hh=tw[i][1],ww=tw[i][2];
+      g.beginPath();
+      g.moveTo(X(u-ww),Y(0));g.lineTo(X(u-ww),Y(hh*.62));
+      g.lineTo(X(u-ww*.52),Y(hh*.78));g.lineTo(X(u),Y(hh));
+      g.lineTo(X(u+ww*.52),Y(hh*.78));g.lineTo(X(u+ww),Y(hh*.62));
+      g.lineTo(X(u+ww),Y(0));g.closePath();g.fill();
+    }
+
+    /* main silhouette */
+    g.beginPath();
+    g.moveTo(X(SIL[0][0]),Y(SIL[0][1]));
+    for(i=1;i<SIL.length;i++)g.lineTo(X(SIL[i][0]),Y(SIL[i][1]));
+    g.lineTo(X(0),Y(1.10));                       /* the needle */
+    for(i=SIL.length-1;i>=0;i--)g.lineTo(X(-SIL[i][0]),Y(SIL[i][1]));
+    g.closePath();
+    var body=g.createLinearGradient(0,Y(1.10),0,Y(0));
+    body.addColorStop(0,'rgba(14,27,40,.93)');
+    body.addColorStop(.55,'rgba(8,17,27,.95)');
+    body.addColorStop(1,'rgba(4,9,15,.97)');
+    g.fillStyle=body;g.fill();
+
+    /* cold rim light down the left flank */
+    g.save();g.clip();
+    var rim=g.createLinearGradient(X(-.54),0,X(-.10),0);
+    rim.addColorStop(0,'rgba(150,200,228,.14)');
+    rim.addColorStop(1,'rgba(150,200,228,0)');
+    g.fillStyle=rim;g.fillRect(0,0,W,H);
+
+    /* vertical fluting on the base, the ribbed look of the real thing */
+    g.strokeStyle='rgba(138,182,210,.075)';g.lineWidth=1;
+    for(i=-26;i<=26;i++){
+      var fu=i*.0165;
+      g.beginPath();g.moveTo(X(fu),Y(0));g.lineTo(X(fu*.86),Y(.21));g.stroke();
+    }
+    /* terrace shadow lines */
+    g.strokeStyle='rgba(0,0,0,.55)';g.lineWidth=2;
+    var decks=[.195,.232,.408,.445,.592,.628,.715,.745,.800];
+    for(i=0;i<decks.length;i++){
+      g.beginPath();g.moveTo(X(-.56),Y(decks[i]));g.lineTo(X(.56),Y(decks[i]));g.stroke();
+    }
+    g.restore();
+
+    /* crenellation spikes along each terrace */
+    g.fillStyle='rgba(5,11,18,.95)';
+    var deck=[[.232,.378,11],[.445,.308,8],[.628,.238,6],[.745,.172,4]];
+    for(i=0;i<deck.length;i++){
+      var v=deck[i][0],hw=deck[i][1],cnt=deck[i][2];
+      for(var k=-cnt;k<=cnt;k++){
+        var u=(k/cnt)*hw, sw=cw*0.0055, shh=ch*(0.030-i*0.004);
+        g.beginPath();
+        g.moveTo(X(u)-sw,Y(v));g.lineTo(X(u),Y(v)-shh);g.lineTo(X(u)+sw,Y(v));
+        g.closePath();g.fill();
+      }
+    }
+    /* angled blades jutting from the flanks */
+    g.fillStyle='rgba(6,13,21,.92)';
+    var bl=[[-.425,.18,-1],[.425,.18,1],[-.362,.37,-1],[.362,.37,1],
+            [-.292,.55,-1],[.292,.55,1],[-.218,.68,-1],[.218,.68,1]];
+    for(i=0;i<bl.length;i++){
+      var u2=bl[i][0],v2=bl[i][1],d2=bl[i][2];
+      g.beginPath();
+      g.moveTo(X(u2),Y(v2));
+      g.lineTo(X(u2+d2*.135),Y(v2+.058));
+      g.lineTo(X(u2+d2*.025),Y(v2-.030));
+      g.closePath();g.fill();
+    }
+
+    /* window slits, each breathing on its own phase */
+    for(i=0;i<lamps.length;i++){
+      p=lamps[i];
+      var pulse=.55+.45*Math.sin(t*.0012+p.ph);
+      var x=X(p.u*(1-p.v*.30)), y0=Y(p.v), y1=Y(p.v+p.len);
+      var lg=g.createLinearGradient(0,y0,0,y1);
+      lg.addColorStop(0,'rgba(127,212,240,'+(0.05*pulse).toFixed(3)+')');
+      lg.addColorStop(.5,'rgba(168,230,250,'+(0.26*pulse).toFixed(3)+')');
+      lg.addColorStop(1,'rgba(127,212,240,'+(0.05*pulse).toFixed(3)+')');
+      g.fillStyle=lg;g.fillRect(x-1.1,y1,2.2,y0-y1);
+      g.globalCompositeOperation='lighter';
+      var bloom=g.createRadialGradient(x,(y0+y1)/2,0,x,(y0+y1)/2,16);
+      bloom.addColorStop(0,'rgba(127,212,240,'+(0.07*pulse).toFixed(3)+')');
+      bloom.addColorStop(1,'rgba(127,212,240,0)');
+      g.fillStyle=bloom;g.fillRect(x-18,(y0+y1)/2-18,36,36);
+      g.globalCompositeOperation='source-over';
+    }
+
+    /* the beacon at the summit */
+    var bp=.6+.4*Math.sin(t*.0009);
+    g.globalCompositeOperation='lighter';
+    var bg2=g.createRadialGradient(X(0),Y(1.0),0,X(0),Y(1.0),ch*.07);
+    bg2.addColorStop(0,'rgba(190,238,255,'+(0.22*bp).toFixed(3)+')');
+    bg2.addColorStop(.35,'rgba(127,212,240,'+(0.13*bp).toFixed(3)+')');
+    bg2.addColorStop(1,'rgba(127,212,240,0)');
+    g.fillStyle=bg2;g.fillRect(X(0)-ch*.08,Y(1.0)-ch*.08,ch*.16,ch*.16);
+    g.globalCompositeOperation='source-over';
+
+    /* ground haze swallowing the foundations */
+    var hz=g.createLinearGradient(0,Y(.30),0,Y(-.04));
+    hz.addColorStop(0,'rgba(120,164,194,0)');
+    hz.addColorStop(1,'rgba(136,180,208,.17)');
+    g.fillStyle=hz;g.fillRect(0,Y(.30),W,Y(-.04)-Y(.30));
   }
 
   function mist(t){
@@ -1054,12 +1245,9 @@ GS Spec, MainName
       grd.addColorStop(0,'rgba(128,170,196,0)');
       grd.addColorStop(.5,'rgba(140,182,206,'+m.a+')');
       grd.addColorStop(1,'rgba(128,170,196,0)');
-      g.fillStyle=grd;
-      g.beginPath();g.moveTo(0,base+m.h);
+      g.fillStyle=grd;g.beginPath();g.moveTo(0,base+m.h);
       var st=Math.max(14,W/48);
-      for(var x=0;x<=W+st;x+=st){
-        g.lineTo(x,base+Math.sin((x+off)*.0026)*22+Math.sin((x+off)*.0071)*9);
-      }
+      for(var x=0;x<=W+st;x+=st)g.lineTo(x,base+Math.sin((x+off)*.0026)*22+Math.sin((x+off)*.0071)*9);
       g.lineTo(W,base+m.h);g.closePath();g.fill();
     }
   }
@@ -1073,8 +1261,8 @@ GS Spec, MainName
       grd.addColorStop(1,'rgba('+r.col+',0)');
       g.fillStyle=grd;g.beginPath();g.moveTo(0,0);
       var st=Math.max(10,W/70);
-      for(var x=0;x<=W+st;x+=st){
-        g.lineTo(x,base+Math.sin(x*r.len+ph)*r.amp+Math.sin(x*r.len*2.6+ph*1.7)*(r.amp*.33));}
+      for(var x=0;x<=W+st;x+=st)
+        g.lineTo(x,base+Math.sin(x*r.len+ph)*r.amp+Math.sin(x*r.len*2.6+ph*1.7)*(r.amp*.33));
       g.lineTo(W,0);g.closePath();g.fill();
     }
     g.globalCompositeOperation='source-over';
@@ -1082,34 +1270,28 @@ GS Spec, MainName
   function rays(t){
     g.globalCompositeOperation='lighter';
     for(var i=0;i<shafts.length;i++){
-      var s=shafts[i];
-      var drift=Math.sin(t*s.sp+i*1.7)*W*0.045;
-      var cx=s.x*W+drift, half=s.w*W*0.5, bot=H*0.86;
+      var s=shafts[i],drift=Math.sin(t*s.sp+i*1.7)*W*0.045;
+      var cx2=s.x*W+drift,half=s.w*W*0.5,bot=H*0.88;
       var grd=g.createLinearGradient(0,0,0,bot);
-      grd.addColorStop(0,'rgba(170,222,246,'+(s.a*(0.8+0.2*Math.sin(t*0.00009+i)))+')');
-      grd.addColorStop(.55,'rgba(140,200,230,'+(s.a*0.32)+')');
+      grd.addColorStop(0,'rgba(170,222,246,'+(s.a*(.8+.2*Math.sin(t*.00009+i)))+')');
+      grd.addColorStop(.55,'rgba(140,200,230,'+(s.a*.32)+')');
       grd.addColorStop(1,'rgba(120,180,214,0)');
-      g.fillStyle=grd;
-      g.beginPath();
-      g.moveTo(cx-half*0.34,-10);g.lineTo(cx+half*0.34,-10);
-      g.lineTo(cx+half*1.5,bot);g.lineTo(cx-half*1.5,bot);
+      g.fillStyle=grd;g.beginPath();
+      g.moveTo(cx2-half*.34,-10);g.lineTo(cx2+half*.34,-10);
+      g.lineTo(cx2+half*1.5,bot);g.lineTo(cx2-half*1.5,bot);
       g.closePath();g.fill();
     }
     g.globalCompositeOperation='source-over';
   }
-  function spires(pts,fill,glow){
+  function spires(pts,fill,glow,lift){
     g.beginPath();g.moveTo(-20,H+20);
     for(var i=0;i<pts.length;i++){
       var p=pts[i],x=p.t*(W+40)-20;
-      g.lineTo(x-14*p.w,H+20);
-      g.lineTo(x,p.h);
-      g.lineTo(x+14*p.w,H+20);
+      g.lineTo(x-14*p.w,H+20);g.lineTo(x,p.h+lift);g.lineTo(x+14*p.w,H+20);
     }
     g.lineTo(W+20,H+20);g.closePath();
     g.fillStyle=fill;g.fill();
-    if(glow){
-      g.strokeStyle=glow;g.lineWidth=1;g.stroke();
-    }
+    if(glow){g.strokeStyle=glow;g.lineWidth=1;g.stroke();}
   }
   function snow(){
     for(var i=0;i<flakes.length;i++){var f=flakes[i];
@@ -1129,8 +1311,9 @@ GS Spec, MainName
     aurora(t);
     rays(t);
     mist(t);
-    spires(far ,'rgba(9,18,27,.80)','rgba(118,164,192,.13)');
-    spires(near,'rgba(4,9,15,.94)' ,'rgba(140,186,212,.10)');
+    spires(far,'rgba(9,18,27,.78)','rgba(118,164,192,.12)',-sc*0.018);
+    citadel(t);
+    spires(near,'rgba(3,8,13,.96)','rgba(140,186,212,.09)',-sc*0.085);
     snow();
   }
   function frame(t){
@@ -1139,6 +1322,7 @@ GS Spec, MainName
     raf=document.hidden?null:requestAnimationFrame(frame);
   }
   build();
+  window.addEventListener('scroll',function(){sc=window.pageYOffset||0;if(reduce)paint(0);},{passive:true});
   window.addEventListener('resize',function(){build();if(reduce)paint(0);},{passive:true});
   if(reduce)paint(0);
   else{raf=requestAnimationFrame(frame);
