@@ -575,13 +575,15 @@ nav.tabs{padding:0;overflow:visible}
   text-shadow:0 1px 2px rgba(0,0,0,1),0 0 10px rgba(0,0,0,.95),0 0 3px rgba(0,0,0,.9);
 }
 .tab::after{
-  /* nudged 5px right on purpose: the art runs to x=0 on the left but
-     stops 11px short on the right, and that margin sits inside the fixed
-     28px corner slice, so the drawn frame lands 11*24/28/2 = 4.7px left
-     of centre at EVERY tab width. Re-derive this if border-width changes. */
-  content:"";position:absolute;inset:0 -5px 0 5px;z-index:-1;box-sizing:border-box;
+  /* The corner slices are drawn INSIDE the tab box, so their width has to
+     be <= the tab's horizontal padding or the end ornaments land on the
+     first and last letters. Padding is 11px, so the corners are 11px.
+     The art is cropped to zero margin on both sides (144x48), so it is
+     symmetric and needs no offset: the frame is centred on the label and
+     its ornaments sit exactly in the padding, never on the text. */
+  content:"";position:absolute;inset:0;z-index:-1;box-sizing:border-box;
   background:none;box-shadow:none;border-radius:0;
-  border-style:solid;border-width:12px 24px;
+  border-style:solid;border-width:12px 11px;
   border-image:url("img/plaque.png") 12 28 stretch;
   opacity:.82;                     /* every tab wears the frame */
   transition:opacity .22s var(--ease),filter .22s var(--ease);
