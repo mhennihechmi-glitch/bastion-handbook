@@ -900,6 +900,20 @@ li.seat.wlk>ul{border-left-color:rgba(167,150,220,.4)}
   .rchip,.cchip,.schip{padding:6px 9px;font-size:10.5px}
   .picknow{font-size:12px}
 }
+
+/* ---------- video ---------- */
+.vid{
+  position:relative;aspect-ratio:16/9;margin:0 0 10px;
+  border:1px solid rgba(126,166,194,.26);border-radius:3px;overflow:hidden;
+  background:#06121B;
+  box-shadow:0 14px 34px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.05);
+}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.vidcap{margin:0 0 22px;font-size:12.5px;color:var(--dim2,#8FA8BA);font-style:italic}
+.vidcap b{color:var(--silver);font-style:normal}
+.vidcap a{color:var(--ice-2);text-decoration:none;border-bottom:1px solid rgba(127,212,240,.35)}
+.vidcap a:hover{color:#CFEEFB;border-bottom-color:var(--ice)}
+@supports not (aspect-ratio:16/9){.vid{height:0;padding-bottom:56.25%}}
 </style>
 </head>
 <body>
@@ -2862,13 +2876,19 @@ li.seat.wlk>ul{border-left-color:rgba(167,150,220,.4)}
 <!-- 10 PATCH-Y -->
 <section class="pane" id="p-patchy" role="tabpanel" aria-labelledby="t-patchy" hidden>
   <h2><span class="num">09</span>Patch-Y</h2>
-  <div class="key warn"><span class="mark">&#9888;</span><p><strong>It is a must.</strong> HD textures and models. Purely visual, but required, and we check.</p></div>
+  <div class="key warn"><span class="mark">&#9888;</span><p><strong>It is a must.</strong> It makes boss strats and abilities visually striking and hard to miss. Required, and we check.</p></div>
 
   <a class="dl" href="https://discord.gg/EvTGPkAKs" target="_blank" rel="noopener">
     <span class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 3v12M7 11l5 5 5-5M4 19h16"/></svg></span>
     <span class="t"><b>Download in Discord</b><span>Separate files for the HD and non-HD client</span></span>
     <span class="arr">&rarr;</span>
   </a>
+
+  <h3>See what it changes</h3>
+  <div class="vid">
+    <iframe src="https://www.youtube-nocookie.com/embed/IFcXfJmUxto" title="De Noob a Pro en ICC con un solo parche (WoW 3.3.5)" loading="lazy" allowfullscreen allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  </div>
+  <p class="vidcap">De Noob a Pro en ICC con un solo parche, by <b>El Mapache Warmane</b>. In Spanish, but the side by side footage speaks for itself. <a href="https://youtu.be/IFcXfJmUxto" target="_blank" rel="noopener">Watch on YouTube</a></p>
 
   <h3>Install</h3>
   <ol class="steps">
