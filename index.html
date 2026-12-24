@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* ============================================================
-   BASTION — Icecrown material system
+   BASTION, Icecrown material system
    Stone, forged steel, rime and cold light. No external assets:
    every texture is procedural SVG noise or a layered gradient.
    ============================================================ */
@@ -479,7 +479,7 @@ footer p{max-width:none}
 
 
 /* ============================================================
-   Ornament set — original vector work in the Death Knight idiom:
+   Ornament set, original vector work in the Death Knight idiom:
    corner scrollwork with a gem, and a runic band rule.
    ============================================================ */
 :root{
@@ -647,6 +647,79 @@ nav.tabs{padding:0;overflow:visible}
   .key{padding:14px 16px}
   .key p{font-size:15px}
 }
+
+/* ---------- boss by boss ---------- */
+.addon-note{
+  position:relative;margin:0 0 22px;padding:16px 18px 16px 56px;
+  border:1px solid rgba(217,180,106,.34);border-radius:3px;
+  background:linear-gradient(180deg,rgba(60,48,26,.5),rgba(26,22,14,.42));
+  box-shadow:inset 0 1px 0 rgba(217,180,106,.16),0 10px 26px rgba(0,0,0,.4);
+}
+.addon-note::before{
+  content:"\2756";position:absolute;left:18px;top:50%;transform:translateY(-50%);
+  font-size:20px;color:var(--gold);filter:drop-shadow(0 0 9px rgba(217,180,106,.6));
+}
+.addon-note p{margin:0;color:#E6D9BC;font-size:14.5px;line-height:1.62}
+.addon-note strong{color:var(--gold)}
+
+.bosses{margin:4px 0 24px;border-top:1px solid rgba(126,166,194,.2)}
+details.boss{position:relative;border-bottom:1px solid rgba(126,166,194,.2)}
+details.boss summary{
+  cursor:pointer;list-style:none;position:relative;
+  display:flex;align-items:center;gap:13px;
+  padding:13px 34px 13px 4px;
+  font-family:var(--display);font-weight:600;letter-spacing:.055em;text-transform:uppercase;
+  font-size:14px;color:#DCEAF4;transition:color .2s,background .2s;
+}
+details.boss summary::-webkit-details-marker{display:none}
+details.boss summary:hover{color:var(--ice-2);background:rgba(127,212,240,.045)}
+details.boss[open] summary{color:var(--ice-2)}
+details.boss summary:focus-visible{outline:2px solid var(--ice);outline-offset:-2px}
+.bn{
+  flex:0 0 auto;width:27px;height:27px;border-radius:2px;
+  display:grid;place-items:center;
+  font-size:11.5px;font-weight:700;letter-spacing:.02em;
+  color:var(--ice);background:rgba(127,212,240,.1);
+  border:1px solid rgba(127,212,240,.32);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.08);
+}
+details.boss[open] .bn{
+  color:#06121B;background:var(--ice);
+  box-shadow:0 0 14px rgba(127,212,240,.55);
+}
+details.boss summary::after{
+  content:"";position:absolute;right:8px;top:50%;width:8px;height:8px;margin-top:-5px;
+  border-right:1.5px solid var(--ice);border-bottom:1.5px solid var(--ice);
+  transform:rotate(45deg);transition:transform .28s var(--ease);
+  filter:drop-shadow(0 0 6px rgba(127,212,240,.55));
+}
+details.boss[open] summary::after{transform:rotate(-135deg);margin-top:-2px}
+details.boss .ans{padding:2px 0 18px 40px;animation:paneIn .3s var(--ease) both}
+details.boss ol{margin:0;padding-left:17px;color:var(--dim);max-width:72ch}
+details.boss ol li{margin:0 0 7px;line-height:1.6;font-size:14.5px}
+details.boss ol li:last-child{margin-bottom:0}
+details.boss ol li::marker{color:rgba(127,212,240,.65);font-size:12.5px}
+details.boss strong{color:#E4F1F9}
+@media(max-width:560px){
+  details.boss .ans{padding-left:6px}
+  details.boss summary{font-size:13px;gap:10px}
+  .addon-note{padding:14px 14px 14px 48px}
+}
+
+/* ---------- hero wordmark ---------- */
+h1{isolation:isolate}
+h1[data-text]::before,h1[data-text]::after{
+  content:attr(data-text);position:absolute;left:0;top:0;width:100%;
+  pointer-events:none;
+}
+h1[data-text]::before{
+  z-index:-1;color:transparent;
+  -webkit-text-stroke:4px rgba(6,16,24,.9);
+}
+h1[data-text]::after{
+  z-index:-2;color:rgba(127,212,240,.3);
+  filter:blur(22px);
+}
 </style>
 </head>
 <body>
@@ -659,7 +732,7 @@ nav.tabs{padding:0;overflow:visible}
   <div class="hero-frame" aria-hidden="true"></div>
   <img class="sigil" src="icon.png" alt="Bastion guild sigil">
   <div class="crest">Warmane <b>Icecrown</b> &middot; Alliance</div>
-  <h1>Bastion</h1>
+  <h1 data-text="Bastion">Bastion</h1>
   <p class="tagline">Icecrown Citadel &middot; 12/12 Heroic</p>
   <p class="gm">Guild Master <b>Wizax</b></p>
   <dl class="facts">
@@ -786,6 +859,147 @@ nav.tabs{padding:0;overflow:visible}
   </div>
 
   <div class="key warn"><span class="mark">&#9888;</span><p><strong>Signed up and did not show?</strong> That is 24 people holding a seat. Tell us and nothing happens. Go quiet and it is treated seriously.</p></div>
+
+  <h3>Boss by boss</h3>
+
+  <div class="addon-note"><p><strong>The addon calls all of this for you.</strong> Before the pull it shows your own assignment, and mid fight it flashes the moment a spell is yours to cast. Knowing the fight is still your job, but you will never miss a call because you forgot it.</p></div>
+
+  <div class="grid two">
+    <div class="card"><h4>Always</h4><ol>
+      <li><strong>Respect the other 24.</strong> Turn up knowing your spec, gemmed, enchanted and min-maxed. Never watched a guide for your spec? Do that before you sign up.</li>
+      <li><strong>Be on Discord and take calls.</strong> A cooldown called is a cooldown pressed.</li>
+      <li><strong>Pull your weight on damage.</strong> On Lich King, Sindragosa, Putricide, Prince Council and Valithria we read total damage, not DPS. If a tank out-damages you, that is the answer, not the start of a debate.</li>
+      <li>Misdirect and Tricks go out on <strong>every</strong> cooldown.</li>
+      <li><strong>Required:</strong> PallyPower, DBM, Discord and Patch-Y.</li>
+      <li><strong>No silent AFK.</strong> Laptop died? Message us from your phone. That is the bare minimum.</li>
+      <li><strong>Nobody is above anyone.</strong> Rank, gear and parses buy no exemptions. Talents, gems and spell usage make it obvious who did the homework.</li>
+      <li>Stay until the <strong>2:30h mark</strong>.</li>
+      <li><strong>Sign up means show up.</strong> A no-show with no notice is treated seriously.</li>
+      <li><strong>Never ninja pull.</strong></li>
+    </ol></div>
+    <div class="card"><h4>Before the pull</h4><ol>
+      <li>No spam.</li>
+      <li>No toxicity.</li>
+      <li>Bring your consumables.</li>
+      <li>Do not be the reason we start late. Twenty-four people managed to arrive prepared and on time.</li>
+    </ol></div>
+  </div>
+
+  <div class="bosses">
+
+  <details class="boss"><summary><span class="bn">01</span>Lord Marrowgar</summary><div class="ans"><ol>
+    <li>Stack under the boss unless you are told otherwise.</li>
+    <li><strong>Kill Bone Spikes instantly.</strong> Melee and ranged both switch the moment one goes up, and especially when the spike is out at range.</li>
+    <li>Hunters bait the charge. Everyone else moves in close on every Bone Storm. Spikes still come first.</li>
+    <li>Stay out of Coldflame.</li>
+    <li>Follow your spec assignment from the sheet.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">02</span>Lady Deathwhisper</summary><div class="ans"><ol>
+    <li>Adds first.</li>
+    <li>Stay out of Death and Decay, unless the call says otherwise.</li>
+    <li><strong>Stop AoE before Mind Control lands.</strong> CC the controlled player if you can. Druids are expected to Cyclone.</li>
+    <li>Run an auto-unequip for Mind Control. Weak Aura, macro or DBM, any of the three is fine.</li>
+    <li>Phase 2: no Vile Spirit reaches the group.</li>
+    <li>Phase 2: tanks bring the adds under the boss. Melee clear adds, then back to the boss, and nobody pulls threat off a tank.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">03</span>Gunship</summary><div class="ans"><ol>
+    <li>Take your jetpack on time.</li>
+    <li>Follow the two-mage call: jump over, kill the first mage, <strong>stay on their ship</strong>, kill the second, then jump back.</li>
+    <li>Cannon damage is measured against the top cannon, not a fraction of it. Cannons do not jump back.</li>
+    <li>No AFK during the fight.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">04</span>Deathbringer Saurfang</summary><div class="ans"><ol>
+    <li>Know your spec's job on this fight, and damage the adds.</li>
+    <li>Melee: do not overdo the adds and rip them off the tank.</li>
+    <li><strong>Marked? Stop damaging adds entirely.</strong></li>
+    <li>Hit your calls: Hammer of Justice, Army, Typhoon, slowing traps. No early Typhoons.</li>
+    <li>Spread properly, and pop a defensive when you are marked. Mage, Shadow Priest, Paladin, Warrior, anyone with a real cooldown: dying to a mark is not purely a healer problem.</li>
+    <li>Marks run to the melee camp. Hunters get as close as they can.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">05</span>Rotface</summary><div class="ans"><ol>
+    <li><strong>Never merge oozes.</strong> Sit with yours and keep damaging.</li>
+    <li>Melee take left, right and behind the boss. The fourth times their own out.</li>
+    <li>Ranged: get dispelled, then step back so the ooze faces the wall and not the melee.</li>
+    <li>Spread for Vile Gas.</li>
+    <li>Do not get hit by Slime Spray.</li>
+    <li>Tanks taunt each newly formed big ooze instantly. This one is negotiable.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">06</span>Festergut</summary><div class="ans"><ol>
+    <li><strong>Never eat two Gas Spores.</strong> Blame the spores.</li>
+    <li>Do not get hit by goo.</li>
+    <li>Mage, Paladin, Shadow Priest and anyone similar: survive Pungent Blight on your own.</li>
+    <li>Spores move to their assigned spot. Standing still in the middle of the pile is not a spore plan.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">07</span>Professor Putricide</summary><div class="ans"><ol>
+    <li>Take the calls: move to the table, stop damage, focus the ooze.</li>
+    <li>Choking Gas Bomb: step to the side of PP as he drops them, and never eat two.</li>
+    <li>Orange ooze: kite it properly and stay in line of sight of the healers the whole way.</li>
+    <li>Green ooze: do not run in early after the first explosion. Let it pick a target, then hit it and stack.</li>
+    <li>The run tactic is: stack on the first green ooze, then stack at the table and damage PP for the later ones.</li>
+    <li><strong>Pass Unbound Plague cleanly.</strong> Do not infect the raid.</li>
+    <li>Abominations: do not miss your slows.</li>
+    <li>Never take two Malleable Goo hits.</li>
+    <li>Move out of red.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">08</span>Blood Prince Council</summary><div class="ans"><ol>
+    <li><strong>Do not move at 8 or more stacks of Shadow Prison.</strong></li>
+    <li>Spread when DBM calls it, two to three seconds before the cast, not after.</li>
+    <li>Hold your position. Melee on the stairs move toward the back of the room, never toward the entrance.</li>
+    <li>No AoE on Dark Nucleus, and do not out-damage the DK tank on it.</li>
+    <li>Hit your assigned Kinetic Bomb.</li>
+    <li>Tanks come off the boss during Vortex.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">09</span>Blood-Queen Lana'thel</summary><div class="ans"><ol>
+    <li>Move early and correctly for Shadow Flames. A slow reaction kills people.</li>
+    <li>Come together fast for Pact of the Darkfallen. Rocket boots are the easy answer.</li>
+    <li><strong>Pass your bite cleanly.</strong> At one, two or four bitten there is no excuse: pick a target and a backup before the pull. Eight-bite chaos is more forgivable, for now. Bite order comes from Inco.</li>
+    <li>Stack behind the boss.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">10</span>Valithria Dreamwalker</summary><div class="ans"><ol>
+    <li>Stun everything casting Lay Waste.</li>
+    <li>Stay out of ground AoE.</li>
+    <li>Do not stand next to the big slow abomination when it dies. It leaves a debuff on anyone close.</li>
+    <li>Do not drag zombies into the healers. The assigned hunter kites.</li>
+    <li>Healers: do not lose your stacks going into the dream.</li>
+    <li>Healers: follow the main healer through the portals.</li>
+    <li>No AFK, and no idling at low damage.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">11</span>Sindragosa</summary><div class="ans"><ol>
+    <li>Mount up for the pull.</li>
+    <li>Tombs follow the DBM order: <strong>2, 1, 2</strong>.</li>
+    <li>Do not die to Blistering Cold.</li>
+    <li>Do not die to the falling ice during the air phase. On heroic it one-shots.</li>
+    <li>Reset your stacks at 6 or more unless told otherwise. The leader calls the melee reset.</li>
+    <li>Phase 3, if you are marked for a tomb: first mark goes right, to the head. Second mark goes left, to the tail.</li>
+    <li>Keep moving with your tomb in the last phase.</li>
+    <li>Not a heavy burst spec? Do not sit stacked up on Unchained Magic or Chilled to the Bone.</li>
+  </ol></div></details>
+
+  <details class="boss"><summary><span class="bn">12</span>The Lich King</summary><div class="ans"><ol>
+    <li>Pass Necrotic Plague to a Shambling Horror. Move while you hold it, and dispellers dispel on time.</li>
+    <li>Never stand in front of an add, Raging Spirits included.</li>
+    <li>Kill the spheres.</li>
+    <li><strong>Spread for Defile and place it well away from the raid.</strong> A Defile dropped on the boss wipes us.</li>
+    <li>Stack in a line for Val'kyr, and stand on your assigned spot in phase 2. Tanks excluded. There is no reason for a Val'kyr to fly the wrong way.</li>
+    <li>Hold your position behind LK in phases 2 and 3.</li>
+    <li>Do not fall during the transition.</li>
+    <li>Follow the Misdirect and Tricks order on Raging Spirits.</li>
+    <li>Soak when you are assigned, and stay out when you are not.</li>
+  </ol></div></details>
+
+  </div>
+
+  <div class="key warn"><span class="mark">&#9888;</span><p><strong>Wipe the raid on an avoidable fail</strong> and you lose your soft reserve on the spot, plus a loot ban for that wing. After the raid we decide between a warning, <strong>-1 Net SR</strong> for the next run, or a gkick. Feedback is posted in <strong>#logs-n-feedback</strong>.</p></div>
 </section>
 
 <!-- 04 WHAT IS SR -->
