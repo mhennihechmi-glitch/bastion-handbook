@@ -4,29 +4,33 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bastion Guild Handbook</title>
-<meta name="claude:search" content="The complete handbook for Bastion, a 12/12 heroic Icecrown Citadel progression guild on the Warmane Icecrown realm, Alliance side. Seven tabbed sections cover the raid schedule, the soft reserve loot system with a worked example, per-boss raid rules for all twelve ICC bosses, the six rank ladder with perks, required addons, and a FAQ. Dark frost themed reference page, like a guild wiki or raid team charter.">
+<meta name="claude:search" content="The complete handbook for Bastion, a 12/12 heroic Icecrown Citadel guild on the Warmane Icecrown realm, Alliance side. Ten tabbed sections cover the guild, how to join, the raid schedule, the soft reserve loot system, per-boss rules for all twelve ICC bosses, the rank ladder, Patch-Y and guild addon install guides, how to link alts, and a FAQ. Dark Northrend themed reference page with an aurora and snow background, like a guild wiki or raid team charter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-/* Layout idea: sticky tab rail over a single reading column, ICC frost palette, condensed display face against a humanist body face. */
+/* Northrend aurora over deep ice. Condensed display face, humanist body, mono for anything a player types. */
 :root{
-  --deep:#070E16;
-  --panel:#0E1A26;
-  --panel-2:#13232F;
-  --line:#1C3444;
+  --deep:#060C14;
+  --deep-2:#040810;
+  --panel:#0D1925;
+  --panel-2:#12222F;
+  --line:#1B3243;
+  --line-hi:#2A5068;
   --ice:#7FD4F0;
+  --ice-2:#A8E6FA;
   --ice-dim:#3E7F99;
+  --aurora:#5FE3C0;
+  --violet:#9C8CE0;
   --gold:#E3BC72;
   --blood:#D4706B;
-  --green:#7FBF8A;
   --text:#D6E6F1;
-  --dim:#88A2B6;
-  --faint:#4A6275;
+  --dim:#8AA4B8;
   color-scheme:dark;
   --display:"Oswald","Haettenschweiler","Arial Narrow",sans-serif;
   --body:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
 *{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -34,40 +38,51 @@ body{
   background:var(--deep);
   color:var(--text);
   font-family:var(--body);
-  font-size:16px;
-  line-height:1.6;
+  font-size:16px;line-height:1.6;
   -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
 }
-#frost{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.5}
-.wrap{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:0 20px 90px}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.vignette{
+  position:fixed;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(130% 85% at 50% 0%,rgba(0,0,0,0) 38%,rgba(4,8,16,.78) 100%);
+}
+.wrap{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:0 20px 90px}
 
 /* ---------- hero ---------- */
-header.hero{
-  position:relative;
-  padding:56px 0 34px;
-  border-bottom:1px solid var(--line);
-  margin-bottom:0;
+header.hero{position:relative;padding:60px 0 32px;border-bottom:1px solid var(--line)}
+.crest-mark{
+  position:absolute;right:-6px;top:38px;width:168px;height:168px;opacity:.13;
+  color:var(--ice);pointer-events:none;
+  animation:crestPulse 9s var(--ease) infinite;
 }
+@keyframes crestPulse{0%,100%{opacity:.09}50%{opacity:.19}}
 .crest{
-  display:inline-flex;align-items:center;gap:10px;
+  display:inline-flex;align-items:center;gap:9px;
   font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;
   color:var(--ice);border:1px solid var(--ice-dim);border-radius:2px;
-  padding:5px 11px;margin-bottom:22px;
+  padding:5px 11px;margin-bottom:22px;background:rgba(13,25,37,.6);
 }
 .crest b{color:var(--text);font-weight:500}
 h1{
+  position:relative;
   font-family:var(--display);font-weight:700;
-  font-size:clamp(50px,11vw,96px);line-height:.92;letter-spacing:.012em;
+  font-size:clamp(52px,11.5vw,104px);line-height:.9;letter-spacing:.012em;
   text-transform:uppercase;margin:0 0 6px;text-wrap:balance;
-  background:linear-gradient(176deg,#FFFFFF 8%,var(--ice) 52%,var(--ice-dim) 100%);
+  background:linear-gradient(104deg,#E8F6FD 0%,#FFFFFF 18%,var(--ice) 38%,#6FB8D4 55%,#FFFFFF 70%,var(--ice-dim) 100%);
+  background-size:280% 100%;
   -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:glint 11s linear infinite;
 }
+@keyframes glint{0%{background-position:0% 50%}100%{background-position:280% 50%}}
 .tagline{
   font-family:var(--display);font-weight:400;text-transform:uppercase;
   letter-spacing:.17em;font-size:clamp(12px,2.6vw,15px);color:var(--dim);margin:0 0 26px;
 }
 .facts{display:flex;flex-wrap:wrap;gap:0;border:1px solid var(--line);border-radius:3px;overflow:hidden}
-.fact{flex:1 1 150px;min-width:0;padding:14px 16px;border-right:1px solid var(--line);background:var(--panel)}
+.fact{flex:1 1 150px;min-width:0;padding:14px 16px;border-right:1px solid var(--line);background:rgba(13,25,37,.82);position:relative;overflow:hidden}
+.fact::after{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--line-hi),transparent);opacity:0;transition:opacity .4s}
+.fact:hover::after{opacity:1}
 .fact:last-child{border-right:none}
 .fact dt{font-family:var(--mono);font-size:10px;letter-spacing:.17em;text-transform:uppercase;color:var(--dim);margin:0 0 5px}
 .fact dd{margin:0;font-family:var(--display);font-size:21px;font-weight:600;letter-spacing:.02em;color:var(--text);font-variant-numeric:tabular-nums}
@@ -75,136 +90,145 @@ h1{
 
 /* ---------- tabs ---------- */
 nav.tabs{
-  position:sticky;top:0;z-index:5;
-  background:rgba(7,14,22,.93);
-  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-  margin:0 -20px 36px;padding:0 10px;
+  position:sticky;top:0;z-index:6;
+  background:linear-gradient(180deg,rgba(6,12,20,.97) 70%,rgba(6,12,20,.84));
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);margin:0 -20px 36px;padding:0 10px;
 }
-.tabs-inner{max-width:980px;margin:0 auto;display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.tabs-inner{max-width:1000px;margin:0 auto;display:flex;gap:1px;overflow-x:auto;scrollbar-width:none;scroll-behavior:smooth}
 .tabs-inner::-webkit-scrollbar{display:none}
 .tab{
-  flex:0 0 auto;appearance:none;background:none;border:none;cursor:pointer;
-  font-family:var(--display);font-size:13.5px;font-weight:500;letter-spacing:.11em;text-transform:uppercase;
-  color:var(--dim);padding:15px 15px 13px;border-bottom:2px solid transparent;
-  transition:color .16s ease,border-color .16s ease;white-space:nowrap;
+  position:relative;flex:0 0 auto;appearance:none;background:none;border:none;cursor:pointer;
+  font-family:var(--display);font-size:13px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--dim);padding:15px 14px 13px;white-space:nowrap;
+  transition:color .2s var(--ease);
+}
+.tab::after{
+  content:"";position:absolute;left:14px;right:14px;bottom:0;height:2px;
+  background:var(--ice);transform:scaleX(0);transform-origin:center;
+  transition:transform .28s var(--ease);
+  box-shadow:0 0 10px rgba(127,212,240,.65);
 }
 .tab:hover{color:var(--text)}
-.tab[aria-selected="true"]{color:var(--ice);border-bottom-color:var(--ice)}
+.tab[aria-selected="true"]{color:var(--ice)}
+.tab[aria-selected="true"]::after{transform:scaleX(1)}
 .tab:focus-visible{outline:2px solid var(--ice);outline-offset:-4px;border-radius:2px}
 
 /* ---------- content ---------- */
 .pane[hidden]{display:none}
-h2{
-  font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.07em;
-  font-size:clamp(26px,5vw,36px);margin:0 0 6px;color:#fff;text-wrap:balance;
-}
+.pane.anim{animation:paneIn .34s var(--ease) both}
+@keyframes paneIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h2{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:clamp(26px,5vw,36px);margin:0 0 6px;color:#fff;text-wrap:balance}
 h2 .num{color:var(--ice-dim);font-weight:400;margin-right:10px}
-.lede{color:var(--dim);font-size:17px;max-width:62ch;margin:0 0 30px}
+.lede{color:var(--dim);font-size:17px;max-width:64ch;margin:0 0 30px}
 h3{
   font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.09em;
-  font-size:18px;margin:38px 0 14px;color:var(--ice);
-  padding-bottom:7px;border-bottom:1px solid var(--line);
+  font-size:18px;margin:38px 0 14px;color:var(--ice);padding-bottom:7px;
+  border-bottom:1px solid var(--line);position:relative;
 }
+h3::after{content:"";position:absolute;left:0;bottom:-1px;width:46px;height:1px;background:var(--ice);box-shadow:0 0 8px rgba(127,212,240,.5)}
 h3:first-of-type{margin-top:0}
 h4{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.07em;font-size:15px;margin:0 0 8px;color:var(--text)}
 p{margin:0 0 14px;max-width:68ch}
-a{color:var(--ice);text-decoration:none;border-bottom:1px solid var(--ice-dim)}
+a{color:var(--ice);text-decoration:none;border-bottom:1px solid var(--ice-dim);transition:border-color .2s}
 a:hover{border-bottom-color:var(--ice)}
 code{font-family:var(--mono);font-size:.88em;background:var(--panel-2);border:1px solid var(--line);border-radius:3px;padding:1px 6px;color:var(--ice)}
 strong{color:#fff;font-weight:600}
 em{color:var(--dim)}
-
 ol,ul{margin:0 0 16px;padding-left:22px;max-width:68ch}
 li{margin-bottom:7px}
 li::marker{color:var(--ice-dim)}
 ol.rules{counter-reset:r;list-style:none;padding-left:0}
 ol.rules li{counter-increment:r;position:relative;padding-left:40px;margin-bottom:12px}
-ol.rules li::before{
-  content:counter(r,decimal-leading-zero);position:absolute;left:0;top:1px;
-  font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ice-dim);
-}
+ol.rules li::before{content:counter(r,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:var(--mono);font-size:12px;font-weight:600;color:var(--ice-dim)}
 
-.card{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:16px}
+.card{
+  background:rgba(13,25,37,.86);border:1px solid var(--line);border-radius:4px;padding:20px 22px;margin-bottom:16px;
+  transition:border-color .3s var(--ease),transform .3s var(--ease);
+}
+.card:hover{border-color:var(--line-hi);transform:translateY(-2px)}
 .grid{display:grid;gap:14px}
 @media(min-width:720px){.grid.two{grid-template-columns:1fr 1fr}.grid.three{grid-template-columns:repeat(3,1fr)}}
 
-.callout{border-left:3px solid var(--ice);background:var(--panel);padding:16px 20px;border-radius:0 4px 4px 0;margin:0 0 20px}
+.callout{border-left:3px solid var(--ice);background:rgba(13,25,37,.86);padding:16px 20px;border-radius:0 4px 4px 0;margin:0 0 20px}
 .callout.warn{border-left-color:var(--blood)}
 .callout.warn strong{color:var(--blood)}
+.callout.good{border-left-color:var(--aurora)}
 .callout p:last-child{margin-bottom:0}
 
 table{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:8px}
 .scroll{overflow-x:auto;margin-bottom:22px;border:1px solid var(--line);border-radius:4px}
-th{
-  font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.11em;font-size:11px;
-  color:var(--dim);text-align:left;padding:11px 15px;background:var(--panel-2);
-  border-bottom:1px solid var(--line);white-space:nowrap;
-}
-td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;background:var(--panel);font-variant-numeric:tabular-nums}
+th{font-family:var(--display);font-weight:500;text-transform:uppercase;letter-spacing:.11em;font-size:11px;color:var(--dim);text-align:left;padding:11px 15px;background:var(--panel-2);border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:12px 15px;border-bottom:1px solid var(--line);vertical-align:top;background:rgba(13,25,37,.86);font-variant-numeric:tabular-nums;transition:background .25s}
+tbody tr:hover td{background:rgba(18,34,47,.95)}
 tr:last-child td{border-bottom:none}
 td.day{font-family:var(--display);font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--ice);white-space:nowrap}
-td.sr{font-family:var(--mono);font-weight:600;color:var(--gold);white-space:nowrap}
+td.sr{font-family:var(--mono);font-weight:600;color:var(--gold);white-space:nowrap;font-size:15px}
 .pill{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;padding:2px 8px;border-radius:2px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}
 .pill.req{color:var(--blood);border-color:#5A2B2B}
-.pill.opt{color:var(--dim)}
 .pill.main{color:var(--ice);border-color:var(--ice-dim)}
+.pill.opt{color:var(--dim)}
+.pill.elite{color:var(--violet);border-color:#4A3E73}
 
-pre{
-  font-family:var(--mono);font-size:13px;line-height:1.75;
-  background:var(--panel-2);border:1px solid var(--line);border-radius:4px;
-  padding:16px 18px;overflow-x:auto;margin:0 0 20px;color:var(--text);
-}
+pre{font-family:var(--mono);font-size:13px;line-height:1.75;background:rgba(18,34,47,.9);border:1px solid var(--line);border-radius:4px;padding:16px 18px;overflow-x:auto;margin:0 0 20px;color:var(--text)}
 pre .c{color:var(--dim)}
 pre .k{color:var(--ice)}
 pre .g{color:var(--gold)}
 
-/* boss cards */
-.boss{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:18px 20px}
+.boss{background:rgba(13,25,37,.86);border:1px solid var(--line);border-radius:4px;padding:18px 20px;transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.boss:hover{border-color:var(--line-hi);transform:translateY(-2px)}
 .boss h4{display:flex;align-items:baseline;gap:10px;margin-bottom:12px;color:#fff;font-size:16px}
 .boss h4 span{font-family:var(--mono);font-size:12px;color:var(--ice-dim);font-weight:600}
 .boss ul{margin:0;padding-left:18px;font-size:14.5px}
-.boss li{margin-bottom:6px;color:var(--text)}
+.boss li{margin-bottom:6px}
 
-/* rank cards */
-.rank{background:var(--panel);border:1px solid var(--line);border-radius:4px;padding:0;overflow:hidden}
+.rank{background:rgba(13,25,37,.86);border:1px solid var(--line);border-radius:4px;padding:0;overflow:hidden;transition:border-color .3s var(--ease),transform .3s var(--ease)}
+.rank:hover{border-color:var(--line-hi);transform:translateY(-2px)}
 .rank-head{padding:14px 18px;border-bottom:1px solid var(--line);background:var(--panel-2);display:flex;justify-content:space-between;align-items:center;gap:12px}
 .rank-head h4{margin:0;font-size:16px;letter-spacing:.08em}
 .rank-body{padding:16px 18px}
 .rank-body ul{margin:0;padding-left:18px;font-size:14.5px}
 .rank-body li{margin-bottom:5px}
 .lvl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);white-space:nowrap}
-.r1{border-top:2px solid #4A6276}.r2{border-top:2px solid #5E8CA3}
+.r1{border-top:2px solid #46607A}.r2{border-top:2px solid #5A8AA6}
 .r3{border-top:2px solid #6FAFC9}.r4{border-top:2px solid var(--ice)}
-.r5{border-top:2px solid var(--gold)}.r6{border-top:2px solid #E09BC8}
+.r5{border-top:2px solid var(--gold)}.r6{border-top:2px solid var(--violet)}
 
-details.faq{border-bottom:1px solid var(--line);padding:0}
-details.faq summary{
-  cursor:pointer;padding:15px 30px 15px 0;list-style:none;position:relative;
-  font-weight:600;color:var(--text);font-size:15.5px;
-}
+details.faq{border-bottom:1px solid var(--line)}
+details.faq summary{cursor:pointer;padding:15px 30px 15px 0;list-style:none;position:relative;font-weight:600;color:var(--text);font-size:15.5px;transition:color .2s}
+details.faq summary:hover{color:var(--ice)}
 details.faq summary::-webkit-details-marker{display:none}
-details.faq summary::after{content:"+";position:absolute;right:6px;top:13px;color:var(--ice);font-family:var(--mono);font-size:19px;line-height:1}
+details.faq summary::after{content:"+";position:absolute;right:6px;top:13px;color:var(--ice);font-family:var(--mono);font-size:19px;line-height:1;transition:transform .25s var(--ease)}
 details.faq[open] summary::after{content:"\2013"}
 details.faq summary:focus-visible{outline:2px solid var(--ice);outline-offset:2px;border-radius:2px}
-details.faq .ans{padding:0 0 16px;color:var(--dim);max-width:68ch}
+details.faq .ans{padding:0 0 16px;color:var(--dim);max-width:68ch;animation:paneIn .3s var(--ease) both}
 details.faq .ans p:last-child{margin-bottom:0}
 
 .steps{counter-reset:s;list-style:none;padding:0;margin:0 0 10px}
-.steps li{counter-increment:s;position:relative;padding:0 0 22px 52px;margin:0}
+.steps li{counter-increment:s;position:relative;padding:0 0 24px 54px;margin:0}
 .steps li::before{
-  content:counter(s);position:absolute;left:0;top:-2px;width:34px;height:34px;
+  content:counter(s);position:absolute;left:0;top:-2px;width:36px;height:36px;
   display:flex;align-items:center;justify-content:center;border-radius:50%;
   border:1px solid var(--ice-dim);color:var(--ice);font-family:var(--display);font-size:16px;font-weight:600;
+  background:rgba(6,12,20,.9);box-shadow:0 0 0 0 rgba(127,212,240,.35);
+  transition:box-shadow .4s var(--ease),border-color .3s;
 }
-.steps li:not(:last-child)::after{content:"";position:absolute;left:17px;top:36px;bottom:4px;width:1px;background:var(--line)}
+.steps li:hover::before{border-color:var(--ice);box-shadow:0 0 0 5px rgba(127,212,240,.09)}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:18px;top:38px;bottom:4px;width:1px;background:linear-gradient(180deg,var(--line-hi),var(--line))}
+.steps li p{margin:0;color:var(--dim);max-width:62ch}
+.steps li h4{margin-bottom:5px}
 
 footer{margin-top:60px;padding-top:24px;border-top:1px solid var(--line);color:var(--dim);font-size:13.5px}
 footer p{max-width:none}
 .sig{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ice-dim)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#frost{display:none}}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .card:hover,.boss:hover,.rank:hover{transform:none}
+}
 @media(max-width:600px){
   header.hero{padding:34px 0 26px}
+  .crest-mark{width:104px;height:104px;top:20px;right:-14px}
   .fact{flex:1 1 50%;border-bottom:1px solid var(--line)}
   .wrap{padding:0 15px 70px}
   nav.tabs{margin-left:-15px;margin-right:-15px}
@@ -212,10 +236,17 @@ footer p{max-width:none}
 </style>
 </head>
 <body>
-<canvas id="frost" aria-hidden="true"></canvas>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="vignette" aria-hidden="true"></div>
 <div class="wrap">
 
 <header class="hero">
+  <svg class="crest-mark" viewBox="0 0 100 110" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+    <path d="M50 4 L92 19 V58 C92 82 73 99 50 106 C27 99 8 82 8 58 V19 Z"/>
+    <path d="M50 15 L82 26 V57 C82 76 68 90 50 96 C32 90 18 76 18 57 V26 Z" opacity=".55"/>
+    <path d="M50 30 V80 M34 46 H66 M38 62 H62" opacity=".75"/>
+    <path d="M50 30 L62 46 L50 56 L38 46 Z" opacity=".9"/>
+  </svg>
   <div class="crest">Warmane <b>Icecrown</b> &middot; Alliance</div>
   <h1>Bastion</h1>
   <p class="tagline">Icecrown Citadel &middot; 12/12 Heroic</p>
@@ -228,19 +259,22 @@ footer p{max-width:none}
 </header>
 
 <nav class="tabs"><div class="tabs-inner" role="tablist" aria-label="Guild handbook sections">
-  <button class="tab" role="tab" id="t-start"  aria-controls="p-start"  aria-selected="true">Start here</button>
-  <button class="tab" role="tab" id="t-nights" aria-controls="p-nights" aria-selected="false">Raid nights</button>
-  <button class="tab" role="tab" id="t-loot"   aria-controls="p-loot"   aria-selected="false">Loot &amp; SR</button>
-  <button class="tab" role="tab" id="t-rules"  aria-controls="p-rules"  aria-selected="false">Raid rules</button>
-  <button class="tab" role="tab" id="t-ranks"  aria-controls="p-ranks"  aria-selected="false">Ranks</button>
-  <button class="tab" role="tab" id="t-addons" aria-controls="p-addons" aria-selected="false">Addons</button>
-  <button class="tab" role="tab" id="t-faq"    aria-controls="p-faq"    aria-selected="false">FAQ</button>
+  <button class="tab" role="tab" id="t-bastion" aria-controls="p-bastion" aria-selected="true">Bastion</button>
+  <button class="tab" role="tab" id="t-join"    aria-controls="p-join"    aria-selected="false">Join the guild</button>
+  <button class="tab" role="tab" id="t-nights"  aria-controls="p-nights"  aria-selected="false">Raid nights</button>
+  <button class="tab" role="tab" id="t-loot"    aria-controls="p-loot"    aria-selected="false">Loot &amp; SR</button>
+  <button class="tab" role="tab" id="t-rules"   aria-controls="p-rules"   aria-selected="false">Raid rules</button>
+  <button class="tab" role="tab" id="t-ranks"   aria-controls="p-ranks"   aria-selected="false">Ranks</button>
+  <button class="tab" role="tab" id="t-addon"   aria-controls="p-addon"   aria-selected="false">Guild addon</button>
+  <button class="tab" role="tab" id="t-patchy"  aria-controls="p-patchy"  aria-selected="false">Patch-Y</button>
+  <button class="tab" role="tab" id="t-alts"    aria-controls="p-alts"    aria-selected="false">Alts</button>
+  <button class="tab" role="tab" id="t-faq"     aria-controls="p-faq"     aria-selected="false">FAQ</button>
 </div></nav>
 
-<!-- ============ START HERE ============ -->
-<section class="pane" id="p-start" role="tabpanel" aria-labelledby="t-start">
+<!-- ============ 01 BASTION ============ -->
+<section class="pane" id="p-bastion" role="tabpanel" aria-labelledby="t-bastion">
   <h2><span class="num">01</span>What Bastion is</h2>
-  <p class="lede">A hardcore Icecrown Citadel guild, 12/12 heroic. Wednesday is the Light of Dawn run, Thursday and Friday farm 8/12 HC at pace. Read this before you apply, so you know what you are walking into.</p>
+  <p class="lede">A hardcore Icecrown Citadel guild, 12/12 heroic. Wednesday is the Light of Dawn run, Thursday and Friday farm 8/12 HC at pace. This page is everything you would otherwise have to ask for.</p>
 
   <div class="callout">
     <p><strong>We respect your time and we expect the same for ours.</strong> Not in words, in what you bring. Twenty-four other people arrived gemmed, enchanted, flasked and on time. Being the one who did not is the only thing we are strict about.</p>
@@ -271,31 +305,61 @@ footer p{max-width:none}
     </div>
   </div>
 
-  <div class="callout">
+  <div class="callout good">
     <p><strong>New to the game or to your class is completely fine.</strong> We will teach you, and several of our raiders started exactly there. Unwilling to listen or improve is the one thing we cannot work with.</p>
   </div>
 
   <h3>When the pull timer goes up</h3>
-  <p>We joke around all night. Guild chat is loud, voice comms are worse. Then the timer appears and everyone locks in. That switch is the whole culture in one sentence.</p>
+  <p>We joke around all night. Guild chat is loud and voice comms are worse. Then the timer appears and everyone locks in. That switch is the whole culture in one sentence.</p>
 
-  <h3>Joining</h3>
-  <ol class="steps">
-    <li><h4>Read this page</h4><p>Specifically the loot system and the raid rules. Most questions in the application are answered here.</p></li>
-    <li><h4>Install the addons</h4><p>The Bastion addon, DBM and Patch-Y. All three are required and all three are checked. See the Addons tab.</p></li>
-    <li><h4>Apply in Discord</h4><p>Character name and armory link. We do read the armory, so there is no point rounding your GearScore up.</p></li>
-    <li><h4>Sign up and raid</h4><p>One decent raid moves you from Sub Raider to Raider. Officers watch the logs and promote you. There is nothing to ask for.</p></li>
-  </ol>
+  <h3>Where to go next</h3>
+  <div class="grid three">
+    <div class="card"><h4>Want in?</h4><p style="margin:0;color:var(--dim)">The <strong>Join the guild</strong> tab has the four steps, in order.</p></div>
+    <div class="card"><h4>Want the rules?</h4><p style="margin:0;color:var(--dim)"><strong>Loot &amp; SR</strong> and <strong>Raid rules</strong> are the two that matter most.</p></div>
+    <div class="card"><h4>Setting up?</h4><p style="margin:0;color:var(--dim)"><strong>Guild addon</strong> and <strong>Patch-Y</strong> walk through both installs.</p></div>
+  </div>
 </section>
 
-<!-- ============ NIGHTS ============ -->
+<!-- ============ 02 JOIN ============ -->
+<section class="pane" id="p-join" role="tabpanel" aria-labelledby="t-join" hidden>
+  <h2><span class="num">02</span>Joining the guild</h2>
+  <p class="lede">Four steps. Nobody is interviewed and nobody waits a week for an answer. Do these in order and you will be raiding on the next night you sign up for.</p>
+
+  <ol class="steps">
+    <li><h4>Read the rules and the loot system</h4><p>The <strong>Loot &amp; SR</strong> and <strong>Raid rules</strong> tabs. Most of what the application asks about is answered there, and we can tell who skipped them.</p></li>
+    <li><h4>Install the three required addons</h4><p>The Bastion addon, DBM in the Warmane build, and Patch-Y. All three are required and all three get checked in raid. The <strong>Guild addon</strong> and <strong>Patch-Y</strong> tabs walk through both.</p></li>
+    <li><h4>Apply in Discord</h4><p>Your in-game character name and your armory link. That is it. We do read the armory, so there is no point rounding your GearScore up.</p></li>
+    <li><h4>Sign up and raid</h4><p>You become <strong>Sub Raider</strong> as soon as the application is done, which opens signups. One decent raid after that makes you a Raider.</p></li>
+  </ol>
+
+  <h3>What gets you in</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Run</th><th>Gear floor</th><th>Also required</th></tr></thead>
+    <tbody>
+      <tr><td>ICC 25, 8/12 HC &middot; Thu and Fri</td><td>5.7k GS with tier set</td><td>Discord, DBM, Patch-Y</td></tr>
+      <tr><td>ICC 25 alt run &middot; Sat</td><td>5.4k GS with tier set</td><td>Discord, DBM, Patch-Y</td></tr>
+      <tr><td>RS 25 &middot; Sun</td><td>Open</td><td>Discord</td></tr>
+    </tbody>
+  </table></div>
+  <p>A level 1 character is enough to get a guild slot. If you raid on a character that is <strong>not</strong> in the guild, see the <strong>Alts</strong> tab for how to link it.</p>
+
+  <div class="callout">
+    <p><strong>Be honest on the application.</strong> We check the armory before we invite, so an inflated GearScore just wastes an officer's evening and yours. Under the gear floor but willing to work? Say so. We would rather bring you to the alt run and gear you up than have you oversell and get benched.</p>
+  </div>
+
+  <h3>After you are in</h3>
+  <p>Officers watch the logs and promote people. <strong>There is nothing to apply for and nothing to ask for.</strong> The <strong>Ranks</strong> tab lists exactly how many raids each step takes.</p>
+</section>
+
+<!-- ============ 03 NIGHTS ============ -->
 <section class="pane" id="p-nights" role="tabpanel" aria-labelledby="t-nights" hidden>
-  <h2><span class="num">02</span>Raid nights</h2>
-  <p class="lede">Four main nights, plus an alt run and optional extras. You are never expected at all of them. Sign up for what you can actually make.</p>
+  <h2><span class="num">03</span>Raid nights</h2>
+  <p class="lede">Five nights a week, plus optional extras. You are never expected at all of them. Sign up for what you can actually make.</p>
 
   <div class="scroll"><table>
     <thead><tr><th>Night</th><th>Run</th><th>Requirement</th><th></th></tr></thead>
     <tbody>
-      <tr><td class="day">Wednesday</td><td>ICC 25 &middot; Light of Dawn push</td><td>Core roster</td><td><span class="pill main">Progress</span></td></tr>
+      <tr><td class="day">Wednesday</td><td>ICC 25 &middot; Light of Dawn</td><td>Core roster</td><td><span class="pill main">Progress</span></td></tr>
       <tr><td class="day">Thursday</td><td>ICC 25 &middot; 8/12 HC</td><td>5.7k GS with tier set</td><td><span class="pill main">Main</span></td></tr>
       <tr><td class="day">Friday</td><td>ICC 25 &middot; 8/12 HC, fast pace</td><td>5.7k GS with tier set</td><td><span class="pill main">Main</span></td></tr>
       <tr><td class="day">Saturday</td><td>ICC 25 normal, some HC &middot; alt run</td><td>5.4k GS with tier set</td><td><span class="pill opt">Alts</span></td></tr>
@@ -307,25 +371,19 @@ footer p{max-width:none}
 
   <h3>Before you are invited</h3>
   <div class="grid two">
-    <div class="card">
-      <h4>Bring</h4>
-      <ul>
-        <li>Flasks, food and potions for the full night</li>
-        <li>Repairs done, bags with room in them</li>
-        <li>Engineering tinkers and bombs where you have them</li>
-        <li>Your soft reserves submitted before the first pull</li>
-      </ul>
-    </div>
-    <div class="card">
-      <h4>Rules of the room</h4>
-      <ul>
-        <li>No spam, no toxicity</li>
-        <li>No silent AFKs. Laptop died? Post from your phone</li>
-        <li>Stay until the 2:30h mark</li>
-        <li>No ninja pulling, ever</li>
-        <li>Do not be the reason the raid starts late</li>
-      </ul>
-    </div>
+    <div class="card"><h4>Bring</h4><ul>
+      <li>Flasks, food and potions for the full night</li>
+      <li>Repairs done, bags with room in them</li>
+      <li>Engineering tinkers and bombs where you have them</li>
+      <li>Your soft reserves submitted before the first pull</li>
+    </ul></div>
+    <div class="card"><h4>Rules of the room</h4><ul>
+      <li>No spam, no toxicity</li>
+      <li>No silent AFKs. Laptop died? Post from your phone</li>
+      <li>Stay until the 2:30h mark</li>
+      <li>No ninja pulling, ever</li>
+      <li>Do not be the reason the raid starts late</li>
+    </ul></div>
   </div>
 
   <div class="callout warn">
@@ -333,23 +391,40 @@ footer p{max-width:none}
   </div>
 </section>
 
-<!-- ============ LOOT ============ -->
+<!-- ============ 04 LOOT ============ -->
 <section class="pane" id="p-loot" role="tabpanel" aria-labelledby="t-loot" hidden>
-  <h2><span class="num">03</span>Loot and soft reserves</h2>
+  <h2><span class="num">04</span>Loot and soft reserves</h2>
   <p class="lede">We run Enhanced SR. You reserve a small number of items before the raid, and if one drops only the people who reserved it roll. No DKP, no points, no attendance ledger, nothing to fall behind on.</p>
 
   <h3>How many you get</h3>
   <div class="scroll"><table>
-    <thead><tr><th>Rank</th><th>SR per raid</th><th>Bank discount</th></tr></thead>
+    <thead><tr><th>Rank</th><th>SR per raid</th><th>Flasks</th></tr></thead>
     <tbody>
-      <tr><td>New Joiner</td><td class="sr">1</td><td>10% off flasks, pots, enchants, gems</td></tr>
-      <tr><td>Sub Raider</td><td class="sr">1</td><td>10% off flasks, pots, enchants, gems</td></tr>
-      <tr><td>Raider</td><td class="sr">2</td><td>25% off flasks, pots, enchants, gems</td></tr>
-      <tr><td>Core Raider</td><td class="sr">3</td><td>50% off flasks, pots, enchants, gems</td></tr>
-      <tr><td>Hardcore Raider</td><td class="sr">4</td><td>Flasks, pots, enchants free &middot; repairs covered</td></tr>
-      <tr><td>Elite Raider</td><td class="sr">4&ndash;5</td><td>Flasks, pots, enchants free &middot; repairs covered</td></tr>
+      <tr><td>New Joiner</td><td class="sr">1</td><td>10% off</td></tr>
+      <tr><td>Sub Raider</td><td class="sr">1</td><td>10% off</td></tr>
+      <tr><td>Raider</td><td class="sr">2</td><td>25% off</td></tr>
+      <tr><td>Core Raider</td><td class="sr">3</td><td>50% off</td></tr>
+      <tr><td>Hardcore Raider</td><td class="sr">4</td><td>Free</td></tr>
+      <tr><td>Elite Raider</td><td class="sr">4&ndash;5</td><td>Free</td></tr>
     </tbody>
   </table></div>
+
+  <h3>How to unlock more</h3>
+  <p>Reserves come with rank, and rank comes from showing up and performing. Officers watch the logs and promote you, so there is nothing to apply for.</p>
+  <div class="scroll"><table>
+    <thead><tr><th>To reach</th><th>You need</th><th>Reserves</th></tr></thead>
+    <tbody>
+      <tr><td class="day">Sub Raider</td><td>Finish the application</td><td class="sr">1</td></tr>
+      <tr><td class="day">Raider</td><td><strong>Join 1 raid</strong>, and do it properly</td><td class="sr">2</td></tr>
+      <tr><td class="day">Core Raider</td><td><strong>Join 3 raids</strong> with good performance</td><td class="sr">3</td></tr>
+      <tr><td class="day">Hardcore Raider</td><td><strong>Join 5 raids</strong> + Engineering 450</td><td class="sr">4</td></tr>
+      <tr><td class="day">Elite Raider</td><td>Invite only <span class="pill elite">Elite people</span></td><td class="sr">4&ndash;5</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>A decent raid</strong> means one full ICC 25 or two full RS 25, start to finish, with 10k+ DPS or the tank and healer equivalent, and no avoidable deaths.</p>
+  <div class="callout">
+    <p><strong>Elite Raider is not a raid count.</strong> It is invite only, and it is for elite players. You do not grind your way there and there is no checklist. If you are the sort of raider the guild is visibly better for having, you will be asked.</p>
+  </div>
   <p>The fifth Elite reserve only opens on a run where <strong>nobody is sitting on a single reserve</strong>. One New Joiner or Sub Raider in the raid puts the whole table back to normal.</p>
 
   <h3>Submitting them</h3>
@@ -361,19 +436,13 @@ footer p{max-width:none}
 <span class="k">?sr flask ap</span>        <span class="c">// whisper on invite, reply yes, trade</span>
 <span class="k">?sr flask sp</span></pre>
   <div class="callout">
-    <p><strong>Submit any time before the first boss pull.</strong> Once we pull, the list is locked. Joined late? You cannot SR, but you still roll on everything nobody reserved, which is most of the instance.</p>
+    <p><strong>Submit any time before the first boss pull.</strong> Once we pull, the list is locked. Joined late? You cannot reserve, but you still roll on everything nobody reserved, which is most of the instance.</p>
   </div>
 
   <h3>When an item drops</h3>
   <div class="grid two">
-    <div class="card">
-      <h4>Someone reserved it</h4>
-      <p style="margin:0">Only the people who reserved it roll. Their names show in the announcement and on the item tooltip.</p>
-    </div>
-    <div class="card">
-      <h4>Nobody reserved it</h4>
-      <p style="margin:0">Open roll for the whole raid, announced as <code>[OPEN]</code>.</p>
-    </div>
+    <div class="card"><h4>Someone reserved it</h4><p style="margin:0">Only the people who reserved it roll. Their names show in the announcement and on the item tooltip.</p></div>
+    <div class="card"><h4>Nobody reserved it</h4><p style="margin:0">Open roll for the whole raid, announced as <code>[OPEN]</code>.</p></div>
   </div>
   <pre><span class="k">/roll</span>        <span class="c">mainspec</span>
 <span class="k">/roll 99</span>     <span class="c">offspec</span>
@@ -401,9 +470,9 @@ footer p{max-width:none}
   </ol>
 </section>
 
-<!-- ============ RULES ============ -->
+<!-- ============ 05 RULES ============ -->
 <section class="pane" id="p-rules" role="tabpanel" aria-labelledby="t-rules" hidden>
-  <h2><span class="num">04</span>Raid rules</h2>
+  <h2><span class="num">05</span>Raid rules</h2>
   <p class="lede">The general rules apply every pull. The per-boss rules are what we actually wipe to, so they are worth reading before your first night on a fight.</p>
 
   <h3>General</h3>
@@ -429,7 +498,6 @@ footer p{max-width:none}
       <li>Do not stand in Coldflame.</li>
       <li>Follow your spec assignment from the posted sheet.</li>
     </ul></div>
-
     <div class="boss"><h4><span>02</span> Lady Deathwhisper</h4><ul>
       <li>Attack the adds.</li>
       <li>Do not stand in Death and Decay, with the known exceptions.</li>
@@ -438,14 +506,12 @@ footer p{max-width:none}
       <li>Phase 2: tank brings adds under the boss, melee go adds then boss, and do not take aggro off the tanks.</li>
       <li>An auto-unequip solution for Mind Control is a must. WeakAura, macro or DBM, your choice.</li>
     </ul></div>
-
     <div class="boss"><h4><span>03</span> Gunship Battle</h4><ul>
       <li>Take your jetpack in time.</li>
       <li>Follow the two-mage call: jump over, kill the first mage, stay on their ship, kill the second, then jump back.</li>
       <li>Cannon damage should stay within range of the top cannon, not a fraction of it. Cannons do not jump back.</li>
       <li>No AFKing during the fight.</li>
     </ul></div>
-
     <div class="boss"><h4><span>04</span> Deathbringer Saurfang</h4><ul>
       <li>DPS on adds. Know the job of your spec on this fight.</li>
       <li>Melee: do not overdo it on the adds and rip them off the tank.</li>
@@ -454,7 +520,6 @@ footer p{max-width:none}
       <li>Spread properly, and if you are marked use a defensive. Dying to a mark is not purely a healer problem.</li>
       <li>Marks run to the melee camp. Hunters excluded, just get as close as you can.</li>
     </ul></div>
-
     <div class="boss"><h4><span>05</span> Rotface</h4><ul>
       <li>Never merge oozes. Sit with your ooze and keep damaging.</li>
       <li>Melee: left, right and back of the boss. The fourth times it out themselves.</li>
@@ -463,14 +528,12 @@ footer p{max-width:none}
       <li>Do not get hit by Slime Spray.</li>
       <li>Tanks: taunt newly formed big oozes instantly.</li>
     </ul></div>
-
     <div class="boss"><h4><span>06</span> Festergut</h4><ul>
       <li>Do not eat two Gas Spores.</li>
       <li>Do not get hit by goo.</li>
       <li>Mage, Paladin, Shadow Priest and similar: survive Pungent Blight.</li>
       <li>Spores move to their assigned spot. Standing still is not a spore plan.</li>
     </ul></div>
-
     <div class="boss"><h4><span>07</span> Professor Putricide</h4><ul>
       <li>Listen to calls: move to the table, stop damage, focus the ooze.</li>
       <li>Choking Gas Bombs: step to the side of PP as he drops them, and do not eat multiple hits.</li>
@@ -481,7 +544,6 @@ footer p{max-width:none}
       <li>Abominations: do not miss your slows.</li>
       <li>Do not take multiple Malleable Goo hits. Move out of red.</li>
     </ul></div>
-
     <div class="boss"><h4><span>08</span> Blood Prince Council</h4><ul>
       <li>Do not move with 8+ stacks of Shadow Prison.</li>
       <li>Spread as soon as DBM calls it, two to three seconds before the cast, not after.</li>
@@ -490,14 +552,12 @@ footer p{max-width:none}
       <li>Hit your assigned Kinetic Bomb.</li>
       <li>Tanks: get off the boss during Vortex.</li>
     </ul></div>
-
     <div class="boss"><h4><span>09</span> Blood-Queen Lana'thel</h4><ul>
       <li>Move for Shadow Flames correctly and early. Slow reactions wipe people.</li>
       <li>Come together fast for Pact of the Darkfallen. Rocket boots are the easy answer.</li>
       <li>Pass your bite cleanly. With one, two or four bitten there is no excuse: pick a target and a backup in advance.</li>
       <li>Stack behind the boss.</li>
     </ul></div>
-
     <div class="boss"><h4><span>10</span> Valithria Dreamwalker</h4><ul>
       <li>Stun the mobs casting Lay Waste.</li>
       <li>Do not stand in ground AoE.</li>
@@ -506,7 +566,6 @@ footer p{max-width:none}
       <li>Healers: do not lose your stacks going into the dream world, and follow the main healer into the portals.</li>
       <li>No AFKing and no idling at low damage.</li>
     </ul></div>
-
     <div class="boss"><h4><span>11</span> Sindragosa</h4><ul>
       <li>Mount up for the pull.</li>
       <li>Tombs follow the DBM order: 2, 1, 2.</li>
@@ -517,7 +576,6 @@ footer p{max-width:none}
       <li>Keep moving with your tomb in the last phase.</li>
       <li>If you are not heavy burst, do not sit stacked up on Unchained Magic or Chilled to the Bone.</li>
     </ul></div>
-
     <div class="boss"><h4><span>12</span> The Lich King</h4><ul>
       <li>Pass Necrotic Plague to a Shambling Horror. Move when you have it, and dispellers dispel on time.</li>
       <li>Never stand in front of the adds, Raging Spirits included.</li>
@@ -536,37 +594,38 @@ footer p{max-width:none}
   </div>
 </section>
 
-<!-- ============ RANKS ============ -->
+<!-- ============ 06 RANKS ============ -->
 <section class="pane" id="p-ranks" role="tabpanel" aria-labelledby="t-ranks" hidden>
-  <h2><span class="num">05</span>Ranks</h2>
+  <h2><span class="num">06</span>Ranks</h2>
   <p class="lede">Officers watch the logs and promote people. There is nothing to apply for and nothing to ask for. Every rank is earned in raid.</p>
 
-  <h3>The ladder</h3>
-  <pre>New Joiner   <span class="k">&rarr;</span>  Sub Raider     finish the application
-Sub Raider   <span class="k">&rarr;</span>  Raider         1 decent raid
-Raider       <span class="k">&rarr;</span>  Core Raider    3 raids, good performance
-Core Raider  <span class="k">&rarr;</span>  Hardcore       5 raids + Engineering 450</pre>
-  <p><strong>A decent raid</strong> means one full ICC 25 or two full RS 25, start to finish, with 10k+ DPS or the tank and healer equivalent, and no avoidable deaths. <strong>Elite Raider is invite only.</strong></p>
+  <h3>How to unlock each rank</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>To reach</th><th>You need</th><th>Reserves</th><th>Flasks</th></tr></thead>
+    <tbody>
+      <tr><td class="day">Sub Raider</td><td>Finish the application</td><td class="sr">1</td><td>10% off</td></tr>
+      <tr><td class="day">Raider</td><td><strong>Join 1 raid</strong>, and do it properly</td><td class="sr">2</td><td>25% off</td></tr>
+      <tr><td class="day">Core Raider</td><td><strong>Join 3 raids</strong> with good performance</td><td class="sr">3</td><td>50% off</td></tr>
+      <tr><td class="day">Hardcore Raider</td><td><strong>Join 5 raids</strong> + Engineering 450</td><td class="sr">4</td><td>Free</td></tr>
+      <tr><td class="day">Elite Raider</td><td>Invite only <span class="pill elite">Elite people</span></td><td class="sr">4&ndash;5</td><td>Free</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>A decent raid</strong> means one full ICC 25 or two full RS 25, start to finish, with 10k+ DPS or the tank and healer equivalent, and no avoidable deaths. Raid counts are a minimum, not a promise.</p>
 
   <h3>Every rank</h3>
   <div class="grid two">
     <div class="rank r1"><div class="rank-head"><h4>New Joiner</h4><span class="lvl">8/12 Learning</span></div>
-      <div class="rank-body"><ul><li>1 soft reserve per raid</li><li>10% off flasks, pots, enchants, gems</li><li>Not on the roster yet</li></ul></div></div>
-
+      <div class="rank-body"><ul><li>1 soft reserve per raid</li><li>10% off flasks</li><li>Not on the roster yet</li></ul></div></div>
     <div class="rank r2"><div class="rank-head"><h4>Sub Raider</h4><span class="lvl">8/12 Learning</span></div>
-      <div class="rank-body"><ul><li>1 soft reserve per raid</li><li>10% off flasks, pots, enchants, gems</li><li>On the roster, can sign up</li></ul></div></div>
-
+      <div class="rank-body"><ul><li>1 soft reserve per raid</li><li>10% off flasks</li><li>On the roster, can sign up</li></ul></div></div>
     <div class="rank r3"><div class="rank-head"><h4>Raider</h4><span class="lvl">8/12 Mastered</span></div>
-      <div class="rank-body"><ul><li>2 soft reserves per raid</li><li>25% off flasks, pots, enchants, gems</li><li>Priority on the raid roster</li><li>Alts start mattering here</li></ul></div></div>
-
+      <div class="rank-body"><ul><li>2 soft reserves per raid</li><li>25% off flasks</li><li>Priority on the raid roster</li><li>Alts start mattering here</li></ul></div></div>
     <div class="rank r4"><div class="rank-head"><h4>Core Raider</h4><span class="lvl">8/12 Mastered</span></div>
-      <div class="rank-body"><ul><li>3 soft reserves per raid</li><li>50% off flasks, pots, enchants, gems</li><li>First pick of the roster</li></ul></div></div>
-
+      <div class="rank-body"><ul><li>3 soft reserves per raid</li><li>50% off flasks</li><li>First pick of the roster</li></ul></div></div>
     <div class="rank r5"><div class="rank-head"><h4>Hardcore Raider</h4><span class="lvl">LoD Progressing</span></div>
-      <div class="rank-body"><ul><li>4 soft reserves per raid</li><li>Flasks, pots and enchants free</li><li>Repairs covered, 50% off the rest of the bank</li><li>May speak in raid voice during the pull</li><li>Top priority on every guild run</li></ul></div></div>
-
+      <div class="rank-body"><ul><li>4 soft reserves per raid</li><li>Flasks free</li><li>Repairs covered</li><li>May speak in raid voice during the pull</li><li>Top priority on every guild run</li></ul></div></div>
     <div class="rank r6"><div class="rank-head"><h4>Elite Raider</h4><span class="lvl">LoD Farmer</span></div>
-      <div class="rank-body"><ul><li>4 soft reserves, 5 when nobody in the run is on 1</li><li>Everything Hardcore gets</li><li>The only rank allowed to sell a reserve</li><li>Invite only</li></ul></div></div>
+      <div class="rank-body"><ul><li>4 soft reserves, 5 when nobody in the run is on 1</li><li>Everything Hardcore gets</li><li>The only rank allowed to sell a reserve</li><li><strong>Invite only.</strong> For elite players</li></ul></div></div>
   </div>
 
   <h3>Losing a rank</h3>
@@ -575,61 +634,125 @@ Core Raider  <span class="k">&rarr;</span>  Hardcore       5 raids + Engineering
     <div class="card"><h4>Core and above</h4><ul><li>0 raids in 2+ weeks</li><li>Turning up without flasks</li><li>Dropping below the Core Raider standard</li></ul></div>
   </div>
   <p><em>Officers have the final call on every promotion and demotion.</em></p>
-
-  <h3>Alts</h3>
-  <p>From Raider upward, rank your alt as <strong>Alt</strong> in the guild and set the note to <code>GS Spec, MainName</code>, for example <code>6.0 BDK, Wizax</code>. If the alt is not in the guild at all, link it every single raid:</p>
-  <pre><span class="k">?sr main</span> Wizax</pre>
 </section>
 
-<!-- ============ ADDONS ============ -->
-<section class="pane" id="p-addons" role="tabpanel" aria-labelledby="t-addons" hidden>
-  <h2><span class="num">06</span>Addons and setup</h2>
-  <p class="lede">Three are required and all three get checked in raid. The rest are strongly recommended and make your life easier.</p>
+<!-- ============ 07 GUILD ADDON ============ -->
+<section class="pane" id="p-addon" role="tabpanel" aria-labelledby="t-addon" hidden>
+  <h2><span class="num">07</span>Installing the guild addon</h2>
+  <p class="lede">The Bastion addon is how you soft reserve, how you see your assignments mid-fight, and where our BiS talents, gear and glyphs live. It is required on every run.</p>
 
-  <div class="grid two">
-    <div class="card">
-      <h4>Bastion <span class="pill req">Required</span></h4>
-      <p style="margin:0">Our raid addon. Soft reserves run through it, it shows your assignments and warnings live during the fight, it holds the roll window, and it carries the BiS talents, gear and glyphs we expect you to bring.</p>
-    </div>
-    <div class="card">
-      <h4>DBM, Warmane build <span class="pill req">Required</span></h4>
-      <p style="margin:0">Boss timers. Half the rules on the Raid rules tab are "follow the DBM call", so without it you cannot follow them. We check, and people without it do not raid.</p>
-    </div>
-    <div class="card">
-      <h4>Patch-Y <span class="pill req">Required</span></h4>
-      <p style="margin:0">HD textures and models. Purely visual, it changes nothing about how the game plays. We still check for it, and missing it means you sit out that night.</p>
-    </div>
-    <div class="card">
-      <h4>PallyPower <span class="pill req">Required</span></h4>
-      <p style="margin:0">Paladin buff assignment. Listed in the general raid rules alongside DBM and Discord.</p>
-    </div>
-    <div class="card">
-      <h4>BiS Gear <span class="pill opt">Recommended</span></h4>
-      <p style="margin:0"><code>/bis</code> shows the target list for your spec, so you always know what to reserve and what to farm next.</p>
-    </div>
-    <div class="card">
-      <h4>Raiding WeakAura <span class="pill opt">Recommended</span></h4>
-      <p style="margin:0">The guild WeakAura set. Import string is pinned in the game tips channel in Discord.</p>
-    </div>
+  <div class="callout warn">
+    <p><strong>Without it you cannot reserve loot.</strong> Soft reserves run entirely through this addon, so turning up without it means rolling open on everything while everyone else has their list in.</p>
   </div>
 
-  <h3>Installing</h3>
-  <ol class="rules">
-    <li>Unzip into <code>World of Warcraft\Interface\AddOns</code>, one folder per addon.</li>
-    <li><strong>Restart the game.</strong> A <code>/reload</code> will not pick up an addon you just added. This catches almost everybody once.</li>
-    <li>For Patch-Y, rename the download to <code>patch-Y.mpq</code>, drop it in your Warmane <strong>Data</strong> folder, then restart.</li>
+  <h3>Installing it</h3>
+  <ol class="steps">
+    <li><h4>Download the latest build</h4><p>The current zip is pinned in the game tips channel in Discord. Always take the newest one, since reserves break against an old build.</p></li>
+    <li><h4>Unzip into your AddOns folder</h4><p>One folder per addon, directly inside <code>World of Warcraft\Interface\AddOns</code>. If you end up with a folder inside a folder of the same name, go one level deeper and move the inner one out.</p></li>
+    <li><h4>Fully restart the game</h4><p>Not <code>/reload</code>. The addon list is only read when the game starts, so a reload will not pick up something you just added. This catches almost everybody once.</p></li>
+    <li><h4>Run the built-in tutorial</h4><p>It walks you through reserving, the roll window and the assignment panel in about two minutes. Do it before your first raid, not during one.</p></li>
   </ol>
-  <div class="callout">
-    <p><strong>Download links live in the game tips channel in Discord.</strong> There are separate Patch-Y files for the HD and non-HD client, so grab the one that matches yours. Not sure which you have? Ask in guild chat before downloading 2 GB twice.</p>
+
+  <h3>What it does for you</h3>
+  <div class="grid two">
+    <div class="card"><h4>Soft reserves</h4><p style="margin:0">Pick your items, submit, done. The public list is generated from it.</p></div>
+    <div class="card"><h4>Live assignments</h4><p style="margin:0">Your own lines only, shown on the boss you are actually fighting.</p></div>
+    <div class="card"><h4>Warnings and calls</h4><p style="margin:0">Spread, range and cooldown prompts timed to the fight.</p></div>
+    <div class="card"><h4>BiS talents and gear</h4><p style="margin:0">The talents, glyphs and gear we expect you to bring, per spec.</p></div>
   </div>
 
-  <h3>What gets checked</h3>
-  <p>Your talents, glyphs, gems and enchants are visible to everyone in raid, and the Bastion addon shows officers what you are missing. This is not a trust exercise, and it is not personal. Turning up with an empty meta socket on a Light of Dawn attempt wastes 24 other evenings.</p>
+  <h3>The other addons</h3>
+  <div class="grid two">
+    <div class="card"><h4>DBM, Warmane build <span class="pill req">Required</span></h4><p style="margin:0">Boss timers. Half the rules on the Raid rules tab are "follow the DBM call", so without it you cannot follow them. We check, and people without it do not raid.</p></div>
+    <div class="card"><h4>PallyPower <span class="pill req">Required</span></h4><p style="margin:0">Paladin buff assignment. Listed in the general raid rules alongside DBM and Discord.</p></div>
+    <div class="card"><h4>BiS Gear <span class="pill opt">Recommended</span></h4><p style="margin:0"><code>/bis</code> shows the target list for your spec, so you always know what to reserve and what to farm next.</p></div>
+    <div class="card"><h4>Raiding WeakAura <span class="pill opt">Recommended</span></h4><p style="margin:0">The guild WeakAura set. Import string is pinned in the game tips channel.</p></div>
+  </div>
+
+  <div class="callout">
+    <p><strong>All download links live in the game tips channel in Discord.</strong> We keep them there rather than here so there is one place to update when a build changes.</p>
+  </div>
 </section>
 
-<!-- ============ FAQ ============ -->
+<!-- ============ 08 PATCH-Y ============ -->
+<section class="pane" id="p-patchy" role="tabpanel" aria-labelledby="t-patchy" hidden>
+  <h2><span class="num">08</span>Installing Patch-Y</h2>
+  <p class="lede">Patch-Y is an HD texture and model pack. It is purely visual and changes nothing about how the game plays. We still require it, and we still check for it.</p>
+
+  <div class="callout warn">
+    <p><strong>No Patch-Y means you sit out that night.</strong> It is listed in the general raid rules next to DBM and Discord, so it is not a suggestion.</p>
+  </div>
+
+  <h3>Installing it</h3>
+  <ol class="steps">
+    <li><h4>Work out which client you have</h4><p>There is a separate file for the <strong>HD client</strong> and the <strong>non-HD client</strong>, and they are not interchangeable. Not sure which you are on? Ask in guild chat before downloading several gigabytes twice.</p></li>
+    <li><h4>Download the matching file</h4><p>The links, including a torrent for the HD client and a mirror, are pinned in the game tips channel in Discord.</p></li>
+    <li><h4>Rename it to patch-Y.mpq</h4><p>Exactly that, including the capital Y. Windows may be hiding the <code>.mpq</code> extension from you, so check you have not ended up with <code>patch-Y.mpq.mpq</code>.</p></li>
+    <li><h4>Drop it in your Warmane Data folder</h4><p>The <code>Data</code> folder inside your Warmane install, next to the other MPQ files. Not the AddOns folder, which is where people usually put it by mistake.</p></li>
+    <li><h4>Restart the game</h4><p>Launch fresh. If the models still look stock, the file is either named wrong or sitting in the wrong folder, which covers almost every failed install.</p></li>
+  </ol>
+
+  <h3>Quick check</h3>
+  <pre><span class="c">// your Warmane folder should look roughly like this</span>
+
+Warmane\
+  <span class="k">Data</span>\
+    patch-Y.mpq        <span class="c">&lt;- here</span>
+    common.MPQ
+    ...
+  <span class="k">Interface</span>\
+    AddOns\             <span class="c">&lt;- NOT here</span>
+  Wow.exe</pre>
+
+  <div class="callout">
+    <p><strong>It is just textures.</strong> It does not change hitboxes, timings, spell effects you rely on, or anything that affects a pull. If your machine struggles with it, say so rather than quietly skipping it.</p>
+  </div>
+</section>
+
+<!-- ============ 09 ALTS ============ -->
+<section class="pane" id="p-alts" role="tabpanel" aria-labelledby="t-alts" hidden>
+  <h2><span class="num">09</span>Linking your alts</h2>
+  <p class="lede">So that your alt gets your rank's soft reserves instead of being treated as a stranger. There are two ways to do it, and which one you need depends on whether the alt is in the guild.</p>
+
+  <div class="callout">
+    <p><strong>Alts only matter from Raider upward.</strong> If you are a New Joiner or a Sub Raider, there is nothing to do here yet. Come back when you are a Raider.</p>
+  </div>
+
+  <h3>If your alt is in the guild</h3>
+  <p>Rank it <strong>Alt</strong> in the guild, then set its public note to your GearScore, spec and main's name:</p>
+  <pre><span class="c">// format</span>
+GS Spec, MainName
+
+<span class="c">// example</span>
+<span class="g">6.0 BDK, Wizax</span></pre>
+  <p>That is a one-time job. Once the note is set, every raid you bring that alt to picks up your main's rank automatically.</p>
+
+  <h3>If your alt is not in the guild</h3>
+  <p>Then you do <strong>not</strong> have to rank it or set a note, because there is nothing to set it on. Instead, link it by whisper <strong>every single raid</strong>:</p>
+  <pre><span class="k">?sr main</span> <span class="g">Wizax</span>     <span class="c">// your main's name, not the alt's</span></pre>
+  <div class="callout good">
+    <p><strong>This also covers characters that cannot join the guild at all</strong>, whether they are on a different faction, parked in another guild, or anything else. You are not expected to leave a guild or reroll to raid with us. Just link the main every time and your reserves follow.</p>
+  </div>
+
+  <h3>Which one do I need?</h3>
+  <div class="scroll"><table>
+    <thead><tr><th>Your situation</th><th>What to do</th><th>How often</th></tr></thead>
+    <tbody>
+      <tr><td>Alt is in Bastion</td><td>Rank it <strong>Alt</strong>, set the note <code>GS Spec, MainName</code></td><td>Once</td></tr>
+      <tr><td>Alt is not in Bastion</td><td>Whisper <code>?sr main YourMain</code></td><td>Every raid</td></tr>
+      <tr><td>Alt cannot join Bastion</td><td>Whisper <code>?sr main YourMain</code></td><td>Every raid</td></tr>
+      <tr><td>You are below Raider</td><td>Nothing yet</td><td>&mdash;</td></tr>
+    </tbody>
+  </table></div>
+
+  <div class="callout warn">
+    <p><strong>If you forget, the alt is treated as an unlinked character.</strong> That means it falls back to the lowest reserve count, and nobody will notice until the item you wanted drops and you are not on the list for it.</p>
+  </div>
+</section>
+
+<!-- ============ 10 FAQ ============ -->
 <section class="pane" id="p-faq" role="tabpanel" aria-labelledby="t-faq" hidden>
-  <h2><span class="num">07</span>Questions people actually ask</h2>
+  <h2><span class="num">10</span>Questions people actually ask</h2>
   <p class="lede">If yours is not here, ask in guild chat. Good questions get added.</p>
 
   <details class="faq" open><summary>When do I submit my soft reserves?</summary><div class="ans"><p>Any time before the first boss pull. Once we pull, the list is locked.</p></div></details>
@@ -641,16 +764,18 @@ Core Raider  <span class="k">&rarr;</span>  Hardcore       5 raids + Engineering
   <details class="faq"><summary>I won my reserve. Can I still roll on other loot?</summary><div class="ans"><p>Yes, on anything nobody reserved.</p></div></details>
   <details class="faq"><summary>Is the reserve list public?</summary><div class="ans"><p>Yes. Posted before we pull, every raid, visible to everyone.</p></div></details>
   <details class="faq"><summary>I missed a raid. Am I behind now?</summary><div class="ans"><p>No. Soft reserves do not accumulate, so there is nothing to fall behind on. This is the main reason we do not run DKP.</p></div></details>
-  <details class="faq"><summary>How do I get more reserves?</summary><div class="ans"><p>Rank up. The Ranks tab lists exactly what moves you up, and officers watch the logs. There is nothing to apply for.</p></div></details>
+  <details class="faq"><summary>How do I get more reserves?</summary><div class="ans"><p>Rank up. Join 1 raid for Raider, 3 for Core Raider, 5 plus Engineering 450 for Hardcore. Officers watch the logs, so there is nothing to apply for.</p></div></details>
+  <details class="faq"><summary>How do I become an Elite Raider?</summary><div class="ans"><p>You do not grind for it. Elite is invite only and there is no checklist. It is for elite players, and if you are one of them you will be asked.</p></div></details>
   <details class="faq"><summary>Can I reserve an item purely to sell it?</summary><div class="ans"><p>Only as an approved seller, and only at Elite Raider. For everyone else, reserves are mainspec only.</p></div></details>
   <details class="faq"><summary>Can I trade my reserve slot to another raider?</summary><div class="ans"><p>Not unless you are an approved seller. Outside that, handing your slot to somebody else is not allowed. Special case? Ask an officer.</p></div></details>
-  <details class="faq"><summary>Someone called a roll wrong.</summary><div class="ans"><p>After the raid, in DMs, with an officer. Not in raid chat mid-boss.</p></div></details>
   <details class="faq"><summary>Can I reserve an offspec item?</summary><div class="ans"><p>Reserves are mainspec only. You can change your mainspec, but not below 6k GearScore.</p></div></details>
+  <details class="faq"><summary>Do I have to put my alt in the guild?</summary><div class="ans"><p>No. If it is not in the guild, or cannot be, just whisper <code>?sr main YourMain</code> every raid. See the Alts tab.</p></div></details>
+  <details class="faq"><summary>Someone called a roll wrong.</summary><div class="ans"><p>After the raid, in DMs, with an officer. Not in raid chat mid-boss.</p></div></details>
   <details class="faq"><summary>I am new to the game. Is that a problem?</summary><div class="ans"><p>No. Being unwilling to listen or improve is the problem. Several of our raiders started with no raiding experience at all. Tell us up front and we will help.</p></div></details>
   <details class="faq"><summary>Do I have to come to every raid?</summary><div class="ans"><p>No. Sign up for what you can actually make. What matters is that if you sign up, you show up.</p></div></details>
 
   <footer>
-    <p class="sig">Bastion &middot; Icecrown &middot; Alliance</p>
+    <p class="sig">Bastion &middot; Icecrown &middot; Alliance &middot; 12/12 HC</p>
     <p>Everything here is also posted in Discord, split across the rules, loot, handbook and game tips channels. This page is the whole thing in one place, so you can read it before you apply.</p>
   </footer>
 </section>
@@ -659,54 +784,118 @@ Core Raider  <span class="k">&rarr;</span>  Hardcore       5 raids + Engineering
 
 <script>
 (function(){
+  /* ---------- tabs ---------- */
   var tabs=[].slice.call(document.querySelectorAll('.tab'));
-  var names={'t-start':'start','t-nights':'nights','t-loot':'loot','t-rules':'rules','t-ranks':'ranks','t-addons':'addons','t-faq':'faq'};
+  var names={'t-bastion':'bastion','t-join':'join','t-nights':'nights','t-loot':'loot',
+             't-rules':'rules','t-ranks':'ranks','t-addon':'addon','t-patchy':'patchy',
+             't-alts':'alts','t-faq':'faq'};
   var byName={};for(var k in names){byName[names[k]]=k;}
-  function show(id,push){
+  function show(id,animate,push){
     tabs.forEach(function(t){
-      var sel=t.id===id, pane=document.getElementById(t.getAttribute('aria-controls'));
+      var sel=t.id===id,pane=document.getElementById(t.getAttribute('aria-controls'));
       t.setAttribute('aria-selected',sel?'true':'false');
-      if(pane)pane.hidden=!sel;
+      if(!pane)return;
+      pane.hidden=!sel;
+      pane.classList.remove('anim');
+      if(sel&&animate){void pane.offsetWidth;pane.classList.add('anim');}
     });
     var btn=document.getElementById(id);
-    if(btn&&btn.scrollIntoView)btn.scrollIntoView({block:'nearest',inline:'nearest'});
-    if(push&&names[id]){
-      try{history.replaceState(null,'','#'+names[id]);}catch(e){location.hash=names[id];}
-    }
+    if(btn&&btn.scrollIntoView)btn.scrollIntoView({block:'nearest',inline:'center'});
+    if(push&&names[id]){try{history.replaceState(null,'','#'+names[id]);}catch(e){location.hash=names[id];}}
   }
   tabs.forEach(function(t,i){
-    t.addEventListener('click',function(){show(t.id,true);window.scrollTo({top:0,behavior:'smooth'});});
+    t.addEventListener('click',function(){show(t.id,true,true);window.scrollTo({top:0,behavior:'smooth'});});
     t.addEventListener('keydown',function(e){
       var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
       if(!d)return;e.preventDefault();
-      var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n.id,true);
+      var n=tabs[(i+d+tabs.length)%tabs.length];n.focus();show(n.id,true,true);
     });
   });
-  function fromHash(){
-    var h=(location.hash||'').replace('#','');
-    show(byName[h]||'t-start',false);
-  }
+  function fromHash(){show(byName[(location.hash||'').replace('#','')]||'t-bastion',false,false);}
   window.addEventListener('hashchange',fromHash);
   fromHash();
 
-  // frost drift
-  var c=document.getElementById('frost');
-  if(c&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){
-    var x=c.getContext('2d'),f=[],w,h;
-    function size(){w=c.width=innerWidth;h=c.height=innerHeight;}
-    size();addEventListener('resize',size);
-    for(var i=0;i<60;i++)f.push({x:Math.random(),y:Math.random(),r:Math.random()*1.5+.4,s:Math.random()*.00022+.00006,d:Math.random()*6.28});
-    (function loop(){
-      x.clearRect(0,0,w,h);
-      for(var i=0;i<f.length;i++){var p=f[i];
-        p.y+=p.s;p.d+=.004;
-        if(p.y>1.05){p.y=-.05;p.x=Math.random();}
-        var px=(p.x*w)+Math.sin(p.d)*14, py=p.y*h;
-        x.beginPath();x.arc(px,py,p.r,0,6.283);
-        x.fillStyle='rgba(150,215,240,'+(0.10+p.r*0.14)+')';x.fill();
+  /* ---------- Northrend sky: aurora ribbons + layered snow ---------- */
+  var c=document.getElementById('sky'),g=c.getContext('2d');
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var W,H,DPR,flakes=[],ribbons=[],t0=0;
+
+  function build(){
+    DPR=Math.min(window.devicePixelRatio||1,2);
+    W=c.clientWidth=window.innerWidth;H=c.clientHeight=window.innerHeight;
+    c.width=W*DPR;c.height=H*DPR;g.setTransform(DPR,0,0,DPR,0,0);
+    var n=W<620?52:W<1100?84:118;
+    flakes=[];
+    for(var i=0;i<n;i++){
+      var depth=Math.random();
+      flakes.push({
+        x:Math.random()*W, y:Math.random()*H,
+        d:depth,
+        r:0.5+depth*2.1,
+        vy:(0.10+depth*0.42),
+        sway:12+depth*34,
+        ph:Math.random()*Math.PI*2,
+        tw:Math.random()*Math.PI*2
+      });
+    }
+    ribbons=[
+      {y:0.12,amp:30,len:0.0021,sp:0.000055,h:150,col:[95,227,192],a:0.085},
+      {y:0.20,amp:46,len:0.0014,sp:0.000039,h:200,col:[127,212,240],a:0.072},
+      {y:0.07,amp:22,len:0.0029,sp:0.000071,h:120,col:[156,140,224],a:0.052}
+    ];
+  }
+  function aurora(t){
+    g.globalCompositeOperation='lighter';
+    for(var i=0;i<ribbons.length;i++){
+      var r=ribbons[i],base=r.y*H,ph=t*r.sp+i*2.1;
+      var grd=g.createLinearGradient(0,base-r.h*0.55,0,base+r.h*0.75);
+      grd.addColorStop(0,'rgba('+r.col+',0)');
+      grd.addColorStop(0.42,'rgba('+r.col+','+r.a+')');
+      grd.addColorStop(1,'rgba('+r.col+',0)');
+      g.fillStyle=grd;
+      g.beginPath();g.moveTo(0,0);
+      var step=Math.max(10,W/70);
+      for(var x=0;x<=W+step;x+=step){
+        var y=base+Math.sin(x*r.len+ph)*r.amp+Math.sin(x*r.len*2.6+ph*1.7)*(r.amp*0.33);
+        g.lineTo(x,y);
       }
-      requestAnimationFrame(loop);
-    })();
+      g.lineTo(W,0);g.closePath();g.fill();
+    }
+    g.globalCompositeOperation='source-over';
+  }
+  function snow(t){
+    for(var i=0;i<flakes.length;i++){
+      var f=flakes[i];
+      f.y+=f.vy; f.ph+=0.0045+f.d*0.004; f.tw+=0.021;
+      if(f.y-f.r>H){f.y=-f.r*2;f.x=Math.random()*W;}
+      var x=f.x+Math.sin(f.ph)*f.sway;
+      if(x<-20)x+=W+40; else if(x>W+20)x-=W+40;
+      var tw=0.62+0.38*Math.sin(f.tw);
+      var a=(0.10+f.d*0.44)*tw;
+      g.beginPath();g.arc(x,f.y,f.r,0,6.2832);
+      g.fillStyle='rgba(196,232,248,'+a.toFixed(3)+')';g.fill();
+      if(f.d>0.74){
+        g.beginPath();g.arc(x,f.y,f.r*2.9,0,6.2832);
+        g.fillStyle='rgba(127,212,240,'+(a*0.11).toFixed(3)+')';g.fill();
+      }
+    }
+  }
+  function frame(t){
+    if(!t0)t0=t;
+    g.clearRect(0,0,W,H);
+    aurora(t-t0); snow(t-t0);
+    if(!document.hidden)raf=requestAnimationFrame(frame);
+    else raf=null;
+  }
+  var raf=null;
+  build();
+  window.addEventListener('resize',function(){build();if(reduce){g.clearRect(0,0,W,H);aurora(0);snow(0);}},{passive:true});
+  if(reduce){aurora(0);snow(0);}
+  else{
+    raf=requestAnimationFrame(frame);
+    document.addEventListener('visibilitychange',function(){
+      if(!document.hidden&&!raf){t0=0;raf=requestAnimationFrame(frame);}
+    });
   }
 })();
 </script>
